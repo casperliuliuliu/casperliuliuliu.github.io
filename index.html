@@ -1,625 +1,146 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Friendly Casper - Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casper Liu · Robot learning</title>
+  <meta name="description" content="Shih-Wen (Casper) Liu, a master's student at NCKU studying continual robot learning and compositional generalization. Research, projects and personal essays.">
+  <link rel="icon" href="casper.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="casper.png" type="image/png">
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-  />
+  <script defer src="twelve.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body>
-  <!-- TOP TABS -->
-  <nav class="tabs">
-    <div class="tabs-top">
-      <button class="menu-toggle" id="menu-toggle">☰ MENU</button>
-      <button id="theme-toggle">◐</button>
-    </div>
-
-    <div class="tab-links">
-      <a href="#about">About</a>
-      <a href="#post">Post</a>
-      <a href="#twelve">12 Weeks</a>
-      <a href="#publications">Publication</a>
-      <a href="#projects">Project</a>
+<body class="light">
+  <header>
+    <a class="brand" href="#about"><img src="casper.png" alt="" width="32" height="33">Casper Liu</a>
+    <nav aria-label="Main">
+      <a href="#about" aria-current="page">About</a>
+      <a href="#publications">Papers</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
+      <a href="#post">Writing</a>
+      <a href="#drawings">Drawings</a>
+      <a href="#twelve">12 Weeks</a>
+    </nav>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <main tabindex="-1">
+    <div id="home">
+      <section class="intro">
+        <div class="identity">
+          <div class="job">
+            <span>Class</span> Robotics researcher
+          </div>
+          <h1>Casper Liu<span>.</span></h1>
+          <div class="byline">Shih-Wen Liu &nbsp; / &nbsp; <span lang="zh-Hant">劉世文</span></div>
+        </div>
+        <div class="portrait">
+          <img src="assets/avatar.jpeg" width="2509" height="2509" alt="Casper wearing a beanie under the trees" fetchpriority="high">
+        </div>
+        <div class="bio">
+          <div class="quest">
+            <div class="quest-title">
+              <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" shape-rendering="crispEdges">
+                <path fill="#704122" d="M3 1h13v1h1v1h1v4h-4v9h-1v2h-1v1H2v-1H1v-1H0v-4h3V7H1V3h1V2h1z"/>
+                <path fill="#da9342" d="M3 2h12v1h-2v2H2V3h1zM1 14h9v3h1v1H3v-1H1z"/>
+                <path fill="#ffe3a1" d="M4 3h9v10H4zM11 13h2v3h-1v1h-1zM15 3h1v1h1v2h-2z"/>
+                <path fill="#fff1c2" d="M4 3h8v2H4zM1 14h8v1H1z"/>
+                <path fill="#90552c" d="M6 6h5v1H6zm0 2h6v1H6zm0 2h4v1H6z"/>
+              </svg>
+              Main quest
+            </div>
+            <p class="lead">How can robots accumulate skills over time and flexibly combine them when needed?</p>
+          </div>
+          <p>I study <strong>continual robot learning</strong> and <strong>compositional generalization</strong>.
+          I’m a master’s student at <a href="https://mmcv.csie.ncku.edu.tw">National Cheng Kung University</a>,
+          advised by <a href="https://mmcv.csie.ncku.edu.tw/~wtchu/index.html">Wei-Ta Chu</a>.</p>
+          <p>I’m currently visiting the University of Toronto and the <a href="https://vectorinstitute.ai/">Vector Institute</a>,
+          working with Igor Gilitschenski and Justin Wu on helping robots combine familiar skills in new ways.
+          Previously, I worked on merging robot policies with David Chan at <a href="https://bair.berkeley.edu/">Berkeley AI Research</a>.</p>
+          <div class="links">
+            <a href="assets/Liu_Shih_Wen_CV.pdf">CV ↗</a>
+            <a href="mailto:casperliu1118@gmail.com">Email</a>
+            <a href="https://scholar.google.com/citations?user=5Fsfm4sAAAAJ&amp;hl=en">Scholar</a>
+            <a href="https://github.com/casperliuliuliu">GitHub</a>
+            <a href="https://www.linkedin.com/in/casperliuliuliu/">LinkedIn</a>
+            <a href="https://x.com/casperliuliu">X</a>
+          </div>
+        </div>
+      </section>
+      <div class="columns">
+        <section>
+          <h2><a href="#publications"><svg class="pixel" aria-hidden="true" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M1 3h2v10h9v2H1zm3-2h7v1h1v1h1v1h1v8H4z"/>
+            <path fill="var(--bg)" d="M5 2h5v3h3v6H5z"/>
+            <path fill="currentColor" d="M6 6h6v1H6zm0 2h4v1H6z"/>
+          </svg>Selected papers <span>↗</span></a></h2>
+          <a class="paper" href="projects/Free-Sinewich/">
+            <img src="assets/publications/free_sinewich.png" alt="">
+            <div><small>CVPR 2026</small><h3>Free Sinewich</h3>Sharing parameters across tasks through frequency switching.</div>
+          </a>
+          <a class="paper" href="https://arxiv.org/pdf/2506.17645v1">
+            <img src="assets/publications/pathgenic_cover.png" alt="">
+            <div><small>MIDL 2025</small><h3>PathGenIC</h3>Generating pathology reports from images and examples.</div>
+          </a>
+        </section>
+        <section>
+          <h2><a href="#post"><svg class="pixel" aria-hidden="true" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M1 11h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h2v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H1z"/>
+            <path fill="#ffc24b" d="M3 11h1v-1h1V9h1V8h1V7h1V6h1V5h1v1h1v1h1v1h-1v1h-1v1H9v1H8v1H7v1H5v-1H3z"/>
+            <path fill="#fa9084" d="M11 3h2v1h1v1h-2V4h-1z"/>
+          </svg>Writing <span>↗</span></a></h2>
+          <a class="note" href="#post/p20260327_the_convergence_of_curiosity"><img class="sketch" src="assets/pixels/bulb.svg" width="24" height="24" alt="">The Convergence of Curiosity</a>
+          <a class="note" href="#post/Can_airplane_go_faster"><img class="sketch" src="assets/pixels/plane.svg" width="24" height="24" alt="">Can Airplanes Go Faster?</a>
+          <a class="note" href="#post/how_to_burn_out_in_1_day"><img class="sketch" src="assets/pixels/fire.svg" width="24" height="24" alt="">How to Burn Out in 1 Day</a>
+          <a class="note" href="#post/20260331_lock_in"><img class="sketch" src="assets/pixels/lock.svg" width="24" height="24" alt="">The Momentum to Lock In</a>
+        </section>
+      </div>
     </div>
-  </nav>
-  <!-- <nav class="tabs">
-    <div class="tab-links">
-    <a href="#about">About</a>
-    <a href="#post">Posts</a>
-    <a href="#twelve">12 Weeks</a>
-    <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    </div>
-    <button id="theme-toggle">◐</button>
-  </nav> -->
-
-  <div class="layout">
-    <!-- LEFT COLUMN -->
-    <aside class="sidebar">
-      <img src="./assets/avatar.jpeg" alt="Your Pixel Avatar" class="avatar">
-      <p class="avatar-name">Liu Shih-Wen, CASPER</p>
-
-      <div class="contact-links">
-        <a href="mailto:casperliu1118@gmail.com">
-          <i class="fa-solid fa-envelope"></i> Email
-        </a>
-
-        <a href="https://github.com/casperliuliuliu" target="_blank">
-          <i class="fa-brands fa-github"></i>
-          <span>GitHub</span>
-        </a>
-
-        <a href="https://www.linkedin.com/in/casperliuliuliu/" target="_blank">
-          <i class="fa-brands fa-linkedin"></i> LinkedIn
-        </a>
-
-        <a href="https://x.com/casperliuliu" target="_blank">
-          <i class="fa-brands fa-x-twitter"></i> X
-        </a>
-
-        <a href="https://scholar.google.com/citations?user=5Fsfm4sAAAAJ&hl" target="_blank">
-          <i class="fa-solid fa-graduation-cap"></i> Scholar
-        </a>
-      </div>
-      <!-- <h2>Skills & Interests</h2> -->
-      <!-- <ul class="pixel-list">
-        <li><span class="char-icon skill-ai"></span>LoRA & Efficient Tuning</li>
-        <li><span class="char-icon skill-contrast"></span>Multi Agent Learning</li>
-        <li><span class="char-icon skill-ros"></span>Weight Lifting</li>
-        <li><span class="char-icon skill-pixel"></span>Book Reading</li>
-        <li><span class="char-icon skill-pixel"></span>Bouldering</li>
-        
-      </ul> -->
-
-    </aside>
-
-   
-    <main class="content">
-      <div id="section"></div>
-    </main>
-  </div>
-<script>
-  // const btn = document.getElementById("menu-toggle");
-  // const links = document.querySelector(".tab-links");
-  // btn.addEventListener("click", () => links.classList.toggle("active"));
-  const tabLinks = document.querySelector(".tab-links");
-
-  document.getElementById("menu-toggle")
-  .addEventListener("click", function () {
-    tabLinks.classList.toggle("active");
-  });
-
-  document.querySelectorAll(".tab-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      tabLinks.classList.remove("active");
-    });
-  });
-  const allowed = new Set(['about','publications','projects','experience','post','twelve']);
-  const sectionEl = document.getElementById('section');
-
-  function load(id){
-    if(!allowed.has(id)) id = 'about';
-
-    fetch(`sections/${id}.html`)
-      .then(r => r.text())
-      .then(html => {
-        sectionEl.innerHTML = html;
-
-        // highlight active tab
-        document.querySelectorAll('.tabs a').forEach(a=>{
-          a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
-        });
-        if (id === 'twelve') setTimeout(initTwelveFromJson, 0);
-      });
-  }
-
-  function current(){
-    return location.hash.replace('#','') || 'about';
-  }
-
-  window.addEventListener('hashchange', () => load(current()));
-  load(current());
-
-  // ✅ post click handling (dynamic content)
-  sectionEl.addEventListener('click', (e) => {
-    const openBtn = e.target.closest('.post-open');
-    const backBtn = e.target.closest('.post-back');
-
-    // Open entry (load from /posts)
-    if (openBtn) {
-      const file = openBtn.dataset.file; // <-- MUST be data-file in sections/post.html
-      const listView = sectionEl.querySelector('#post-list');
-      const entryView = sectionEl.querySelector('#post-entry');
-      const article = sectionEl.querySelector('#post-article');
-
-      if (!listView || !entryView || !article || !file) return;
-
-      listView.classList.remove('active');
-      entryView.classList.add('active');
-
-      article.innerHTML = `<h3 class="post-entry-title">Loading...</h3>`;
-
-      fetch(`posts/${file}.html`)
-        .then(r => r.text())
-        .then(html => {
-          article.innerHTML = html;
-        })
-        .catch(() => {
-          article.innerHTML =
-            `<h3 class="post-entry-title">Not found</h3>
-             <p>Could not load posts/${file}.html</p>`;
-        });
-
-      return; // stop here
-    }
-
-    // Back to list
-    if (backBtn) {
-      const listView = sectionEl.querySelector('#post-list');
-      const entryView = sectionEl.querySelector('#post-entry');
-      if (!listView || !entryView) return;
-
-      entryView.classList.remove('active');
-      listView.classList.add('active');
-    }
-  });
-
-  // ✅ Theme toggle
-  const toggleBtn = document.getElementById('theme-toggle');
-
-  function setTheme(mode){
-    document.body.classList.toggle('light', mode === 'light');
-    localStorage.setItem('theme', mode);
-    toggleBtn.textContent = mode === 'light' ? '◐' : '◑';
-  }
-
-  toggleBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.contains('light');
-    setTheme(isLight ? 'dark' : 'light');
-  });
-
-  // default = dark
-  setTheme(localStorage.getItem('theme') || 'dark');
-
-/* ============================
-   12-WEEKS MODULE (index.html)
-   - Data source: /twelve.json
-   - Requires containers in sections/twelve.html:
-       #tw-grid
-       #tw-week-labels        (optional)
-       #tw-weekly-bars
-       #tw-avg-donut
-       #tw-avg-text
-       #tw-day-info
-       #tw-act-list
-       .tw-goal-btn buttons with data-goal="all|g1|g2|g3"  (optional)
-   - Your router must call initTwelveFromJson() after loading #twelve section.
-   ============================ */
-
-/* ======== Hook into your router ========
-Inside your load(id) .then(html => { ... }) add:
-  if (id === 'twelve') setTimeout(initTwelveFromJson, 0);
-And make sure your tab/hash is:
-  <a href="#twelve">12 Weeks</a>
-And your allowed set includes 'twelve'.
-======================================== */
-const GOAL_WEIGHTS = [6, 2, 2];
-const WEIGHT_SUM = GOAL_WEIGHTS.reduce((a,b)=>a+b,0);
-
-let TWELVE = {
-  initialized: false,
-  data: null,
-  state: null,
-  days: [],
-  selectedGoal: 'all',
-  selectedDate: null,
-  startISO: null,
-  weeks: 12,
-  goals: ['Goal 1', 'Goal 2', 'Goal 3'],
-};
-
-async function initTwelveFromJson() {
-  // Only run when twelve section exists on page
-  const grid = document.getElementById('tw-grid');
-  if (!grid) return;
-
-  // Load JSON
-  let data;
-  try {
-    const r = await fetch('twelve.json', { cache: 'no-store' });
-    if (!r.ok) throw new Error(`HTTP ${r.status} loading twelve.json`);
-    data = await r.json();
-  } catch (err) {
-    console.error(err);
-    grid.innerHTML = `<p style="opacity:.8;">Failed to load twelve.json: ${err.message}</p>`;
-    return;
-  }
-
-  // Store and render
-  TWELVE.data = data;
-  TWELVE.startISO = data.start || TWELVE.startISO || twDefaultStartMondayISO();
-  TWELVE.weeks = Number.isFinite(data.weeks) ? data.weeks : 12;
-  TWELVE.goals = Array.isArray(data.goals) && data.goals.length === 3 ? data.goals : TWELVE.goals;
-
-  // Build state from JSON logs
-  TWELVE.state = twBuildStateFromJson(data);
-
-  // Restore UI selections (optional)
-  TWELVE.selectedGoal = TWELVE.state.selectedGoal || 'all';
-  TWELVE.selectedDate = TWELVE.state.selectedDate || null;
-
-  // Build date grid
-  TWELVE.days = twBuildDays(TWELVE.startISO, TWELVE.weeks);
-
-  // Bind goal selector buttons (if present)
-  twBindGoalButtons();
-
-  // Render everything
-  twRenderAll();
-}
-
-function twBuildStateFromJson(data) {
-  const st = { activitiesByDate: {} };
-
-  const logs = Array.isArray(data.logs) ? data.logs : [];
-  for (const day of logs) {
-    const iso = (day.date || '').trim();
-    if (!iso) continue;
-
-    const items = Array.isArray(day.items) ? day.items : [];
-    st.activitiesByDate[iso] = items.map((it) => ({
-      name: (it.thing ?? it.name ?? 'Untitled').toString(),
-      g1: clamp(0, 100, Number(it.g1) || 0), // points
-      g2: clamp(0, 100, Number(it.g2) || 0),
-      g3: clamp(0, 100, Number(it.g3) || 0),
-    }));
-  }
-  return st;
-}
-
-function twNormalizeWeights(g1, g2, g3) {
-  const s = g1 + g2 + g3;
-  if (s <= 0) return { g1: 0, g2: 0, g3: 0 };
-  return { g1: g1 / s, g2: g2 / s, g3: g3 / s };
-}
-
-/* ---------- Build day list for 12 weeks ---------- */
-// We use GitHub-like layout: columns=weeks, rows=7 days starting Monday.
-function twBuildDays(startISO, weeks) {
-  const start = parseISODate(startISO);
-  const out = [];
-  for (let w = 0; w < weeks; w++) {
-    for (let r = 0; r < 7; r++) {
-      const d = new Date(start);
-      d.setDate(start.getDate() + w * 7 + r);
-      out.push({ iso: toISO(d), week: w, row: r });
-    }
-  }
-  return out;
-}
-
-function twComputeDay(st, iso) {
-  const acts = st.activitiesByDate?.[iso] || [];
-
-  let p1 = 0, p2 = 0, p3 = 0;
-  for (const a of acts) {
-    p1 += clamp(0, 100, Number(a.g1) || 0);
-    p2 += clamp(0, 100, Number(a.g2) || 0);
-    p3 += clamp(0, 100, Number(a.g3) || 0);
-  }
-
-  const g1 = clamp01(p1 / 100);
-  const g2 = clamp01(p2 / 100);
-  const g3 = clamp01(p3 / 100);
-
-  // 🔥 Weighted 6:2:2
-  const total =
-    (GOAL_WEIGHTS[0]*g1 +
-    GOAL_WEIGHTS[1]*g2 +
-    GOAL_WEIGHTS[2]*g3) / WEIGHT_SUM;
-  return { g1, g2, g3, total, acts, p1, p2, p3 };
-}
-
-function twIntensity(v01) {
-  if (v01 <= 0) return 0;
-  if (v01 < 0.06) return 1;
-  if (v01 < 0.11) return 2;
-  if (v01 < 0.16) return 3;
-  return 4;
-}
-
-/* ---------- UI: goal buttons ---------- */
-function twBindGoalButtons() {
-  const btns = document.querySelectorAll('.tw-goal-btn');
-  if (!btns.length) return;
-
-  btns.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.goal === TWELVE.selectedGoal);
-    btn.onclick = () => {
-      TWELVE.selectedGoal = btn.dataset.goal || 'all';
-      btns.forEach((b) => b.classList.toggle('active', b.dataset.goal === TWELVE.selectedGoal));
-      twRenderAll();
-    };
-  });
-
-  // If you show goal names somewhere, you can inject them here if you want
-  // (Not required.)
-}
-
-/* ---------- Render all ---------- */
-function twRenderAll() {
-  twRenderWeekLabels();
-  twRenderGrid();
-  twRenderWeeklyBars();
-  twRenderAllPastAvgDonut(); // last 4 weeks
-  twRenderSelectedDay();
-}
-
-/* ---------- Render week labels (optional) ---------- */
-function twRenderWeekLabels() {
-  const el = document.getElementById('tw-week-labels');
-  if (!el) return;
-
-  el.innerHTML = '';
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    const span = document.createElement('span');
-    // label every 2 weeks to reduce clutter
-    span.textContent = `W${w + 1}`;
-    el.appendChild(span);
-  }
-}
-
-/* ---------- Render grid ---------- */
-function twRenderGrid() {
-  const grid = document.getElementById('tw-grid');
-  if (!grid) return;
-
-  grid.innerHTML = '';
-
-  // Expect your CSS to set #tw-grid as:
-  // display:grid; grid-auto-flow:column; grid-template-rows: repeat(7, ...);
-  // If not, it will still render but may look odd.
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    for (let r = 0; r < 7; r++) {
-      const iso = TWELVE.days[w * 7 + r].iso;
-      const d = twComputeDay(TWELVE.state, iso);
-
-      let val = 0;
-      if (TWELVE.selectedGoal === 'all') val = d.total;
-      else if (TWELVE.selectedGoal === 'g1') val = d.g1;
-      else if (TWELVE.selectedGoal === 'g2') val = d.g2;
-      else if (TWELVE.selectedGoal === 'g3') val = d.g3;
-
-      const lv = twIntensity(val);
-
-      const cell = document.createElement('div');
-      cell.className = `tw-cell lv${lv}`;
-      cell.dataset.iso = iso;
-
-      // selection outline
-      if (TWELVE.selectedDate === iso) cell.classList.add('selected');
-
-      // tooltip
-      cell.title =
-        `${iso}\n` +
-        `${TWELVE.goals[0]}: ${pct(d.g1)}\n` +
-        `${TWELVE.goals[1]}: ${pct(d.g2)}\n` +
-        `${TWELVE.goals[2]}: ${pct(d.g3)}\n` +
-        `Total: ${pct(d.total)}`;
-
-      cell.onclick = () => {
-        TWELVE.selectedDate = iso;
-        twRenderAll(); // refresh selection + side panel
-      };
-
-      grid.appendChild(cell);
-    }
-  }
-}
-
-function twRenderWeeklyBars() {
-  const wrap = document.getElementById('tw-weekly-bars');
-  if (!wrap) return;
-
-  wrap.innerHTML = '';
-
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    // sum weekly points per goal
-    let wp1 = 0, wp2 = 0, wp3 = 0;
-
-    for (let r = 0; r < 7; r++) {
-      const iso = TWELVE.days[w * 7 + r].iso;
-      const d = twComputeDay(TWELVE.state, iso);
-      wp1 += d.p1 || 0;
-      wp2 += d.p2 || 0;
-      wp3 += d.p3 || 0;
-    }
-
-    // convert to weekly % (cap at 100)
-    const wg1 = clamp01(wp1 / 100);
-    const wg2 = clamp01(wp2 / 100);
-    const wg3 = clamp01(wp3 / 100);
-
-    // ✅ weekly "All" = average of 3 weekly goals
-    const wall =
-      (GOAL_WEIGHTS[0]*wg1 +
-      GOAL_WEIGHTS[1]*wg2 +
-      GOAL_WEIGHTS[2]*wg3) / WEIGHT_SUM;
-    // choose displayed value based on filter
-    let v = wall;
-    if (TWELVE.selectedGoal === 'g1') v = wg1;
-    if (TWELVE.selectedGoal === 'g2') v = wg2;
-    if (TWELVE.selectedGoal === 'g3') v = wg3;
-
-    const pctInt = Math.round(v * 100);
-
-    const row = document.createElement('div');
-    row.className = 'tw-weekbar';
-    row.innerHTML = `
-      <div class="tw-weekbar-top">
-        <span>Week ${w + 1}</span>
-        <span>${pctInt}%</span>
-      </div>
-      <div class="tw-weekbar-track">
-        <div class="tw-weekbar-fill" style="width:${pctInt}%"></div>
-      </div>
-    `;
-    wrap.appendChild(row);
-  }
-}
-
-function twRenderAllPastAvgDonut() {
-  const donut = document.getElementById('tw-avg-donut');
-  const text = document.getElementById('tw-avg-text');
-  if (!donut || !text) return;
-
-  let sum = 0;
-  let cnt = 0;
-
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    let wp1 = 0, wp2 = 0, wp3 = 0;
-    let hasAny = false;
-
-    for (let r = 0; r < 7; r++) {
-      const iso = TWELVE.days[w * 7 + r].iso;
-      const d = twComputeDay(TWELVE.state, iso);
-      if ((d.p1 || 0) + (d.p2 || 0) + (d.p3 || 0) > 0) hasAny = true;
-      wp1 += d.p1 || 0;
-      wp2 += d.p2 || 0;
-      wp3 += d.p3 || 0;
-    }
-
-    if (!hasAny) continue;
-
-    const wg1 = clamp01(wp1 / 100);
-    const wg2 = clamp01(wp2 / 100);
-    const wg3 = clamp01(wp3 / 100);
-    const wall =
-          (GOAL_WEIGHTS[0]*wg1 +
-          GOAL_WEIGHTS[1]*wg2 +
-          GOAL_WEIGHTS[2]*wg3) / WEIGHT_SUM;
-    let v = wall;
-    if (TWELVE.selectedGoal === 'g1') v = wg1;
-    if (TWELVE.selectedGoal === 'g2') v = wg2;
-    if (TWELVE.selectedGoal === 'g3') v = wg3;
-
-    sum += v;
-    cnt += 1;
-  }
-
-  const avg = cnt ? sum / cnt : 0;
-  const pctInt = Math.round(avg * 100);
-
-  const rest = document.body.classList.contains('light')
-    ? 'rgba(0,0,0,0.10)'
-    : 'rgba(255,255,255,0.10)';
-
-  donut.style.background = `conic-gradient(var(--accent) ${pctInt * 3.6}deg, ${rest} 0deg)`;
-  text.textContent = `${pctInt}%`;
-}
-
-function twRenderSelectedDay() {
-  const infoEl = document.getElementById('tw-day-info');
-  const listEl = document.getElementById('tw-act-list');
-  if (!infoEl || !listEl) return;
-
-  const iso = TWELVE.selectedDate;
-  if (!iso) {
-    infoEl.textContent = 'Click a cell';
-    listEl.innerHTML = '';
-    return;
-  }
-
-  const d = twComputeDay(TWELVE.state, iso);
-
-  // Header info
-  const pAll = Math.round(d.total * 100);
-  const p1 = Math.round(d.g1 * 100);
-  const p2 = Math.round(d.g2 * 100);
-  const p3 = Math.round(d.g3 * 100);
-
-  infoEl.innerHTML = `
-    <div><strong>${iso}</strong></div>
-    <div style="opacity:.8; margin-top:.3rem;">
-      All: <strong>${pAll}%</strong>
-      &nbsp; · &nbsp; G1: <strong>${p1}%</strong>
-      &nbsp; · &nbsp; G2: <strong>${p2}%</strong>
-      &nbsp; · &nbsp; G3: <strong>${p3}%</strong>
-    </div>
-  `;
-
-  // List items
-  const acts = d.acts || [];
-  if (!acts.length) {
-    listEl.innerHTML = `<div style="opacity:.75;">No items logged.</div>`;
-    return;
-  }
-
-  listEl.innerHTML = '';
-  for (const a of acts) {
-    const c1 = Math.round(Number(a.g1) || 0);
-    const c2 = Math.round(Number(a.g2) || 0);
-    const c3 = Math.round(Number(a.g3) || 0);
-    const sum = c1 + c2 + c3;
-
-    const div = document.createElement('div');
-    div.className = 'tw-act-item';
-    div.innerHTML = `
-      <div class="tw-act-top">
-        <div class="tw-act-name">${escapeHtml(a.name || 'Untitled')}</div>
-        <div class="tw-act-meta">+${sum}%</div>
-      </div>
-      <div class="tw-act-detail">
-        G1 +${c1}% · G2 +${c2}% · G3 +${c3}%
-      </div>
-    `;
-    listEl.appendChild(div);
-  }
-}
-
-/* ---------- Utilities ---------- */
-function pct(v01) { return `${Math.round(v01 * 100)}%`; }
-function clamp(min, max, x) { return Math.max(min, Math.min(max, x)); }
-function clamp01(x) { return clamp(0, 1, x); }
-
-function parseISODate(iso) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d);
-}
-function toISO(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-// Default plan start: this week's Monday
-function twDefaultStartMondayISO() {
-  const now = new Date();
-  const day = now.getDay(); // 0 Sun .. 6 Sat
-  const delta = (day === 0) ? -6 : (1 - day); // shift to Monday
-  const mon = new Date(now);
-  mon.setDate(now.getDate() + delta);
-  return toISO(mon);
-}
-
-function escapeHtml(s) {
-  return String(s)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
-}
-
-</script>
-  
+    <div id="section" hidden></div>
+    <template id="sketchbook">
+      <section class="sketchbook" aria-labelledby="art-title">
+        <h2 id="art-title">Drawings</h2>
+        <div class="gallery">
+          <!-- Add one figure per piece, using the same file for the thumbnail and full view.
+          <figure>
+            <a href="assets/drawings/title.jpg"><img loading="lazy" src="assets/drawings/title.jpg" alt="Describe the drawing"></a>
+            <figcaption>Title <span>2026</span></figcaption>
+          </figure>
+          -->
+        </div>
+        <div class="blank-page">
+          <svg viewBox="0 0 96 64" width="192" height="128" aria-hidden="true" shape-rendering="crispEdges">
+            <ellipse cx="48" cy="60" rx="38" ry="3" fill="currentColor" opacity=".09"/>
+            <path fill="#79482f" d="M44 3h8v56h-8zM32 40h6l-7 21h-6zm26 0h6l7 21h-6z"/>
+            <path fill="#d59251" d="M46 4h4v54h-4zM34 44h2l-6 16h-2zm26 0h2l6 16h-2z"/>
+            <path fill="#503748" d="M23 9h50v35H23z"/>
+            <path fill="#ffe9b5" d="M25 11h46v31H25z"/>
+            <path fill="#fffcf1" d="M27 13h42v27H27z"/>
+            <path fill="#835336" d="M41 7h14v6H41zM19 42h58v5H19z"/>
+            <path fill="#ffbf69" d="M43 8h10v3H43zM20 43h56v2H20z"/>
+            <path fill="#3357a2" d="M34 30h3v-3h3v-3h3v-3h3v2h2v5h2v2h2v-2h2v-2h2v-2h2v2h2v3h2v2h-4v-2h-2v1h-2v2h-6v-2h-2v-5h-2v1h-2v3h-3v3h-5z"/>
+            <path fill="#ffa435" d="M55 16h5v5h-5zM14 30h2v14h-2z"/>
+            <path fill="#e46754" d="M10 36h2v9h-2zM18 33h2v11h-2z"/>
+            <path fill="#30446f" d="M7 42h16v17H7z"/>
+            <path fill="#78aeef" d="M9 44h12v13H9z"/>
+            <path fill="#e5f2ff" d="M10 45h3v9h-3z"/>
+            <path fill="#548055" d="M76 59v-8h-5v-4h5v2h2v3h2v-6h6v5h-4v2h-4v6z"/>
+          </svg>
+          <p>First sketch coming soon.</p>
+        </div>
+        <dialog aria-label="Drawing viewer">
+          <form method="dialog"><button aria-label="Close drawing">Close ×</button></form>
+          <img alt="">
+          <p></p>
+        </dialog>
+      </section>
+    </template>
+  </main>
+  <a href="#twelve" class="trail">
+    <span>12-week quest log <b aria-hidden="true">→</b></span>
+  </a>
+  <footer><span>Shih-Wen Liu · 劉世文</span><a href="mailto:casperliu1118@gmail.com">casperliu1118@gmail.com ↗</a></footer>
 </body>
 </html>

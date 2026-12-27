@@ -1,8 +1,8 @@
 <section id="twelve-weeks">
 
   <div class="tw-header">
-    <h2>12 Weeks Visualization</h2>
-    <p class="tw-sub">Daily tracking across 3 goals.</p>
+    <h2>12-week quest log</h2>
+    <p class="tw-sub">Select a goal to see its progress. Pick a day to read the log.</p>
   </div>
 
   <!-- Goal filter (optional but recommended) -->
@@ -11,7 +11,7 @@
       <button class="tw-goal-btn active" data-goal="all" type="button">All</button>
       <button class="tw-goal-btn" data-goal="g1" type="button">3 papers</button>
       <button class="tw-goal-btn" data-goal="g2" type="button">100k NTD</button>
-      <button class="tw-goal-btn" data-goal="g3" type="button">learning</button>
+      <button class="tw-goal-btn" data-goal="g3" type="button">Japanese N2</button>
     </div>
 
     <div class="tw-legend" aria-label="Intensity legend">
@@ -59,7 +59,29 @@
 
     <!-- Donut -->
     <div class="tw-card">
-      <h3 class="tw-card-title">Overall Progress</h3>
+      <h3 class="tw-card-title garden">Overall Progress
+        <svg id="sprout" aria-hidden="true" width="48" height="60" viewBox="0 0 24 30" shape-rendering="crispEdges">
+          <path fill="#2a3652" d="M4 18h16v4h-2v5h-2v2H8v-2H6v-5H4z"/>
+          <path fill="#ee875e" d="M5 19h14v2H5zm2 3h10v4h-2v2H9v-2H7z"/>
+          <path fill="#ffce8c" d="M5 19h14v1H5zM7 22h2v4H7z"/>
+          <path fill="#28314a" d="M9 23h1v2H9zm5 0h1v2h-1zm-3 2h2v1h-2z"/>
+          <path fill="#935c41" d="M7 18v-1h10v1z"/>
+          <path fill="#f8bc54" d="M11 16h2v2h-2z"/>
+          <g data-at="1" fill="#26865a">
+            <path d="M11 14h2v4h-2zm-4-3h3v1h2v3H9v-1H7zm6 1h2v-1h3v3h-2v1h-3z"/>
+          </g>
+          <g data-at="25">
+            <path fill="#26865a" d="M11 8h2v7h-2z"/>
+            <path fill="#60bb72" d="M4 6h4v1h2v2h1v2H7v-1H5V9H4zm9 2h2V6h5v3h-2v1h-2v1h-3z"/>
+          </g>
+          <path data-at="50" fill="#ef784d" d="M10 5h4v4h-4z"/>
+          <g data-at="75">
+            <path fill="#ffab30" d="M10 1h4v2h3v4h-3v2h-4V7H7V3h3z"/>
+            <path fill="#fff092" d="M10 3h4v4h-4z"/>
+          </g>
+          <path data-at="100" fill="#e6a123" d="M3 1h1v1h1v1H4v1H3V3H2V2h1zm17 0h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
+        </svg>
+      </h3>
       <div class="tw-donut-wrap">
         <div class="tw-donut" id="tw-avg-donut">
           <div class="tw-donut-center" id="tw-avg-text">—%</div>
