@@ -1,23 +1,71 @@
+<fieldset class="journey">
+  <legend>My journey</legend>
+  <div class="route">
+    <input type="radio" name="milestone" id="stop-1" aria-describedby="story-1">
+    <label for="stop-1" style="--stop:1">
+      <img src="assets/pixels/bulb.svg" width="28" height="28" alt="">
+      <span>2022</span> First spark
+    </label>
+    <p id="story-1">I first heard about GPT-3 at a university cybersecurity club. I was a third-year computer science student, and I didn’t yet know what a token was.</p>
+    <input type="radio" name="milestone" id="stop-2" aria-describedby="story-2">
+    <label for="stop-2" style="--stop:2">
+      <img src="assets/pixels/case.svg" width="28" height="28" alt="">
+      <span>2023</span> NXP
+    </label>
+    <p id="story-2">During my software internship at NXP Semiconductors, I built tools to automate data preprocessing and check the results.</p>
+    <input type="radio" name="milestone" id="stop-3" aria-describedby="story-3">
+    <label for="stop-3" style="--stop:3">
+      <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#284e9a" d="M0 5l8-4 8 4-8 4zM3 8l5 3 5-3v4l-5 2-5-2z"/><path fill="#f1a024" d="M8 4h7v7h-2V6H8zm5 8h3v3h-3z"/></svg>
+      <span>2024</span> NCKU
+    </label>
+    <p id="story-3">I graduated from National Sun Yat-sen University, started my AI master’s at NCKU, and won the Best Team Award with my teammates at the Taiwan Datathon.</p>
+    <input type="radio" name="milestone" id="stop-4" aria-describedby="story-4">
+    <label for="stop-4" style="--stop:4">
+      <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#264260" d="M6 1h5v2H6zM5 3h5v5H8v2H5zM2 10h7v2H6v1h6v-2h1V6h-2V4h3v2h1v6h-1v1h-1v2H2v-2h2v-1H2z"/><path fill="#74bfea" d="M6 4h3v3H6zM3 13h9v1H3z"/><path fill="#e99a32" d="M1 9h4v2H1z"/></svg>
+      <span>2025</span> MIDL
+    </label>
+    <p id="story-4">I presented PathGenIC at MIDL. Working with NVIDIA Research Taiwan, I studied how example images and reports could help a model describe a new pathology image.</p>
+    <input type="radio" name="milestone" id="stop-5" aria-describedby="story-5">
+    <label for="stop-5" style="--stop:5">
+      <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ad6225" d="M3 1h10v1h3v5h-2v2h-3v1H9v3h3v2H4v-2h3v-3H5V9H2V7H0V2h3z"/><path fill="#ffd056" d="M4 2h8v5h-2v2H6V7H4zM1 3h2v4H2V6H1zm12 0h2v3h-1v1h-1zM5 13h6v1H5z"/><path fill="#fff5bc" d="M5 3h2v4H5z"/></svg>
+      <span>2026</span> CVPR
+    </label>
+    <p id="story-5">Free Sinewich became my first CVPR paper. It began with a question. Could I store several images in one matrix and recover each at a different frequency?</p>
+    <input type="radio" name="milestone" id="stop-6" aria-describedby="story-6">
+    <label for="stop-6" style="--stop:6">
+      <img src="assets/pixels/plane.svg" width="28" height="28" alt="">
+      <span>2026</span> BAIR
+    </label>
+    <p id="story-6">A summer grant took me to Berkeley AI Research. With David Chan, I explored how to merge independently trained robot policies while keeping the skills each one learned.</p>
+    <input type="radio" name="milestone" id="stop-7" aria-describedby="story-7" checked>
+    <label for="stop-7" style="--stop:7">
+      <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#be4035" d="M8 0l2 4 2-1-1 5 3-3v2l2 1-4 4 1 1-4-1v4H7v-4l-4 1 1-1-4-4 2-1V5l3 3-1-5 2 1z"/><path fill="#f47942" d="M8 2v9L5 5l2 1zM2 8l4 2H4z"/></svg>
+      <span>2026</span> Vector
+    </label>
+    <p id="story-7">At the University of Toronto and Vector Institute, I’m studying how a robot can combine skills it already knows to tackle a task it’s never seen.</p>
+  </div>
+</fieldset>
+
 <section>
-  <h2 class="research-line">Research
+  <h2 class="chapter">Research
     <svg width="174" height="54" viewBox="0 0 87 27" shape-rendering="crispEdges" role="img" aria-label="A robot picks up a blue block and stacks it on a yellow one">
       <defs>
         <g id="claw">
           <path fill="currentColor" d="M7 0h4v4h4v2h2v7h-3v-2h1V7H3v4h1v2H1V6h2V4h4z"/>
           <path fill="#739eff" d="M4 5h10v1H4z"/>
         </g>
-        <g id="block">
+        <g id="blue-block">
           <path fill="#2c5aca" d="M0 0h10v9H0z"/>
           <path fill="#83b6ff" d="M1 1h8v5H1z"/>
           <path fill="#def2ff" d="M1 1h3v1H2v2H1z"/>
         </g>
-        <path id="step" fill="currentColor" d="M0 3h6V1h2v2h2v2H8v2H6V5H0z"/>
+        <path id="next-step" fill="currentColor" d="M0 3h6V1h2v2h2v2H8v2H6V5H0z"/>
       </defs>
-      <use href="#claw" x="1" y="7"/><use href="#block" x="5" y="16"/>
-      <use href="#step" x="23" y="11"/>
-      <use href="#claw" x="35"/><use href="#block" x="39" y="9"/>
-      <use href="#step" x="54" y="11"/>
-      <use href="#block" x="70" y="7"/>
+      <use href="#claw" x="1" y="7"/><use href="#blue-block" x="5" y="16"/>
+      <use href="#next-step" x="23" y="11"/>
+      <use href="#claw" x="35"/><use href="#blue-block" x="39" y="9"/>
+      <use href="#next-step" x="54" y="11"/>
+      <use href="#blue-block" x="70" y="7"/>
       <path fill="#d7861c" d="M70 16h10v9H70z"/><path fill="#ffcd64" d="M71 17h8v5h-8z"/>
       <path fill="#ffb632" d="M66 3h2v2h2v2h-2v2h-2V7h-2V5h2zm15-2h1v2h2v1h-2v2h-1V4h-2V3h2z"/>
       <path fill="currentColor" d="M0 25h20v1H0zm34 0h20v1H34zm31 0h20v1H65z"/>
@@ -28,95 +76,88 @@
     <dt>2026</dt><dd><strong>Berkeley AI Research</strong><br>Visiting research student · Merging robot policies for continual learning with David Chan.</dd>
     <dt>2024–26</dt><dd><strong>NCKU &amp; NVIDIA Research Taiwan</strong><br>Research collaboration · Multi-task learning and multimodal in-context learning.</dd>
   </dl>
-  <h2>Education</h2>
+</section>
+
+<section>
+  <h2 class="chapter">Education
+    <svg width="174" height="54" viewBox="0 0 87 27" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Books, open notebook, graduation cap -->
+      <path fill="currentColor" d="M0 25h20v1H0zm1-6h18v6H1zm2-6h15v6H3zM1 7h15v6H1z"/>
+      <path fill="#ffbd4a" d="M2 8h13v4H2zM2 20h16v4H2z"/>
+      <path fill="#739eff" d="M4 14h13v4H4z"/>
+      <path fill="#fff2cf" d="M5 9h10v2H5zm-1 6h10v2H4zm1 6h13v2H5z"/>
+      <use href="#next-step" x="23" y="11"/>
+      <path fill="currentColor" d="M35 9h4V7h6v1h2v1h2V8h2V7h6v2h3v15H49v2h-4v-2H35z"/>
+      <path fill="#739eff" d="M36 10h23v13H36z"/>
+      <path fill="#ffe5a7" d="M39 8h6v1h1v1h1v12h-2v-1h-6zm10 2h1V9h1V8h6v13h-6v1h-2z"/>
+      <path fill="#995625" d="M40 12h5v1h-5zm0 3h5v1h-5zm11-3h5v1h-5zm0 3h4v1h-4z"/>
+      <use href="#next-step" x="62" y="11"/>
+      <path fill="currentColor" d="M72 25h15v1H72zm1-13h11v8H73z"/>
+      <path fill="#3863bd" d="M74 12h9v7h-9z"/>
+      <path fill="#739eff" d="M70 10h3V8h3V6h5v2h3v2h3v3h-3v1h-3v2h-5v-2h-3v-1h-3z"/>
+      <path fill="#eaa023" d="M78 10h8v11h-2V12h-6z"/>
+    </svg>
+  </h2>
   <dl>
     <dt>2024–now</dt><dd><strong>National Cheng Kung University</strong><br>M.S. student in Artificial Intelligence · Advised by Wei-Ta Chu</dd>
     <dt>2020–24</dt><dd><strong>National Sun Yat-sen University</strong><br>B.S. in Computer Science and Engineering</dd>
   </dl>
 </section>
-<section id="experience">
-  <h2>Teaching &amp; industry</h2>
-  <ul class="experience-list">
-    <li class="exp-item">
-      <div class="exp-thumb">
-        <img src="assets/experience/linear_algebra_ta.png" alt="MULTIMEDIA ANALYSIS IN SPORTS TECHNOLOGY TA">
-      </div>
-      <div class="exp-details">
-        <p><strong>Teaching Assistant</strong>, NCKU Multimedia Analysis in Sports Technology (2026 Spring)</p>
-        <ul>
-          <li>Assisted in assignments design, and graded assignments.</li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="exp-item">
-      <div class="exp-thumb">
-        <img src="assets/experience/intro_to_ai_ta.png" alt="Intro to AI TA">
-      </div>
-      <div class="exp-details">
-        <p><strong>Teaching Assistant</strong>, TAICA Introduction to Artificial Intelligence (2025 Fall)</p>
-        <ul>
-          <li>Selected course under the TAICA Program with students from 50+ universities.</li>
-          <li>Assisted in course planning, assignments design, and graded assignments.</li>
-        </ul>
-      </div>
-    </li>
-
-
-    <li class="exp-item">
-      <div class="exp-thumb">
-        <img src="assets/experience/linear_algebra_ta.png" alt="Linear Algebra TA">
-      </div>
-      <div class="exp-details">
-        <p><strong>Teaching Assistant</strong>, NCKU Linear Algebra (2025 Spring)</p>
-        <ul>
-          <li>Assisted in course planning, led discussion sections, and graded assignments.</li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="exp-item">
-      <div class="exp-thumb">
-        <img src="assets/experience/nxp_intern.png" alt="NXP Internship">
-      </div>
-      <div class="exp-details">
-        <p><strong>Industry Internship</strong> - NXP Semiconductors (2023.2-2023.8)</p>
-        <ul>
-          <li>Developed automated data preprocessing tools, algorithms, and logic validation scripts for big data.</li>
-          <li>Enhanced existing pipelines for improved performance and maintainability.</li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="exp-item">
-      <div class="exp-thumb">
-        <img src="assets/experience/scratch_instructor.png" alt="Scratch Instructor">
-      </div>
-      <div class="exp-details">
-        <p><strong>Scratch Programming Instructor</strong> (Summer 2021 &amp; 2022)</p>
-        <ul>
-          <li>Taught Scratch to elementary students, boosting communication and teaching skills.</li>
-        </ul>
-      </div>
-    </li>
-  </ul>
+<section id="teaching">
+  <h2 class="chapter">Teaching &amp; industry
+    <svg width="174" height="54" viewBox="0 0 87 27" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Chalkboard, laptop, microchip -->
+      <path fill="currentColor" d="M0 5h22v16H0zm4 16h2v4H4zm12 0h2v4h-2zM0 25h22v1H0z"/>
+      <path fill="#509986" d="M2 7h18v12H2z"/>
+      <path fill="#fff6ce" d="M4 10h6v1H4zm0 3h4v1H4zm9 4h5v1h-5z"/>
+      <path fill="#ffbd4a" d="M14 9h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+      <use href="#next-step" x="24" y="11"/>
+      <path fill="currentColor" d="M37 6h20v16h2v3H35v-3h2z"/>
+      <path fill="#739eff" d="M39 8h16v12H39z"/>
+      <path fill="#fff" d="M41 11h2v2h2v2h-2v2h-2v-2h1v-2h-1zm6 5h5v1h-5z"/>
+      <use href="#next-step" x="60" y="11"/>
+      <path fill="currentColor" d="M71 7h14v14H71zm-2 18h18v1H69z"/>
+      <path fill="#739eff" d="M73 9h10v10H73z"/>
+      <path fill="#ffd063" d="M76 12h4v4h-4zM73 4h2v4h-2zm4 0h2v4h-2zm4 0h2v4h-2zM73 20h2v4h-2zm4 0h2v4h-2zm4 0h2v4h-2zM69 10h3v2h-3zm0 6h3v2h-3zm15-6h3v2h-3zm0 6h3v2h-3z"/>
+    </svg>
+  </h2>
+  <dl>
+    <dt>Spring 2026</dt>
+    <dd><strong>Teaching Assistant · NCKU</strong><br>Multimedia Analysis in Sports Technology. I helped design and grade assignments.</dd>
+    <dt>Fall 2025</dt>
+    <dd><strong>Teaching Assistant · TAICA</strong><br>Introduction to Artificial Intelligence. I helped plan the course, designed assignments, and graded work for students from over 50 universities.</dd>
+    <dt>Spring 2025</dt>
+    <dd><strong>Teaching Assistant · NCKU</strong><br>Linear Algebra. I led discussion sections, helped plan the course, and graded assignments.</dd>
+    <dt>Feb–Aug 2023</dt>
+    <dd><strong>Software Intern · NXP Semiconductors</strong><br>I built tools to automate data preprocessing and validation and improved the performance and maintainability of existing pipelines.</dd>
+    <dt>2021 &amp; 2022</dt>
+    <dd><strong>Scratch Programming Instructor</strong><br>I taught elementary school students to code in Scratch in the summers of 2021 and 2022.</dd>
+  </dl>
 </section>
 
 <section id="award">
-  <h2>Awards & Others</h2>
-  <ul>
-    <li>
-      <strong>Best Team Award</strong> - Critical Care Data Science Conference &amp; Taiwan Datathon 2024  
-      Received for outstanding team collaboration and high-performance ICU data analysis with senior clinicians.
-    </li>
-    <li>
-      <strong>Academic Excellence Award</strong> - NSYSU 2020
-    </li>
-    <li>
-      <strong>Paper Reviewer</strong>, ACM Multimedia Asia (MMAsia)
-    </li>
-    <li>
-      <strong>Paper Reviewer</strong>, IEEE Transactions on Multimedia (TMM)
-    </li>
-  </ul>
+  <h2 class="chapter">Awards &amp; service
+    <svg width="174" height="54" viewBox="0 0 87 27" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Paper, review, trophy -->
+      <g id="sheet">
+        <path fill="currentColor" d="M3 4h11v2h2v2h2v16H3zm-2 21h19v1H1z"/>
+        <path fill="#ffebbd" d="M5 6h8v4h3v12H5z"/>
+        <path fill="#3863bd" d="M7 11h7v2H7zm0 4h6v1H7zm0 3h4v1H7z"/>
+      </g>
+      <use href="#next-step" x="22" y="11"/>
+      <use href="#sheet" x="33"/>
+      <path fill="#509986" d="M45 16h3v3h2v-3h2v-3h3v4h-2v3h-2v3h-3v-2h-3z"/>
+      <use href="#next-step" x="57" y="11"/>
+      <path fill="#b66a1d" d="M71 4h12v3h4v7h-2v2h-4v2h-2v4h4v3H71v-3h4v-4h-2v-2h-4v-2h-2V7h4z"/>
+      <path fill="#ffbd4a" d="M72 5h10v9h-2v2h-6v-2h-2zm4 12h2v6h-2zm-4 6h10v1H72z"/>
+      <path fill="var(--bg)" d="M69 9h2v5h-2zm14 0h2v5h-2z"/>
+      <path fill="#fff2b5" d="M73 6h2v6h-2z"/>
+      <path fill="currentColor" d="M67 25h20v1H67z"/>
+    </svg>
+  </h2>
+  <dl>
+    <dt>2024</dt><dd><strong>Best Team Award</strong><br>Critical Care Data Science Conference &amp; Taiwan Datathon. Our team worked with senior clinicians to analyze ICU data.</dd>
+    <dt>2020</dt><dd><strong>Academic Excellence Award</strong><br>National Sun Yat-sen University</dd>
+    <dt>Peer review</dt><dd><strong>Paper reviewer</strong><br>ACM Multimedia Asia (MMAsia) and IEEE Transactions on Multimedia (TMM)</dd>
+  </dl>
 </section>

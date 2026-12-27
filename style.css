@@ -72,20 +72,16 @@ article > a,.post-published { font:14px/1.5 -apple-system,BlinkMacSystemFont,san
 article p { margin:1em 0 }
 .post-entry-title { margin:28px 0 8px }
 .post-published { color:var(--muted); margin:0 0 28px }
-.publications-list,.experience-list { list-style:none; padding:0 }
-.pub-item,.exp-item { display:grid; gap:26px; grid-template-columns:24% 1fr; border-top:1px solid var(--border); padding:22px 0; align-items:center }
-.pub-image img,.exp-thumb img { width:100%; height:122px; object-fit:contain; border-radius:6px }
+.publications-list { list-style:none; padding:0 }
+.pub-item { display:grid; gap:26px; grid-template-columns:24% 1fr; border-top:1px solid var(--border); padding:22px 0; align-items:center }
+.pub-image img { width:100%; height:122px; object-fit:contain; border-radius:6px }
 .pub-details p { color:var(--text); font-size:18px; line-height:1.4 }
 .pub-details a { font-size:14px }
 #section li ul { padding:0; list-style:none; margin-top:8px; font-size:15px }
 #section li li + li { margin-top:5px }
-.exp-item { grid-template-columns:92px 1fr; padding:15px 0 }
-.exp-thumb img { height:70px }
-dl { display:grid; grid-template-columns:100px 1fr; gap:18px 16px; margin:20px 0 36px }
+dl { display:grid; grid-template-columns:118px minmax(0,1fr); gap:18px 16px; margin:20px 0 36px }
 dt { padding-top:3px }
 dd { margin:0 }
-#award ul { padding-left:20px }
-#award li { margin:10px 0 }
 #twelve-weeks .tw-grid-wrap { max-width:100%; overflow-x:auto }
 #twelve-weeks .tw-goals { flex-wrap:wrap }
 
@@ -118,7 +114,6 @@ dd { margin:0 }
   h2,.post-entry-title { font-size:30px }
   .pub-item { display:block }
   .pub-image img { object-position:left; margin-bottom:16px }
-  .exp-item { grid-template-columns:56px 1fr; gap:15px; align-items:start }
   dl { display:block }
   dt { margin-top:15px }
   footer { font-size:12px }
@@ -154,8 +149,13 @@ body:not(.light) .sketch { filter:drop-shadow(0 0 1px #fff9) }
   .note:is(:hover,:focus-visible) .sketch { transform:translateY(-2px) rotate(-8deg) }
 }
 @media(min-width:641px) { .writing .note { grid-template-columns:24px minmax(0,1fr) auto } }
-.garden,.research-line { display:flex; align-items:center; justify-content:space-between; gap:8px }
-.research-line svg { max-width:48%; height:auto }
+.garden,.chapter { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.chapter { border-top:1px solid var(--border); padding-top:16px; font-size:clamp(25px,4vw,32px) }
+.chapter svg { flex:none; max-width:37%; height:auto }
+@media(max-width:540px) {
+  .chapter { flex-wrap:wrap; row-gap:10px }
+  .chapter svg { width:116px; max-width:100% }
+}
 #sprout [data-at]:not(.grown) { display:none }
 
 /* Small RPG cues around the portfolio */
@@ -248,11 +248,11 @@ body:has(#twelve-weeks) .trail { display:none }
 
 /* A keyboard-navigable trail, with one story open at a time. */
 .journey {
-  min-width:0; margin:28px 0 0; padding:0; border:0;
+  min-width:0; margin:0 0 32px; padding:0; border:0;
   border-top:1px solid var(--border);
 }
 .journey legend {
-  padding:0 16px 0 0; font:29px/1.2 var(--serif);
+  padding:0 16px 0 0; font:clamp(30px,4vw,36px)/1.2 var(--serif);
   color:var(--text); letter-spacing:-.035em;
 }
 .route {
