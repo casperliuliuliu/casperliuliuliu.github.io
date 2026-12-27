@@ -37,7 +37,7 @@ async function render() {
   }
   view.textContent = 'Loading…';
   try {
-    const response = await fetch(article ? 'posts/' + file + '.html' : 'sections/' + page + '.html', {signal});
+    const response = await fetch(article ? 'posts/' + file + '.html' : 'sections/' + page + '.html', {signal, cache: 'no-cache'});
     if (!response.ok) throw Error(response.status);
     const html = await response.text();
     if (signal.aborted) return;
