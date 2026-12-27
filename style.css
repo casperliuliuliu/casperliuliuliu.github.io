@@ -24,7 +24,11 @@ button { cursor:pointer; color:inherit; font:inherit }
 header,nav,.brand,.links,footer,.note { display:flex; align-items:center }
 header { padding:20px 0; border-bottom:1px solid var(--border); gap:24px }
 .brand { gap:10px; font-size:17px; letter-spacing:-.5px; font-weight:680; color:var(--text); margin-right:auto }
-.brand img { image-rendering:pixelated }
+/* Trace the pixel silhouette so the original navy canvas stays hidden. */
+.brand img {
+  image-rendering:pixelated;
+  clip-path:polygon(14% 21%,19% 21%,19% 13%,24% 13%,24% 8%,30% 8%,30% 4%,35% 4%,35% 0,66% 0,66% 4%,75% 4%,75% 9%,81% 9%,81% 14%,86% 14%,86% 41%,81% 41%,81% 52%,86% 52%,86% 62%,81% 62%,81% 67%,72% 67%,72% 73%,90% 73%,90% 86%,85% 86%,85% 92%,76% 92%,76% 97%,64% 97%,64% 92%,60% 92%,60% 100%,14% 100%,14% 96%,23% 96%,23% 92%,18% 92%,18% 86%,14% 86%,14% 73%,19% 73%,19% 68%,30% 68%,30% 61%,25% 61%,25% 55%,20% 55%,20% 49%,14% 41%);
+}
 nav { gap:clamp(16px,2.3vw,30px); font-size:14px; font-weight:500 }
 nav a,footer a { color:var(--muted) }
 nav [aria-current],nav a:hover,footer a:hover { color:var(--accent) }
@@ -53,7 +57,15 @@ h2,.post-entry-title { font-size:36px; line-height:1.2; letter-spacing:-.035em; 
 h2 a,.note { color:var(--text) }
 h2 span { font:18px sans-serif; vertical-align:3px }
 .paper { display:grid; grid-template-columns:108px 1fr; align-items:center; gap:18px; padding:14px 0; font-size:14px; line-height:1.4; color:var(--ink) }
-.paper img { background:white; width:100%; height:74px; object-fit:contain; border:1px solid var(--border); border-radius:5px }
+/* Keep diagram labels intact and round the artwork, not its letterbox. */
+.paper img,.pub-image img { width:auto; height:auto; max-width:100%; max-height:100%; border-radius:6px }
+.paper img { justify-self:center; max-height:90px }
+.pub-image { display:grid; place-items:center; width:100%; aspect-ratio:4/3; grid-template:100% / 100% }
+/* Blend white paper into the theme without changing photos or app artwork. */
+body.light :is(.exp-logo,.paper img,#publications img,.diagram,.photo-diagram) { mix-blend-mode:multiply }
+body:not(.light) :is(.exp-logo:not(.seal,.wordmark,.taica),.paper img,#publications img,.diagram) {
+  filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen;
+}
 .paper h3 { font-size:17px; letter-spacing:-.03em; color:var(--text); margin:2px 0 }
 small { color:var(--accent); letter-spacing:.06em; font-size:11px; font-weight:bold }
 .note { justify-content:space-between; gap:14px; padding:15px 0; font-size:16px; line-height:1.45 }
@@ -73,8 +85,7 @@ article p { margin:1em 0 }
 .post-entry-title { margin:28px 0 8px }
 .post-published { color:var(--muted); margin:0 0 28px }
 .publications-list { list-style:none; padding:0 }
-.pub-item { display:grid; gap:26px; grid-template-columns:24% 1fr; border-top:1px solid var(--border); padding:22px 0; align-items:center }
-.pub-image img { width:100%; height:122px; object-fit:contain; border-radius:6px }
+.pub-item { display:grid; gap:26px; grid-template-columns:min(24%,180px) minmax(0,1fr); border-top:1px solid var(--border); padding:22px 0; align-items:center }
 .pub-details p { color:var(--text); font-size:18px; line-height:1.4 }
 .pub-details a { font-size:14px }
 #section li ul { padding:0; list-style:none; margin-top:8px; font-size:15px }
@@ -110,7 +121,7 @@ article p { margin:1em 0 }
   #section .note { align-items:start; flex-direction:column; gap:4px }
   h2,.post-entry-title { font-size:30px }
   .pub-item { display:block }
-  .pub-image img { object-position:left; margin-bottom:16px }
+  .pub-image { width:min(160px,55%); margin-bottom:16px }
   footer { font-size:12px }
 }
 @media(max-width:440px) {
@@ -151,8 +162,15 @@ body:not(.light) .sketch { filter:drop-shadow(0 0 1px #fff9) }
   display:grid; grid-template-columns:64px minmax(0,1fr); gap:22px;
   align-items:center; padding:16px 0; border-top:1px solid var(--border);
 }
-.exp-item > img { width:56px; height:56px; justify-self:center }
-.exp-logo { object-fit:contain; padding:4px; background:#fff; border-radius:9px }
+.exp-item > img { width:var(--mark,48px); height:var(--mark,48px); object-fit:contain; justify-self:center }
+/* Preserve the original seal colors and compensate for whitespace in wordmarks. */
+.exp-logo.seal { clip-path:circle(49.8%) }
+.exp-logo.wordmark { --mark:64px }
+body:not(.light) .wordmark { filter:brightness(1.45) }
+/* The TAICA line art has a black matte instead of white. */
+body.light .taica { filter:brightness(5) grayscale(1) invert(1) }
+body:not(.light) .taica { filter:brightness(6) grayscale(.55); mix-blend-mode:screen }
+.exp-logo[src$="/toronto.png"] { --mark:54px }
 body:not(.light) .exp-item > img:not(.exp-logo) { filter:drop-shadow(0 0 1px #fff9) }
 .exp-date { display:block; margin-bottom:3px }
 #section .exp-details ul { margin-top:4px }
@@ -279,7 +297,7 @@ body:has(#twelve-weeks) .trail { display:none }
 }
 .route label:nth-of-type(even)::after { transform:skewY(-8deg) }
 .route label img {
-  box-sizing:content-box; padding:7px; border:2px solid var(--border);
+  box-sizing:content-box; width:28px; height:28px; padding:7px; border:2px solid transparent;
   border-radius:50%; background:var(--bg);
 }
 .route label span {
@@ -287,7 +305,7 @@ body:has(#twelve-weeks) .trail { display:none }
 }
 .route input:checked + label,.route label:hover { color:var(--accent) }
 .route input:checked + label img {
-  background:#fff2c7; border-color:#d99b31; box-shadow:0 3px #ac7022;
+  border-color:#d99b31; box-shadow:0 2px #ac7022;
 }
 .route input:focus-visible + label { outline:2px solid var(--accent); outline-offset:1px }
 .route p { display:none; grid-column:1/-1; grid-row:2; max-width:680px; margin:16px auto 0; text-align:center }
