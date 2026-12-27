@@ -76,7 +76,9 @@ function showSketchbook() {
 }
 
 // One clock keeps both grippers on the same parcel through the handoff.
-function paintDelivery(t, parts) {
+function paintDelivery(seconds, parts) {
+  // Slow the relay, then give the arm time to inspect the delivery.
+  const t = seconds / 1.25;
   const progress = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   const ease = (a, b) => {
     const u = progress(a, b);
@@ -99,13 +101,37 @@ function paintDelivery(t, parts) {
   move(parts.fork, 0, fork);
   move(parts.hopper, courier, feet);
   move(parts.grip, 0, grip);
+  // Approach, make a tentative tug, then lift and carefully lower the box.
+  const approach = ease(7.1, 8.25);
+  const retreat = ease(12.45, 13.8);
+  const wristX = 24 + 11 * (approach - retreat);
+  const boxY = -3 * arc(8.45, 8.95, 1) - 7 * ease(9.5, 10.15) + 47 * ease(10.35, 12.2);
+  const padY = -10 - 2 * approach - arc(7.1, 8.25, 8)
+    + boxY - 38 * retreat;
+  move(parts.magnet, wristX, padY);
+  parts.lamp.setAttribute('fill', t >= 8.25 && t < 12.4 ? '#67f4b5' : '#ffad46');
+
+  // Solve for the elbow of two equal 22-unit links from the frame to the wrist.
+  const dx = wristX - 12;
+  const dy = padY - 5 + 6;
+  const h = Math.sqrt(22 ** 2 / (dx * dx + dy * dy) - .25);
+  const ex = 12 + dx / 2 + dy * h;
+  const ey = -6 + dy / 2 - dx * h;
+  const path = 'M12 -6L' + ex + ' ' + ey + 'L' + wristX + ' ' + (padY - 5);
+  for (const line of [parts.armOutline, parts.armMetal, parts.armShine]) line.setAttribute('d', path);
+  move(parts.elbow, ex, ey);
+  const blink = (t > 2 && t < 2.14) || (t > 9 && t < 9.16);
+  parts.lens.setAttribute('transform', blink ? 'scale(1 .16)' : 'scale(1)');
+  parts.surprise.setAttribute('opacity', t > 8.88 && t < 9.5 ? 1 : 0);
+  move(parts.pupil, t > 8.95 && t < 9.5 ? -2 : (wristX - ex) / 11, (padY - ey) / 14);
+
   if (t < 3.4) move(parts.cargo, truck + 18, 43 + fork);
   else if (t < 6.1) move(parts.cargo, courier - 16, feet + grip);
-  else move(parts.cargo, 35, 40 * progress(6.1, 6.75) ** 2 - arc(6.75, 7.05, 3));
+  else move(parts.cargo, 35, boxY);
 }
 
 const crew = document.querySelector('.crew');
-const parts = Object.fromEntries(['lift','fork','hopper','grip','cargo'].map(id => [id, crew.querySelector('#' + id)]));
+const parts = Object.fromEntries(['lift','fork','hopper','grip','cargo','armOutline','armMetal','armShine','magnet','elbow','lens','pupil','lamp','surprise'].map(id => [id, crew.querySelector('#' + id)]));
 const track = document.querySelector('.sweep');
 const vacuum = track.querySelector('svg');
 const crumbs = Array.from({length: 12}, () => {
@@ -165,7 +191,7 @@ function tick(now) {
   if (!running) return;
   elapsed += Math.min(64, now - (previous ?? now)) / 1000;
   previous = now;
-  paintDelivery(elapsed % 9, parts);
+  paintDelivery(elapsed % 18, parts);
   sweep(elapsed);
   frame = requestAnimationFrame(tick);
 }
