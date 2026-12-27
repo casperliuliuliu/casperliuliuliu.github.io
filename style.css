@@ -151,14 +151,14 @@ body:not(.light) .sketch { filter:drop-shadow(0 0 1px #fff9) }
   display:grid; grid-template-columns:64px minmax(0,1fr); gap:22px;
   align-items:center; padding:16px 0; border-top:1px solid var(--border);
 }
-.exp-item > svg, .exp-logo { width:56px; height:56px; justify-self:center }
+.exp-item > img { width:56px; height:56px; justify-self:center }
 .exp-logo { object-fit:contain; padding:4px; background:#fff; border-radius:9px }
-body:not(.light) .exp-item > svg { filter:drop-shadow(0 0 1px #fff9) }
+body:not(.light) .exp-item > img:not(.exp-logo) { filter:drop-shadow(0 0 1px #fff9) }
 .exp-date { display:block; margin-bottom:3px }
 #section .exp-details ul { margin-top:4px }
 @media(max-width:640px) {
   .exp-item { grid-template-columns:40px minmax(0,1fr); gap:12px; align-items:start }
-  .exp-item > svg, .exp-logo { width:40px; height:40px; margin-top:3px }
+  .exp-item > img { width:40px; height:40px; margin-top:3px }
 }
 #sprout [data-at]:not(.grown) { display:none }
 
@@ -278,7 +278,7 @@ body:has(#twelve-weeks) .trail { display:none }
   transform:skewY(8deg);
 }
 .route label:nth-of-type(even)::after { transform:skewY(-8deg) }
-.route label :is(img,svg) {
+.route label img {
   box-sizing:content-box; padding:7px; border:2px solid var(--border);
   border-radius:50%; background:var(--bg);
 }
@@ -286,7 +286,7 @@ body:has(#twelve-weeks) .trail { display:none }
   margin:7px 0 1px; color:var(--muted); font:12px/1.4 ui-monospace,monospace;
 }
 .route input:checked + label,.route label:hover { color:var(--accent) }
-.route input:checked + label :is(img,svg) {
+.route input:checked + label img {
   background:#fff2c7; border-color:#d99b31; box-shadow:0 3px #ac7022;
 }
 .route input:focus-visible + label { outline:2px solid var(--accent); outline-offset:1px }
@@ -297,7 +297,7 @@ body:has(#twelve-weeks) .trail { display:none }
   .route label,.route label:nth-of-type(even) {
     display:flex; margin:0; gap:14px; padding:7px 3px;
   }
-  .route label :is(img,svg) { width:22px; height:22px; padding:5px }
+  .route label img { width:22px; height:22px; padding:5px }
   .route label span { margin:0 }
   .route label:not(:last-of-type)::after { display:none }
   .route::before {
