@@ -151,13 +151,14 @@ body:not(.light) .sketch { filter:drop-shadow(0 0 1px #fff9) }
   display:grid; grid-template-columns:64px minmax(0,1fr); gap:22px;
   align-items:center; padding:16px 0; border-top:1px solid var(--border);
 }
-.exp-item > svg { width:56px; height:56px; justify-self:center }
+.exp-item > svg, .exp-logo { width:56px; height:56px; justify-self:center }
+.exp-logo { object-fit:contain; padding:4px; background:#fff; border-radius:9px }
 body:not(.light) .exp-item > svg { filter:drop-shadow(0 0 1px #fff9) }
 .exp-date { display:block; margin-bottom:3px }
 #section .exp-details ul { margin-top:4px }
 @media(max-width:640px) {
   .exp-item { grid-template-columns:40px minmax(0,1fr); gap:12px; align-items:start }
-  .exp-item > svg { width:40px; height:40px; margin-top:3px }
+  .exp-item > svg, .exp-logo { width:40px; height:40px; margin-top:3px }
 }
 #sprout [data-at]:not(.grown) { display:none }
 
