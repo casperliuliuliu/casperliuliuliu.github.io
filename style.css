@@ -245,3 +245,60 @@ body:has(#twelve-weeks) .trail { display:none }
   .crew { min-height:44px; display:flex; align-items:flex-start }
   .sweep svg { width:26px; height:16px }
 }
+
+/* A keyboard-navigable trail, with one story open at a time. */
+.journey {
+  min-width:0; margin:28px 0 0; padding:0; border:0;
+  border-top:1px solid var(--border);
+}
+.journey legend {
+  padding:0 16px 0 0; font:29px/1.2 var(--serif);
+  color:var(--text); letter-spacing:-.035em;
+}
+.route {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+  position:relative; margin-top:16px; isolation:isolate;
+}
+.route input {
+  position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+}
+.route label {
+  position:relative; grid-column:var(--stop); grid-row:1; align-self:start;
+  display:grid; justify-items:center; cursor:pointer; padding:4px 0;
+  font-size:14px; line-height:1.4; font-weight:600;
+}
+.route label:nth-of-type(even) { margin-top:18px }
+.route label:not(:last-of-type)::after {
+  content:""; position:absolute; left:50%; top:26px; z-index:-1;
+  width:100%; border-top:2px dashed #939caa; transform-origin:left;
+  transform:skewY(8deg);
+}
+.route label:nth-of-type(even)::after { transform:skewY(-8deg) }
+.route label :is(img,svg) {
+  box-sizing:content-box; padding:7px; border:2px solid var(--border);
+  border-radius:50%; background:var(--bg);
+}
+.route label span {
+  margin:7px 0 1px; color:var(--muted); font:12px/1.4 ui-monospace,monospace;
+}
+.route input:checked + label,.route label:hover { color:var(--accent) }
+.route input:checked + label :is(img,svg) {
+  background:#fff2c7; border-color:#d99b31; box-shadow:0 3px #ac7022;
+}
+.route input:focus-visible + label { outline:2px solid var(--accent); outline-offset:1px }
+.route p { display:none; grid-column:1/-1; grid-row:2; max-width:680px; margin:16px auto 0; text-align:center }
+.route input:checked + label + p { display:block }
+@media(max-width:700px) {
+  .route { display:block; margin-top:10px }
+  .route label,.route label:nth-of-type(even) {
+    display:flex; margin:0; gap:14px; padding:7px 3px;
+  }
+  .route label :is(img,svg) { width:22px; height:22px; padding:5px }
+  .route label span { margin:0 }
+  .route label:not(:last-of-type)::after { display:none }
+  .route::before {
+    content:""; position:absolute; left:20px; top:20px; bottom:20px;
+    border-left:2px dashed #939caa; z-index:-1;
+  }
+  .route p { margin:3px 0 10px 53px; text-align:left; font-size:14px }
+}
