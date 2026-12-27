@@ -224,3 +224,31 @@ body:has(#twelve-weeks) .trail { display:none }
 @media(max-width:540px) {
   nav { display:flex; justify-content:flex-start; gap:12px 19px; flex-wrap:wrap }
 }
+
+/* Each catch takes 10% of the loop. The ball travels at constant horizontal speed. */
+.catch {
+  display:block; width:100%; min-height:44px; margin-top:10px;
+  background:none; border:0; padding:0; color:var(--text);
+}
+.catch svg { display:block; width:100%; height:auto; overflow:visible }
+.catch .pass { animation:pass-ball 4s linear infinite }
+.catch .lob { animation:lob-ball 4s infinite }
+.catch .blue-bot { animation:catch-ball 4s infinite }
+.catch .red-bot { animation:catch-ball 4s -2s infinite }
+.catch.paused g { animation-play-state:paused }
+@keyframes pass-ball {
+  0%,10%,100% { transform:translateX(0) }
+  50%,60% { transform:translateX(50px) }
+}
+@keyframes lob-ball {
+  4%,54% { transform:translateY(1px) }
+  0%,9%,10%,50%,59%,60%,100% { transform:translateY(0); animation-timing-function:cubic-bezier(.33,.67,.67,1) }
+  30%,80% { transform:translateY(-24px); animation-timing-function:cubic-bezier(.33,0,.67,.33) }
+}
+@keyframes catch-ball {
+  0%,9%,100% { transform:translateY(0) }
+  4% { transform:translateY(1px) }
+}
+@media(max-width:820px) {
+  .catch { margin-top:4px }
+}

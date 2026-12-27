@@ -74,3 +74,16 @@ function showSketchbook() {
     viewer.showModal();
   });
 }
+
+// Keep both robots and the ball in sync when visitors pause the scene.
+const catchScene = document.querySelector('.catch');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function pauseCatch(paused) {
+  catchScene.classList.toggle('paused', paused);
+  catchScene.title = (paused ? 'Resume' : 'Pause') + ' robots playing catch';
+  catchScene.setAttribute('aria-label', catchScene.title);
+}
+pauseCatch(reducedMotion.matches);
+catchScene.hidden = false;
+catchScene.addEventListener('click', () => pauseCatch(!catchScene.classList.contains('paused')));
+reducedMotion.addEventListener('change', event => pauseCatch(event.matches));
