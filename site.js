@@ -75,15 +75,114 @@ function showSketchbook() {
   });
 }
 
-// Keep both robots and the ball in sync when visitors pause the scene.
-const catchScene = document.querySelector('.catch');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function pauseCatch(paused) {
-  catchScene.classList.toggle('paused', paused);
-  catchScene.title = (paused ? 'Resume' : 'Pause') + ' robots playing catch';
-  catchScene.setAttribute('aria-label', catchScene.title);
+// One clock keeps both grippers on the same parcel through the handoff.
+function paintDelivery(t, parts) {
+  const progress = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const ease = (a, b) => {
+    const u = progress(a, b);
+    return u * u * (3 - 2 * u);
+  };
+  const arc = (a, b, height) => {
+    const u = progress(a, b);
+    return height * 4 * u * (1 - u);
+  };
+  const move = (part, x, y) => part.setAttribute('transform', 'translate(' + Math.round(x) + ' ' + Math.round(y) + ')');
+
+  // The ground is at y=43 and the bottom of the photograph is y=0.
+  const truck = 17 + 47 * (ease(.5, 2.6) - ease(3.7, 5.8));
+  const fork = -3 - 9 * (ease(2.6, 3.2) - ease(3.55, 4.1));
+  const courier = 98 - 21 * progress(3.84, 4.55) - 26 * progress(4.85, 5.5) + 47 * progress(7.2, 8.25);
+  const feet = 43 * (1 - progress(3.7, 4.55) + progress(7.2, 8.25))
+    - arc(3.7, 4.55, 23) - arc(4.85, 5.5, 10) - arc(7.2, 8.25, 23);
+  const grip = -12 + 12 * (ease(5.6, 6.05) - ease(6.3, 6.8));
+  move(parts.lift, truck, 43);
+  move(parts.fork, 0, fork);
+  move(parts.hopper, courier, feet);
+  move(parts.grip, 0, grip);
+  if (t < 3.4) move(parts.cargo, truck + 18, 43 + fork);
+  else if (t < 6.1) move(parts.cargo, courier - 16, feet + grip);
+  else move(parts.cargo, 35, 40 * progress(6.1, 6.75) ** 2 - arc(6.75, 7.05, 3));
 }
-pauseCatch(reducedMotion.matches);
-catchScene.hidden = false;
-catchScene.addEventListener('click', () => pauseCatch(!catchScene.classList.contains('paused')));
-reducedMotion.addEventListener('change', event => pauseCatch(event.matches));
+
+const crew = document.querySelector('.crew');
+const parts = Object.fromEntries(['lift','fork','hopper','grip','cargo'].map(id => [id, crew.querySelector('#' + id)]));
+const track = document.querySelector('.sweep');
+const vacuum = track.querySelector('svg');
+const crumbs = Array.from({length: 12}, () => {
+  const crumb = document.createElement('i');
+  crumb.hidden = true;
+  track.prepend(crumb);
+  return crumb;
+});
+let nextCrumb = 0;
+function sprinkle(position) {
+  for (const offset of [-.019, 0, .012]) {
+    const crumb = crumbs[nextCrumb++ % crumbs.length];
+    crumb.position = Math.min(.98, Math.max(.02, position + offset));
+    crumb.style.left = (crumb.position * 100) + '%';
+    crumb.hidden = false;
+  }
+}
+const columns = document.querySelector('.columns');
+function leaveCrumbs(event) {
+  const link = event.target.closest('a');
+  if (!running || !link || link.contains(event.relatedTarget)) return;
+  const bounds = track.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  if (bounds.width) sprinkle((box.left + box.width / 2 - bounds.left) / bounds.width);
+}
+columns.addEventListener('pointerover', leaveCrumbs);
+columns.addEventListener('focusin', leaveCrumbs);
+
+let lastPass = -1;
+function sweep(seconds) {
+  const pass = Math.floor(seconds / 10);
+  const direction = pass % 2 ? -1 : 1;
+  const fraction = seconds / 10 - pass;
+  const position = direction > 0 ? fraction : 1 - fraction;
+  if (pass !== lastPass) {
+    lastPass = pass;
+    sprinkle(direction > 0 ? .31 : .69);
+    sprinkle(direction > 0 ? .81 : .19);
+  }
+  vacuum.style.left = (position * 100) + '%';
+  vacuum.style.transform = 'translateX(-' + (position * 100) + '%) scaleX(' + direction + ')';
+  const width = track.clientWidth;
+  const botWidth = vacuum.clientWidth;
+  const left = position * (width - botWidth);
+  for (const crumb of crumbs) {
+    const x = crumb.position * width;
+    if (x >= left && x <= left + botWidth) crumb.hidden = true;
+  }
+}
+
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let paused = motionPreference.matches;
+let running = false;
+let elapsed = 0;
+let frame, previous;
+function tick(now) {
+  if (!running) return;
+  elapsed += Math.min(64, now - (previous ?? now)) / 1000;
+  previous = now;
+  paintDelivery(elapsed % 9, parts);
+  sweep(elapsed);
+  frame = requestAnimationFrame(tick);
+}
+function syncCrew() {
+  cancelAnimationFrame(frame);
+  previous = undefined;
+  running = !paused && !home.hidden && !document.hidden;
+  crew.classList.toggle('paused', paused);
+  crew.title = (paused ? 'Play' : 'Pause') + ' the robot crew';
+  crew.setAttribute('aria-label', crew.title);
+  if (running) frame = requestAnimationFrame(tick);
+}
+crew.hidden = track.hidden = false;
+paintDelivery(0, parts);
+sweep(0);
+crew.onclick = () => { paused = !paused; syncCrew(); };
+motionPreference.addEventListener('change', event => { paused = event.matches; syncCrew(); });
+document.addEventListener('visibilitychange', syncCrew);
+window.addEventListener('hashchange', syncCrew);
+syncCrew();
