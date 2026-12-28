@@ -32,8 +32,8 @@ async function render() {
   request = new AbortController();
   const {signal} = request;
   const [slug, file] = location.hash.slice(1).split('/');
-  const page = slug === 'drawings' ? 'post' : pages.has(slug) ? slug : 'about';
-  const article = slug === 'post' && file && /^[\w-]+$/.test(file);
+  const page = pages.has(slug) ? slug : 'about';
+  const article = page === 'post' && file && /^[\w-]+$/.test(file);
   pages.forEach((link, key) => {
     if (key === page) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -44,6 +44,10 @@ async function render() {
   view.replaceChildren();
   window.scrollTo(0, 0);
   if (!home.hidden) return;
+  if (page === 'drawings') {
+    showSketchbook();
+    return;
+  }
   view.textContent = 'Loading…';
   try {
     const response = await fetch(article ? 'posts/' + file + '.html' : 'sections/' + page + '.html', {signal, cache: 'no-cache'});
@@ -55,10 +59,6 @@ async function render() {
       document.title = view.querySelector('h3').textContent + ' · Casper Liu';
     } else {
       view.innerHTML = html;
-      if (page === 'post') {
-        showSketchbook();
-        if (slug === 'drawings') view.querySelector('.sketchbook').scrollIntoView();
-      }
       if (page === 'twelve') await initTwelveFromJson();
     }
   } catch (error) {
