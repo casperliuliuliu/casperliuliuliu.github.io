@@ -2,18 +2,10 @@
 
   <div class="tw-header">
     <h2>12-week quest log</h2>
-    <p class="tw-sub">Select a goal to see its progress. Pick a day to read the log.</p>
+    <p class="tw-sub">Pick a day to read the log.</p>
   </div>
 
-  <!-- Goal filter (optional but recommended) -->
   <div class="tw-controls">
-    <div class="tw-goals" role="tablist" aria-label="Goal selector">
-      <button class="tw-goal-btn active" data-goal="all" type="button">All</button>
-      <button class="tw-goal-btn" data-goal="g1" type="button">3 papers</button>
-      <button class="tw-goal-btn" data-goal="g2" type="button">100k NTD</button>
-      <button class="tw-goal-btn" data-goal="g3" type="button">Japanese N2</button>
-    </div>
-
     <div class="tw-legend" aria-label="Intensity legend">
       <span class="tw-legend-label">Less</span>
       <span class="tw-cell lv0"></span>
@@ -112,24 +104,10 @@
       margin: 1rem 0 1.2rem;
     }
 
-    .tw-goals { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .tw-goal-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 0.55rem 0.8rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .tw-goal-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .tw-goal-btn.active { border-color: var(--accent); color: var(--accent); }
     @media (hover: hover) and (pointer: fine) {
       .tw-cell:hover { transform: translateY(-1px); border-color: var(--accent); }
-      .tw-goal-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     }
     .tw-cell:active { transform: scale(0.98); }
-    .tw-goal-btn:active { transform: scale(0.98); }
     #twelve-weeks{
       --cell: 26px;
       --gap: 7px;
@@ -156,11 +134,6 @@
   .tw-controls{
     gap: 0.6rem;
     margin: 0.7rem 0 0.9rem;
-  }
-  .tw-goal-btn{
-    padding: 0.4rem 0.55rem;
-    border-radius: 9px;
-    font-size: 0.85rem;
   }
   .tw-legend-label{
     font-size: 0.8rem;
@@ -214,9 +187,6 @@
   /* activity items tighter */
   .tw-act-item{
     padding: 0.6rem 0.7rem;
-  }
-  .tw-act-detail{
-    font-size: 0.85rem;
   }
   .tw-weekbar-top{
     font-size: 0.85rem;
@@ -310,7 +280,6 @@
     .tw-act-top { display: flex; justify-content: space-between; gap: 0.75rem; }
     .tw-act-name { font-weight: 700; }
     .tw-act-meta { opacity: 0.75; white-space: nowrap; }
-    .tw-act-detail { opacity: 0.75; font-size: 0.9rem; line-height: 1.35; }
 
     /* Donut */
     .tw-donut-wrap { display: flex; justify-content: center; }

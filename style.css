@@ -102,7 +102,6 @@ article p { margin:1em 0 }
 #section li ul { padding:0; list-style:none; margin-top:8px; font-size:15px }
 #section li li + li { margin-top:5px }
 #twelve-weeks .tw-grid-wrap { max-width:100%; overflow-x:auto }
-#twelve-weeks .tw-goals { flex-wrap:wrap }
 
 @media(max-width:820px) {
   header { flex-wrap:wrap; gap:13px; padding:14px 0 }
