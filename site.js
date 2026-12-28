@@ -103,15 +103,21 @@ function paintDelivery(seconds, parts) {
   if (t >= 3.45 && t < 11) move(parts.cargo, 82, feet - 12);
   else move(parts.cargo, truck + 18, 59 + fork);
 
-  // The arm inspects the ledge and reaches down toward the melting snow.
-  const approach = ease(7.1, 8.25);
-  const retreat = ease(12.45, 13.8);
-  const wristX = 24 + 11 * (approach - retreat);
-  const motionY = -3 * arc(8.45, 8.95, 1) - 7 * ease(9.5, 10.15) + 47 * ease(10.35, 12.2);
-  const padY = -10 - 2 * approach - arc(7.1, 8.25, 8)
-    + motionY - 38 * retreat;
-  move(parts.magnet, wristX, padY);
-  parts.lamp.setAttribute('fill', t >= 8.25 && t < 12.4 ? '#67f4b5' : '#ffad46');
+  // Miss once, follow the leaf down, lift it for a look, then let it go.
+  const reachOut = ease(2.7, 4.15);
+  const catchUp = ease(5.25, 6.75);
+  const inspect = ease(7.35, 8.95);
+  const offer = ease(9.5, 10.55);
+  const rest = ease(11.25, 13.25);
+  const wristX = 24 + 20 * reachOut - 12 * catchUp - 3 * inspect + 20 * offer - 25 * rest;
+  const padY = -10 + 20 * reachOut + 8 * catchUp - 29 * inspect + 14 * offer - 13 * rest;
+  const pinch = ease(4.12, 4.38) - ease(4.95, 5.35)
+    + ease(6.74, 7.02) - ease(10.55, 10.94);
+  const gap = 7 - 4 * pinch;
+  const jaws = 'M-3 -1L-' + gap + ' 3v5h2M3 -1L' + gap + ' 3v5h-2';
+  for (const line of [parts.jawRim, parts.jawTips]) line.setAttribute('d', jaws);
+  move(parts.claw, wristX, padY);
+  parts.lamp.setAttribute('fill', t >= 7 && t < 10.8 ? '#67f4b5' : '#ffad46');
 
   // Solve for the elbow of two equal 22-unit links from the frame to the wrist.
   const dx = wristX - 12;
@@ -124,82 +130,54 @@ function paintDelivery(seconds, parts) {
   move(parts.elbow, ex, ey);
   const blink = (t > 2 && t < 2.14) || (t > 9 && t < 9.16);
   parts.lens.setAttribute('transform', blink ? 'scale(1 .16)' : 'scale(1)');
-  parts.surprise.setAttribute('opacity', t > 8.88 && t < 9.5 ? 1 : 0);
+  parts.surprise.setAttribute('opacity', t > 4.38 && t < 4.95 ? 1 : 0);
 
-  // The wind catches a leaf in the snow and blows it onto the arm.
+  // A gust carries the leaf just beyond the first reach.
   const wave = Math.sin(t * Math.PI * 2 / 4.8);
   parts.canopy.setAttribute('transform', 'translate(3 -4) rotate(' + (wave * 2) + ' 115 20)');
   const flutter = (leaf, x, y, angle) => {
     leaf.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ')');
   };
-  const gust = ease(7.15, 8.9);
-  // First a gust blows the leaf off the arm, then a sudden reversal
-  // makes the plow overshoot. The last puff drops it on the roof.
   let x, y, tilt;
-  if (t < 7.15) {
-    const fall = ease(0, 5.8);
-    x = 101 - 85 * fall + 8 * Math.sin(fall * Math.PI * 4);
-    y = 3 + 36 * fall + 4 * Math.sin(fall * Math.PI * 3);
-    tilt = 50 * Math.sin(fall * Math.PI * 5);
-  } else if (t < 9.55) {
-    x = 16 + (ex - 16) * gust - arc(7.15, 8.9, 16);
-    y = 39 + (ey - 49) * gust - arc(7.15, 8.9, 10);
-    tilt = 340 * gust;
+  if (t < 6.75) {
+    const float = ease(0, 4.08);
+    const gust = ease(4.08, 4.92);
+    const settle = ease(5.1, 6.47);
+    x = 101 - 48 * float + 10 * gust - 31 * settle + 4 * Math.sin(4 * Math.PI * float);
+    y = 3 + 18 * float - 10 * gust + 14 * settle + 11 * arc(5.1, 6.75, 1) + 3 * Math.sin(3 * Math.PI * float);
+    tilt = 45 * Math.sin(4 * Math.PI * float) + 180 * (gust + settle);
+  } else if (t < 10.94) {
+    // Match the rounded wrist coordinates so the leaf never slips in the grip.
+    x = Math.round(wristX);
+    y = Math.round(padY) + 7;
+    tilt = 0;
   } else {
-    // The leaf hangs between the open fingers, then slips up and away.
-    const float = ease(9.55, 11.04);
-    const reverse = ease(11.22, 12.14);
-    const home = ease(12.36, 13.48);
-    const escape = ease(11.09, 11.32) - ease(11.55, 12.14)
-      + ease(12.22, 12.49) - ease(12.7, 13.48);
-    x = ex + (101 - ex) * float - 45 * reverse + 60 * home;
-    y = (ey - 10) * (1 - float) + 23 * float - 12 * escape + 3 * home
-      + 13 * ease(13.93, 14.35);
-    x += 8 * ease(13.93, 14.35);
-    tilt = -20 + 40 * Math.sin(float * Math.PI * 4) + 180 * reverse + 180 * home;
+    const drift = ease(11.42, 14.1);
+    x = 49 + 55 * drift + 5 * Math.sin(4 * Math.PI * drift);
+    y = 10 + 11 * ease(10.94, 11.55) + 18 * drift - arc(11.55, 14.1, 6);
+    tilt = 360 * drift;
   }
   flutter(parts.mapleLeaf, x, y, tilt);
   parts.mapleLeaf.setAttribute('opacity', 1 - ease(14.1, 14.4));
-  // Watch the red leaf and look up when it lands on the arm.
   const distance = Math.max(1, Math.hypot(x - ex, y - ey));
-  if (t < 10.7) move(parts.pupil, 2 * (x - ex) / distance, 2 * (y - ey) / distance);
-  else move(parts.pupil, (wristX - ex) / 11, (padY - ey) / 14);
+  move(parts.pupil, 2 * (x - ex) / distance, 2 * (y - ey) / distance);
   parts.curious.setAttribute('opacity', ease(2, 2.3) - ease(3.4, 3.7));
 
   // A gold leaf tickles the sleeper awake.
   const gold = ease(1, 4.1);
   const bounce = arc(4.1, 4.7, 4);
   const outward = ease(4.8, 6.4);
-  // Edge toward the grounded leaf, then flinch when it blows upward.
-  const investigate = -9 * ease(6.52, 7.17) + 13 * ease(7.25, 7.78) - 4 * ease(8.1, 8.65);
-  const plowX = 116 - 60 * outward + investigate + 29 * ease(10.38, 11.04)
-    - 13 * ease(11.65, 12.14) + 44 * ease(12.82, 13.48);
-  const awake = t >= 4.1 && t < 13.93;
+  const back = ease(6.65, 8.1);
+  const plowX = 116 - 60 * (outward - back);
+  const awake = t >= 4.1 && t < 9.3;
   const nod = awake ? 0 : Math.round(1 + Math.sin(t * Math.PI * 2 / 2.4));
-  const facingRight = (t >= 10.32 && t < 11.62) || (t >= 12.8 && t < 13.6);
-  parts.plow.setAttribute('transform', 'translate(' + Math.round(plowX) + ' ' +
-    Math.round(43 - bounce) + ') scale(' + (facingRight ? -1 : 1) + ' 1)');
-  // Stow the claw before turning so it never swings through the plow.
-  const extend = ease(10.54, 11.04) - ease(11.36, 11.61)
-    + ease(11.71, 12.14) - ease(12.51, 12.79);
-  const close = ease(11.18, 11.31) - ease(11.61, 11.71)
-    + ease(12.32, 12.47) - ease(12.79, 12.89);
-  const extension = Math.round(11 * extend);
-  const wrist = 'M-5 -5h-' + extension + 'v-' + Math.round(9 * extend);
-  const gap = Math.round(6 * extend * (1 - close));
-  const jaws = 'M0 0L-' + gap + ' -3v-5h2M0 0L' + gap + ' -3v-5h-2';
-  parts.picker.setAttribute('opacity', ease(10.54, 10.7) - ease(11.45, 11.61)
-    + ease(11.71, 11.87) - ease(12.63, 12.79));
-  move(parts.pincer, -5 - extension, -5 - 9 * extend);
-  for (const line of [parts.pickerRim, parts.pickerRod]) line.setAttribute('d', wrist);
-  for (const line of [parts.jawRim, parts.jawTips]) line.setAttribute('d', jaws);
-  const glance = ease(7.3, 7.8) - ease(10.75, 11.25);
-  move(parts.plowHead, 0, nod - 2 * glance);
+  move(parts.plow, plowX, 43 - bounce);
+  move(parts.plowHead, 0, nod);
   parts.plowEyes.setAttribute('d', awake && !(t > 8.6 && t < 8.8)
     ? 'M-5-8h2v3h-2zm5 0h2v3H0z' : 'M-5-6h3v1h-3zm5 0h2v1H0z');
   move(parts.snooze, 9, -2 * Math.sin(t * Math.PI * 2 / 2.4));
-  parts.snooze.setAttribute('opacity', 1 - ease(1.6, 2.3) + ease(13.93, 14.4));
-  parts.wake.setAttribute('opacity', (t >= 4.1 && t < 4.8) || (t >= 13.5 && t < 13.93) ? 1 : 0);
+  parts.snooze.setAttribute('opacity', 1 - ease(1.6, 2.3) + ease(9.3, 9.9));
+  parts.wake.setAttribute('opacity', t >= 4.1 && t < 4.8 ? 1 : 0);
   flutter(parts.goldLeaf, 110 + 5 * gold + 7 * Math.sin(gold * Math.PI * 2) - 10 * ease(4.1, 4.9),
     5 + 24 * gold - 10 * arc(4.1, 4.9, 1) + 12 * ease(4.9, 5.7), gold * 360 + 240 * ease(4.1, 4.9));
   parts.goldLeaf.setAttribute('opacity', ease(1, 1.4) - ease(5.35, 5.7));
