@@ -48,7 +48,8 @@ h1 span,h2 span { color:var(--accent) }
 .year-track {
   flex:1; height:9px;
   background:
-    linear-gradient(to right,transparent calc(100% - 2px),var(--bg) 0) 0 0 / calc(5% + .1px) 100%,
+    repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),var(--bg) 0 10%) left / calc(100% + 2px) 100%,
+    repeating-linear-gradient(to right,transparent 0 calc(1% - 1px),var(--bg) 0 1%) left / calc(100% + 2px) 100%,
     linear-gradient(to right,var(--accent) var(--elapsed),var(--border) 0);
 }
 .year-percent { color:var(--accent); font-weight:600 }
