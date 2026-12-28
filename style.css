@@ -359,3 +359,28 @@ body:not(.light) .milestone-icon img { filter:drop-shadow(0 0 1px #fff9) }
   }
   .route p { margin:3px 0 10px 57px; text-align:left; font-size:14px }
 }
+
+.writing h3 { font-size:18px; color:var(--text); letter-spacing:-.02em }
+.visual-note {
+  display:flex; align-items:center; gap:clamp(14px,3vw,24px); text-align:left;
+  padding:0; margin:12px 0 30px; border:0; background:none; line-height:1.4;
+}
+.visual-note img { width:clamp(86px,24vw,112px); border-radius:7px }
+.visual-note strong { display:block; font:normal 22px/1.2 var(--serif); color:var(--text); margin-bottom:5px }
+.visual-note small { display:block; margin-top:10px; color:var(--accent); font-weight:600 }
+.visual-note:hover small { text-decoration:underline }
+.slides {
+  width:min(94vw,calc(76vh - 48px),720px);
+  width:min(94vw,calc(76dvh - 48px),720px);
+  max-width:94vw; padding:0; border:0; border-radius:10px;
+  background:var(--bg); color:var(--text);
+}
+.slides::backdrop { background:#0a1123d9 }
+.slide-strip { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain }
+.slide-strip::-webkit-scrollbar { display:none }
+.slide-strip img { flex:0 0 100%; width:100%; aspect-ratio:4/5; scroll-snap-align:start; scroll-snap-stop:always }
+.slides form { display:flex; align-items:center; padding:4px 8px; font-size:14px; font-variant-numeric:tabular-nums }
+.slides button { min-width:44px; height:44px; font-size:22px; background:none; border:0; color:var(--accent) }
+.slides button:disabled { opacity:.35; cursor:default }
+.slides button:last-child { margin-left:auto; font-size:15px }
+body:has(.slides[open]) { overflow:hidden }
