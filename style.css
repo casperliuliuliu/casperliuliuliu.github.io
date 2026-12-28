@@ -256,6 +256,7 @@ body:has(#twelve-weeks) .trail { display:none }
 .sketchbook dialog form { text-align:right; margin-bottom:10px }
 .sketchbook dialog button { color:var(--accent); background:none; border:0 }
 .sketchbook dialog p { margin-top:8px }
+.sketchbook dialog small { color:var(--muted) }
 @media(min-width:821px) and (max-width:940px) {
   header { gap:14px }
   nav { gap:15px; font-size:13px }

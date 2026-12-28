@@ -83,7 +83,9 @@ function showSketchbook() {
     const image = viewer.querySelector('img');
     image.src = link.href;
     image.alt = link.querySelector('img').alt;
-    viewer.querySelector('p').textContent = link.closest('figure').querySelector('figcaption')?.textContent || '';
+    const caption = link.closest('figure').querySelector('figcaption');
+    viewer.querySelector('p').textContent = caption?.textContent || '';
+    viewer.querySelector('small').textContent = caption?.dataset.details || '';
     viewer.showModal();
   });
 }
