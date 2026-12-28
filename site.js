@@ -231,8 +231,12 @@ const crew = document.querySelector('.crew');
 const relay = document.querySelector('.relay');
 const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
-const amr = track.querySelector('.amr');
-const blade = amr.querySelector('.blade');
+const dog = track.querySelector('.robot-dog');
+const dogHead = dog.querySelector('.dog-head');
+const dogTail = dog.querySelector('.dog-tail');
+const farPaws = dog.querySelector('.far-paws');
+const nearPaws = dog.querySelector('.near-paws');
+const legMetal = dog.querySelector('.leg-metal');
 const face = track.querySelector('.cat-face');
 const tail = track.querySelector('.tail');
 const torso = track.querySelector('.torso');
@@ -282,7 +286,7 @@ columns.addEventListener('pointerover', leaveCrumbs);
 columns.addEventListener('focusin', leaveCrumbs);
 
 let lastPass = -1;
-// The AMR carries a maple leaf to the helper at the computer.
+// The robot dog carries a maple leaf to the helper at the computer.
 function sweep(seconds) {
   const t = seconds % 18;
   const ease = (a, b) => {
@@ -294,29 +298,42 @@ function sweep(seconds) {
   const returning = t >= 12.35 && t < 17.85;
   const drive = ease(12.65, 17.65);
   const trip = ease(2.6, 8.6) - drive;
-  const lower = ease(12.35, 12.65) - ease(17.48, 17.78);
-  // The cautious AMR inches back, flashes twice, then tries again.
+  // The dog hesitates, chirps twice, then tries again.
   const pause = ease(8, 8.3) - ease(8.6, 9);
   const helperX = 19;
-  // Back away with the blade up so the cat clears the waving hand on the turn.
-  const clearance = 18 * (ease(11.25, 12.25) - drive);
-  const cart = dock + (49 - dock) * trip + 9 * pause + clearance;
+  const dogX = dock + (69 - dock) * trip + 9 * pause;
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
-  amr.style.transform = 'translateX(' + Math.round(cart) + 'px) scaleX(' + (returning ? -1 : 1) + ')';
-  blade.setAttribute('transform', 'translate(' + (6 * (1 - lower)) + ' 0)');
-  blade.setAttribute('opacity', lower);
+  dog.style.transform = 'translateX(' + Math.round(dogX) + 'px) scaleX(' + (returning ? -1 : 1) + ')';
+
+  // Opposite paws swing together. Tie the gait to travel, including the little backstep.
+  const walking = ease(2.6, 3) - ease(8.7, 9) + ease(12.65, 13) - ease(17.25, 17.65);
+  const phase = (returning ? dogX - 69 : dock - dogX) * Math.PI / 12;
+  const stride = Math.round(4 * Math.sin(phase) * walking);
+  const liftPaw = Math.round(4 * Math.cos(phase) * walking);
+  const paw = (hip, bend, side) => {
+    const foot = hip + side * stride;
+    const y = 22 - Math.max(0, side * liftPaw);
+    return 'M' + hip + ' 11L' + (hip + bend) + ' ' + (y - 5) + 'L' + foot + ' ' + y + 'h-3';
+  };
+  farPaws.setAttribute('d', paw(21, 3, 1) + paw(31, 4, -1));
+  const front = paw(16, 3, -1) + paw(36, 4, 1);
+  nearPaws.setAttribute('d', front);
+  legMetal.setAttribute('d', front);
+  const happy = ease(9.4, 9.8) - ease(12, 12.4);
+  dogTail.setAttribute('transform', 'rotate(' + (13 + 16 * happy) * Math.sin(t * Math.PI * 4) + ' 39 7)');
+  dogHead.setAttribute('transform', 'rotate(' + (13 * happy * Math.sin(t * Math.PI * 2)) + ' 13 5)');
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
 
-  // The tabby rides the scanner and watches the leaf land and tumble.
+  // The tabby rides on the dog’s back and watches the leaf land and tumble.
   const watch = ease(.8, 2.35) - ease(3, 4) + ease(9.55, 10.2) - ease(10.2, 10.8);
   const perk = Math.sin(Math.PI * ease(8.06, 8.76));
   face.setAttribute('transform', 'rotate(' + (12 - 32 * watch + 10 * perk) + ' 10 14)');
   tail.setAttribute('transform', 'rotate(' + (10 * Math.sin(t * Math.PI) - 18 * perk) + ' 25 20)');
 
-  // Type facing left, pause at the beep, then rise and turn to the cart.
+  // Type facing left, pause at the beep, then rise and turn to the dog.
   const seated = 1 - ease(8.22, 8.95) + ease(17, 17.85);
   const typing = 1 - ease(7.95, 8.1) + ease(17.85, 18);
   const tap = (.5 + .5 * Math.cos(t * Math.PI * 6)) * typing;
@@ -343,18 +360,18 @@ function sweep(seconds) {
   const chars = t < 8 ? 1 + Math.floor(t * 6) % 8 : 8;
   codeLine.setAttribute('d', 'M5 22h' + chars + 'v1H5z');
 
-  // Reach only once upright. The leaf stays on the deck until contact.
+  // Reach only once upright. The dog holds the leaf until contact.
   const drop = ease(.1, 2.45);
   const take = ease(9.28, 9.69);
   const reach = ease(8.96, 9.28) - take;
-  extension.setAttribute('d', 'M32 21h' + (2 + 7 * reach));
-  glove.setAttribute('transform', 'translate(' + 7 * reach + ' 0)');
+  extension.setAttribute('d', 'M32 21h' + (2 + 10 * reach));
+  glove.setAttribute('transform', 'translate(' + 10 * reach + ' 0)');
   const slip = ease(9.7, 10.2);
   const recover = ease(10.2, 10.6);
   const toss = ease(10.2, 11.25);
   const lift = ease(11.3, 11.95) - ease(12.35, 13.25);
   const wave = Math.sin((t - 14) * 6) * (ease(14, 14.5) - ease(16, 16.5));
-  const angle = seated * 50 + 7 * reach + 58 * (ease(9.88, 10.2) - recover)
+  const angle = seated * 50 + 2 * reach + 58 * (ease(9.88, 10.2) - recover)
     - 46 * lift - 45 * (ease(13.6, 14.2) - ease(16.5, 17)) + 22 * wave;
   hand.setAttribute('transform', 'rotate(' + angle + ' 25 19)');
   const tilt = seated * 9 - 19 * glance + 22 * (slip - recover)
@@ -365,9 +382,9 @@ function sweep(seconds) {
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
-  // Float over the ears before settling on the front deck.
-  const loadX = cart + 15 + 41 * (1 - ease(.1, 1.25)) - 4 * Math.sin(drop * Math.PI);
-  const loadY = 24 + 22 * (1 - ease(1.05, 2.45));
+  // The leaf sails over the riders and lands at the dog's muzzle.
+  const loadX = Math.round(dogX) - 5 + 61 * (1 - ease(.1, 1.55));
+  const loadY = 21 + 25 * (1 - ease(1.23, 2.45));
   const airborne = Math.sin(toss * Math.PI);
   const pocket = ease(12.35, 13.15);
   const leafX = loadX * (1 - take) + (helperX + 25 + 11 * Math.cos(rad)) * take + 6 * airborne - 14 * pocket;
@@ -383,7 +400,7 @@ function sweep(seconds) {
   while (flakes.length < count) flakes.push(lane.appendChild(document.createElement('i')));
   while (flakes.length > count) flakes.pop().remove();
   lane.style.setProperty('--depth', ease(.2, 7));
-  const cleared = drive === 0 ? 0 : Math.round(cart) + 44 + 6 - 43;
+  const cleared = drive === 0 ? 0 : Math.round(dogX) + 31 - 43;
   lane.style.setProperty('--cleared', cleared + 'px');
   const snowfall = 1 - ease(8, 11.5) + ease(16.5, 18);
   flakes.forEach((flake, i) => {
@@ -400,7 +417,7 @@ function sweep(seconds) {
   }
   for (const crumb of crumbs) {
     const x = crumb.position * width;
-    if (x >= cart && x <= cart + 44) crumb.hidden = true;
+    if (x >= dogX && x <= dogX + 44) crumb.hidden = true;
   }
 }
 
