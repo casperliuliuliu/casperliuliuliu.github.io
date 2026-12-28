@@ -8,7 +8,7 @@
   <link rel="icon" href="casper.png">
   <link rel="stylesheet" href="style.css?v=48540e2d7b">
   <script defer src="twelve.js?v=e6950386c6"></script>
-  <script defer src="site.js?v=fc1dbb8697"></script>
+  <script defer src="site.js?v=5d47026abc"></script>
 </head>
 <body class="light">
   <header>
@@ -57,7 +57,11 @@
               </g>
               <path fill="#bd4524" d="M103 43v-2h4v-2h4v2h5v-1h4v3z"/>
               <path fill="#ffad34" d="M105 41h4v2h-4zm9-1h3v2h-3zm-16 2h3v1h-3z"/>
-              <path id="goldLeaf" fill="#ffae24" d="M-3 0h2v-2h3v1h2v2H1v1h-3V1h-1z"/>
+              <!-- Snow falls behind the crew. The blade clears the foreground drift. -->
+              <g id="flurry" fill="#a0d4f4" stroke="#6099c7" stroke-width=".35">
+                <path id="flakesFar"/>
+                <path id="flakesNear" fill="#effbff"/>
+              </g>
               <!-- Cargo lift. The origin is the axle midpoint at ground level. -->
               <g id="lift" fill="#172944">
                 <path d="M-13-13h4v-9h3v-2H5v2h2v11h2v-15h3v24h-25z"/>
@@ -107,6 +111,7 @@
                       <path fill="#fff" d="M-1-2h2v2h-2z"/>
                     </g>
                   </g>
+                  <path id="curious" fill="#ffbf39" stroke="#864928" stroke-width=".45" d="M9-13h6v1h1v4h-2v2h-3v-3h2v-2h-2v1H9zm2 8h3v2h-3z"/>
                   <path id="surprise" fill="#ffae20" d="M9-13h3v6H9zm0 7h3v2H9z"/>
                 </g>
                 <g id="magnet">
@@ -114,6 +119,24 @@
                   <path id="lamp" fill="#ffad46" d="M-3-3h6v2h-6z"/>
                 </g>
               </g>
+              <path id="drift" fill="#d5efff" stroke="#77add6" stroke-width=".7"/>
+              <path id="powder" fill="#fff" stroke="#94cdec" stroke-width=".5"/>
+              <g id="plow" fill="#1e3047">
+                <path d="M-7-5H7v4H5v1H-5v-1h-2z"/>
+                <path fill="#8ba6c4" d="M-4-3h2v1h-2zm3 0h2v1h-2zm3 0h2v1H2z"/>
+                <path d="M-10-1h2v-4h2v2h2v2h-3v1h-3z"/>
+                <path fill="#ff9344" d="M-9-5h2v4h-2z"/>
+                <g id="plowHead">
+                  <path d="M-7-10h2v-2H4v2h2v7H-7z"/>
+                  <path fill="#30b9a5" d="M-6-9h2v-2h7v2h2v5H-6z"/>
+                  <path fill="#94f1ce" d="M-4-11h6v1h-6z"/>
+                  <path d="M-6-9H3v4h-9z"/>
+                  <path id="plowEyes" fill="#fff2a0"/>
+                </g>
+                <path id="snooze" fill="#538ac9" d="M-4-20h6v2H0v2h-2v1h4v2h-6v-3h2v-2h-2zm6-7h5v2H5v1h2v1H2v-2h2v-1H2z"/>
+                <path id="wake" fill="#ff942b" d="M7-20h2v5H7zm0 6h2v2H7z"/>
+              </g>
+              <path id="goldLeaf" fill="#ffb32b" stroke="#a24a1c" stroke-width=".6" d="M-3 0h2v-2h3v1h2v2H1v1h-3V1h-1z"/>
               <g id="mapleLeaf">
                 <path fill="#a83021" d="M0-5l1 3 2-1-1 3 3-1-1 3-3 1v2h-1V3l-4-1-1-3 3 1-1-3 2 1z"/>
                 <path fill="#ff6925" d="M0-4l1 4 3-1-2 3h-4l-2-3 3 1z"/>

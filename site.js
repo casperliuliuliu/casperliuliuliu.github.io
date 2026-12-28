@@ -123,7 +123,6 @@ function paintDelivery(seconds, parts) {
   const blink = (t > 2 && t < 2.14) || (t > 9 && t < 9.16);
   parts.lens.setAttribute('transform', blink ? 'scale(1 .16)' : 'scale(1)');
   parts.surprise.setAttribute('opacity', t > 8.88 && t < 9.5 ? 1 : 0);
-  move(parts.pupil, t > 8.95 && t < 9.5 ? -2 : (wristX - ex) / 11, (padY - ey) / 14);
 
   // The courier flicks a maple leaf to the truck, then the arm gets a hat.
   const wave = Math.sin(t * Math.PI * 2 / 4.8);
@@ -155,19 +154,82 @@ function paintDelivery(seconds, parts) {
   }
   flutter(parts.mapleLeaf, x, y, tilt);
   parts.mapleLeaf.setAttribute('opacity', 1 - ease(14.1, 14.4));
-  // A smaller leaf settles behind the courier on the return trip.
-  const gold = progress(5, 9);
-  flutter(parts.goldLeaf, 111 - 33 * gold + 7 * Math.sin(gold * Math.PI * 3),
-    4 + 37 * gold, gold * 390);
-  parts.goldLeaf.setAttribute('opacity', ease(5, 5.4) - ease(12, 13));
+  // Watch the red leaf and look up when it lands on the arm.
+  const distance = Math.max(1, Math.hypot(x - ex, y - ey));
+  if (t < 10.7) move(parts.pupil, 2 * (x - ex) / distance, 2 * (y - ey) / distance);
+  else move(parts.pupil, (wristX - ex) / 11, (padY - ey) / 14);
+  parts.curious.setAttribute('opacity', ease(2, 2.3) - ease(3.4, 3.7));
+
+  // A gold leaf tickles the sleeper awake. It clears the lane while the
+  // courier is on the photo and reverses home before the courier lands.
+  const gold = ease(1, 4.1);
+  const bounce = arc(4.1, 4.7, 4);
+  const outward = ease(4.8, 6.4);
+  const back = ease(6.65, 8.1);
+  const plowX = 116 - 60 * (outward - back);
+  const awake = t >= 4.1 && t < 9.3;
+  const nod = awake ? 0 : Math.round(1 + Math.sin(t * Math.PI * 2 / 2.4));
+  move(parts.plow, plowX, 43 - bounce);
+  move(parts.plowHead, 0, nod);
+  parts.plowEyes.setAttribute('d', awake && !(t > 8.6 && t < 8.8)
+    ? 'M-5-8h2v3h-2zm5 0h2v3H0z' : 'M-5-6h3v1h-3zm5 0h2v1H0z');
+  move(parts.snooze, 9, -2 * Math.sin(t * Math.PI * 2 / 2.4));
+  parts.snooze.setAttribute('opacity', 1 - ease(1.6, 2.3) + ease(9.3, 9.9));
+  parts.wake.setAttribute('opacity', t >= 4.1 && t < 4.8 ? 1 : 0);
+  flutter(parts.goldLeaf, 110 + 5 * gold + 7 * Math.sin(gold * Math.PI * 2) - 10 * ease(4.1, 4.9),
+    5 + 24 * gold - 10 * arc(4.1, 4.9, 1) + 12 * ease(4.9, 5.7), gold * 360 + 240 * ease(4.1, 4.9));
+  parts.goldLeaf.setAttribute('opacity', ease(1, 1.4) - ease(5.35, 5.7));
+  paintSnow(t, parts, ease, outward);
 
   if (t < 3.4) move(parts.cargo, truck + 18, 43 + fork);
   else if (t < 6.1) move(parts.cargo, courier - 16, feet + grip);
   else move(parts.cargo, 35, boxY);
 }
 
+// Two staggered layers of pixel flakes. Build one path per depth, with no
+// particle timers or layout reads, so pause and reduced motion freeze both.
+function paintSnow(t, parts, ease, outward) {
+  if (t < 5.3 || t > 13) {
+    const snowTime = t > 13 ? t - 14.4 : t;
+    for (const [layer, count, speed, size] of [[parts.flakesFar, 21, 12, 1], [parts.flakesNear, 13, 17, 2]]) {
+      let flakes = '';
+      for (let i = 0; i < count; i++) {
+        const y = (i * 17 + 61 + snowTime * speed) % 61 - 20;
+        const x = 29 + (i * 37 + i * i * 4 + speed) % 82 + 4 * Math.sin(i + snowTime * 2 + y / 10);
+        flakes += 'M' + Math.round(x) + ' ' + Math.round(y) + 'h' + size + 'v' + size + 'h-' + size + 'z';
+      }
+      layer.setAttribute('d', flakes);
+    }
+  }
+  parts.flurry.setAttribute('opacity', 1 - ease(4.3, 5.3) + ease(13, 14.4));
+
+  // Keep the unplowed bank stationary and shorten it at the moving blade.
+  const edge = Math.round(106 - 60 * outward);
+  const depth = ease(0, 4.8);
+  let bank = '';
+  if (edge > 46 && depth > 0) {
+    bank = 'M46 43';
+    for (let x = 46; x < edge; x += 4) {
+      const height = Math.round(depth * (4 + 1.5 * Math.sin(x / 4)));
+      bank += 'V' + (43 - height) + 'H' + Math.min(x + 4, edge);
+    }
+    bank += 'V43Z';
+  }
+  parts.drift.setAttribute('d', bank);
+  let spray = '';
+  if (t > 4.8 && t < 6.8) {
+    for (let i = 0; i < 7; i++) {
+      const u = (i / 7 + t * 2) % 1;
+      const x = edge - Math.round(1 + u * 6);
+      const y = 40 - Math.round(4 * u * (1 - u) * (5 + i));
+      spray += 'M' + x + ' ' + y + 'h2v2h-2z';
+    }
+  }
+  parts.powder.setAttribute('d', spray);
+}
+
 const crew = document.querySelector('.crew');
-const parts = Object.fromEntries(['canopy','mapleLeaf','goldLeaf','lift','fork','hopper','grip','cargo','armOutline','armMetal','armShine','magnet','elbow','lens','pupil','lamp','surprise'].map(id => [id, crew.querySelector('#' + id)]));
+const parts = Object.fromEntries(Array.from(crew.querySelectorAll('[id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
 const vacuum = track.querySelector('svg');
 const crumbs = Array.from({length: 12}, () => {
