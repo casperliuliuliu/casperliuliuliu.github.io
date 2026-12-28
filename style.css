@@ -276,12 +276,12 @@ html:has(.art-viewer[open]) { overflow:hidden }
 .art-tools,.art-controls,.art-tools span { display:flex; align-items:center }
 .art-tools { padding:14px 14px 14px 26px }
 .art-tools span { gap:9px; margin-right:auto; font:12px ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase }
-.art-viewer button,.art-tools a {
+.art-viewer button {
   display:grid; place-items:center; width:44px; height:44px; padding:0;
   background:none; color:inherit; border:0; border-radius:50%;
 }
-.art-viewer :is(button,a):hover { color:var(--accent); background:var(--mat) }
-.art-viewer :is(button,a) svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.art-viewer button:hover { color:var(--accent); background:var(--mat) }
+.art-viewer button svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
 .art-caption { align-self:center; max-height:100%; overflow:auto; padding:0 26px }
 .art-caption h3 { font:normal clamp(28px,2.7vw,38px)/1.1 var(--serif); letter-spacing:-.035em; text-wrap:balance }
 .art-caption dl { margin:24px 0 0; border-top:1px solid var(--border) }

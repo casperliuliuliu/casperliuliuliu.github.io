@@ -92,7 +92,6 @@ function showSketchbook() {
     const [theme, style] = (caption.dataset.details || '').split(' · ');
     image.alt = link.querySelector('img').alt;
     image.src = link.href;
-    viewer.querySelector('.art-tools a').href = link.href;
     viewer.querySelector('h3').textContent = caption.textContent;
     details.hidden = !theme;
     themeName.textContent = theme;
