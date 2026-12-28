@@ -6,10 +6,9 @@
         <img class="photo-diagram" src="assets/projects/suiii.png" alt="Player Tracking Framework">
       </div>
       <div class="pub-details">
-        <h3>SUIII! A Ball Focus and Identity Memory for Robust Soccer Player Tracking</h3>
-        <p>When players bunch up around the ball, a tracker can lose someone behind a teammate and assign them a new ID when they reappear.</p>
-        <p>“Ball Focus” estimates where the players are converging from their speed and direction. “Soccer Card” saves each player’s clearest appearance so the tracker can recognize them again.</p>
-        <a href="projects/SUIII/poster.pdf" aria-label="Poster for SUIII! A Ball Focus and Identity Memory for Robust Soccer Player Tracking">Poster ↗</a>
+        <h3>SUIII!</h3>
+        <p>Tracks soccer players even when teammates block the view.</p>
+        <div class="project-meta"><span>Group motion · Identity memory</span> <a href="projects/SUIII/poster.pdf" aria-label="Poster for SUIII! A Ball Focus and Identity Memory for Robust Soccer Player Tracking">Poster ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -17,10 +16,9 @@
         <img class="photo-diagram" src="assets/projects/trump_vit.png" alt="Task-aware vision encoder">
       </div>
       <div class="pub-details">
-        <h3>TRUMP — Task-Responsive Unified Multi-modal Perception</h3>
-        <p>“What animal is in this picture?” and “Where is it?” ask for different details from the same image. Can the question guide what a vision model looks for?</p>
-        <p>A small network reads the task description and generates vectors that guide the vision transformer. On CIFAR-10, classification accuracy rose from 90.26% for the shared multi-task baseline to 93.22%.</p>
-        <a href="projects/TRUMP/TRUMP.pdf" aria-label="Slides for TRUMP — Task-Responsive Unified Multi-modal Perception">Slides ↗</a>
+        <h3>TRUMP</h3>
+        <p>Adapts visual features to the task described in a prompt.</p>
+        <div class="project-meta"><span>Vision transformer · Hypernetwork</span> <a href="projects/TRUMP/TRUMP.pdf" aria-label="Slides for TRUMP — Task-Responsive Unified Multi-modal Perception">Slides ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -28,10 +26,9 @@
         <img class="diagram" src="assets/projects/split_conv.png" alt="Efficient Convolution Layer">
       </div>
       <div class="pub-details">
-        <h3>Split Conv — Memory-Efficient Convolution</h3>
-        <p>Whole-slide pathology images can fill GPU memory before a model finishes its first layer. Split Conv processes the image in pieces, pools each result, and discards intermediate values as it goes.</p>
-        <p>At 4,096 × 4,096 pixels, Split Conv used 64 MB of GPU memory versus 3.25 GB for the baseline, about 50× less. Accuracy varied by dataset, improving slightly on MNIST and dropping on CIFAR-10.</p>
-        <a href="projects/split-conv/split_conv.pdf" aria-label="Slides for Split Conv — Memory-Efficient Convolution">Slides ↗</a>
+        <h3>Split Conv</h3>
+        <p>Cuts GPU memory use by 50× on 4,096 × 4,096 images.</p>
+        <div class="project-meta"><span>Tiled convolution · Max pooling</span> <a href="projects/split-conv/split_conv.pdf" aria-label="Slides for Split Conv — Memory-Efficient Convolution">Slides ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -39,10 +36,9 @@
         <img src="assets/projects/jetson_ar.png" alt="Jetson Nano AR Teaching">
       </div>
       <div class="pub-details">
-        <h3>Jetson Nano Real-Time AR Teaching System</h3>
-        <p>A teacher can draw directly over a live video feed. For example, they can trace the path an algorithm takes across a 3D plot while explaining why it moves in that direction.</p>
-        <p>The Jetson Nano processes the camera feed and combines it with the annotations in real time.</p>
-        <a href="https://youtu.be/nU0tPs8JyeI" target="_blank" rel="noopener" aria-label="Demo for Jetson Nano Real-Time AR Teaching System">Demo ↗</a>
+        <h3>Jetson Nano AR</h3>
+        <p>Lets teachers draw over live video.</p>
+        <div class="project-meta"><span>Augmented reality · Edge computing</span> <a href="https://youtu.be/nU0tPs8JyeI" target="_blank" rel="noopener" aria-label="Demo for Jetson Nano Real-Time AR Teaching System">Demo ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -50,10 +46,9 @@
         <img src="assets/projects/Desiary.png" alt="Desiary App">
       </div>
       <div class="pub-details">
-        <h3>Desiary — A Diary-Based Dating App</h3>
-        <p>What if a conversation started with a moment from your day? Desiary turns a diary entry into an illustration you can share with someone else.</p>
-        <p>The app generates images with Stable Diffusion and LoRA. A React Native interface connects to a Flask backend with MongoDB, packaged with Docker.</p>
-        <a href="https://youtu.be/t9eveYLJWcg" target="_blank" rel="noopener" aria-label="Demo for Desiary — A Diary-Based Dating App">Demo ↗</a>
+        <h3>Desiary</h3>
+        <p>Turns diary entries into illustrations for a dating app.</p>
+        <div class="project-meta"><span>Stable Diffusion · LoRA</span> <a href="https://youtu.be/t9eveYLJWcg" target="_blank" rel="noopener" aria-label="Demo for Desiary — A Diary-Based Dating App">Demo ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -61,10 +56,9 @@
         <img src="assets/projects/newsbie.png" alt="Newsbie">
       </div>
       <div class="pub-details">
-        <h3>Newsbie — Your Little News Reporter</h3>
-        <p>Newsbie collects articles from news sites and uses a language model to summarize each story. Readers can skim the main points before deciding which articles deserve a closer look.</p>
-        <p>The mobile app uses React Native, with Flask and MongoDB handling the articles and summaries. The backend runs in Docker.</p>
-        <a href="https://youtu.be/Knizll__Jsk" target="_blank" rel="noopener" aria-label="Demo for Newsbie — Your Little News Reporter">Demo ↗</a>
+        <h3>Newsbie</h3>
+        <p>Collects news articles and summarizes the main points.</p>
+        <div class="project-meta"><span>Web scraping · LLMs</span> <a href="https://youtu.be/Knizll__Jsk" target="_blank" rel="noopener" aria-label="Demo for Newsbie — Your Little News Reporter">Demo ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -73,9 +67,8 @@
       </div>
       <div class="pub-details">
         <h3>Let the Particles Have Babies!</h3>
-        <p>In particle swarm optimization, each particle represents a possible solution. It moves toward promising places it or its neighbors have found. What happens if two particles can also pass traits to a new one?</p>
-        <p>This project combines swarm search, genetic algorithms, and neural network mapping to explore optimization problems with many variables.</p>
-        <a href="https://github.com/casperliuliuliu/SwarmIntelligence" aria-label="Code for Let the Particles Have Babies!">Code ↗</a>
+        <p>Combines swarm search and genetic crossover to solve optimization problems.</p>
+        <div class="project-meta"><span>PSO · Genetic algorithms · Neural networks</span> <a href="https://github.com/casperliuliuliu/SwarmIntelligence" aria-label="Code for Let the Particles Have Babies!">Code ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -83,10 +76,9 @@
         <img src="assets/projects/multi_filter.jpg" alt="Multi-Filter NumPy App">
       </div>
       <div class="pub-details">
-        <h3>Real-Time Multi-Filter App</h3>
-        <p>An interactive playground for combining more than 20 image filters. Try turning a photo into a sketch, then embossing the lines to make them look raised.</p>
-        <p>Each effect is a NumPy operation. The output of one filter becomes the input to the next, so you can see how changing the order changes the image.</p>
-        <a href="https://github.com/casperliuliuliu/DIP_homework/tree/main/DIP_final" aria-label="Code for Real-Time Multi-Filter App">Code ↗</a>
+        <h3>Real-Time Image Filters</h3>
+        <p>Stacks 20+ effects, from pencil sketch to oil paint.</p>
+        <div class="project-meta"><span>NumPy · Image processing</span> <a href="https://github.com/casperliuliuliu/DIP_homework/tree/main/DIP_final" aria-label="Code for Real-Time Multi-Filter App">Code ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -94,10 +86,9 @@
         <img src="assets/projects/glomerulus_ai.png" alt="Glomerular Disease Detection">
       </div>
       <div class="pub-details">
-        <h3>Glomerular Disease Detection &amp; Classification</h3>
-        <p>Glomeruli are tiny filtering structures in the kidney. Finding them on a large pathology slide takes time, especially when many image tiles contain little tissue.</p>
-        <p>The pipeline uses image entropy to skip low-detail tiles before classification with an ensemble of MedViT models. Filtering and downsampling cut estimated processing time from 364 days to 29, roughly a 12× speedup.</p>
-        <a href="https://youtu.be/8mZi98sBVvk" target="_blank" rel="noopener" aria-label="Report for Glomerular Disease Detection &amp; Classification">Report ↗</a>
+        <h3>Glomerular Disease Detection</h3>
+        <p>Skipping low-detail regions makes kidney slide analysis 12× faster.</p>
+        <div class="project-meta"><span>Entropy filtering · MedViT</span> <a href="https://youtu.be/8mZi98sBVvk" target="_blank" rel="noopener" aria-label="Report for Glomerular Disease Detection &amp; Classification">Report ↗</a></div>
       </div>
     </li>
     <li class="pub-item">
@@ -105,10 +96,9 @@
         <img src="assets/projects/bawan.png" alt="Taiwanese Language Learning App">
       </div>
       <div class="pub-details">
-        <h3>Taiwanese Language Learning App</h3>
-        <p>Practice Taiwanese Hokkien by speaking to a chatbot and listening to its replies. Speech recognition turns your words into text, a language model generates a response, and speech synthesis reads it aloud.</p>
-        <p>The Unity app also includes mini-games and augmented reality activities. Taiwan’s National Science Council selected the project.</p>
-        <a href="https://github.com/casperliuliuliu/TaiwaneseLM" aria-label="Code for Taiwanese Language Learning App">Code ↗</a>
+        <h3>Taiwanese Language Learning</h3>
+        <p>Practice spoken Taiwanese Hokkien with an AI tutor.</p>
+        <div class="project-meta"><span>Speech recognition · Speech synthesis · Unity</span> <a href="https://github.com/casperliuliuliu/TaiwaneseLM" aria-label="Code for Taiwanese Language Learning App">Code ↗</a></div>
       </div>
     </li>
   </ul>

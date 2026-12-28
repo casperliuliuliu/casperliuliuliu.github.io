@@ -101,7 +101,8 @@ article p { margin:1em 0 }
 .pub-details a { font-size:14px }
 #projects .pub-details h3 { color:var(--text); font-size:18px; line-height:1.35 }
 #projects .pub-details p { color:var(--ink); font-size:15px; line-height:1.55; margin:7px 0 }
-#projects .pub-details a { font-weight:600 }
+#projects .project-meta { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 16px; font-size:13px; color:var(--muted) }
+#projects .pub-details a { font-weight:600; white-space:nowrap }
 #section li ul { padding:0; list-style:none; margin-top:8px; font-size:15px }
 #section li li + li { margin-top:5px }
 #twelve-weeks .tw-grid-wrap { max-width:100%; overflow-x:auto }
