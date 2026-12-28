@@ -296,15 +296,18 @@ body:has(#twelve-weeks) .trail { display:none }
   transform:skewY(8deg);
 }
 .route label:nth-of-type(even)::after { transform:skewY(-8deg) }
-.route label img {
-  box-sizing:content-box; width:28px; height:28px; padding:7px; border:2px solid transparent;
-  border-radius:50%; background:var(--bg);
+/* Keep the circular selection ring separate from the square pixel art. */
+.milestone-icon {
+  display:grid; place-items:center; flex:none; width:46px; height:46px;
+  border:2px solid transparent; border-radius:50%; background:var(--bg);
 }
-.route label span {
+.milestone-icon img { width:32px; height:32px; image-rendering:pixelated }
+body:not(.light) .milestone-icon img { filter:drop-shadow(0 0 1px #fff9) }
+.route label span:not(.milestone-icon) {
   margin:7px 0 1px; color:var(--muted); font:12px/1.4 ui-monospace,monospace;
 }
 .route input:checked + label,.route label:hover { color:var(--accent) }
-.route input:checked + label img {
+.route input:checked + label .milestone-icon {
   border-color:#d99b31; box-shadow:0 2px #ac7022;
 }
 .route input:focus-visible + label { outline:2px solid var(--accent); outline-offset:1px }
@@ -315,12 +318,12 @@ body:has(#twelve-weeks) .trail { display:none }
   .route label,.route label:nth-of-type(even) {
     display:flex; margin:0; gap:14px; padding:7px 3px;
   }
-  .route label img { width:22px; height:22px; padding:5px }
-  .route label span { margin:0 }
+  .milestone-icon { width:40px; height:40px }
+  .route label span:not(.milestone-icon) { margin:0 }
   .route label:not(:last-of-type)::after { display:none }
   .route::before {
-    content:""; position:absolute; left:20px; top:20px; bottom:20px;
+    content:""; position:absolute; left:22px; top:27px; bottom:27px;
     border-left:2px dashed #939caa; z-index:-1;
   }
-  .route p { margin:3px 0 10px 53px; text-align:left; font-size:14px }
+  .route p { margin:3px 0 10px 57px; text-align:left; font-size:14px }
 }
