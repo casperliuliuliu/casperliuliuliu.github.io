@@ -295,33 +295,59 @@ function sweep(seconds) {
   const width = track.clientWidth;
   const dock = width - 98; // Leave room for the tail beside the maple.
   const returning = t >= 12.35 && t < 17.85;
-  const drive = ease(12.65, 17.65);
-  const trip = ease(2.6, 8.6) - drive;
-  // The dog hesitates, chirps twice, then tries again.
+  // Short acceleration ramps keep the middle of each crossing at a steady trot.
+  const crossing = (start, end) => {
+    const u = Math.max(0, Math.min(1, (t - start) / (end - start)));
+    const ramp = .1;
+    const edge = Math.min(u, 1 - u);
+    const distance = (edge < ramp ? edge * edge / (2 * ramp) : edge - ramp / 2) / (1 - ramp);
+    return u < .5 ? distance : 1 - distance;
+  };
+  const drive = crossing(12.65, 17.65);
+  const approach = crossing(2.6, 8);
   const pause = ease(8, 8.3) - ease(8.6, 9);
   const helperX = 19;
-  const dogX = dock + (69 - dock) * trip + 9 * pause;
+  const route = Math.max(0, dock - 69);
+  const dogX = dock - route * (approach - drive) + 9 * pause;
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
   dog.style.transform = 'translateX(' + Math.round(dogX) + 'px) scaleX(' + (returning ? -1 : 1) + ')';
 
-  // Opposite paws swing together. Tie the gait to travel, including the little backstep.
-  const walking = ease(2.6, 3) - ease(8.7, 9) + ease(12.65, 13) - ease(17.25, 17.65);
-  const phase = (returning ? dogX - 69 : dock - dogX) * Math.PI / 12;
-  const stride = Math.round(4 * Math.sin(phase) * walking);
-  const liftPaw = Math.round(4 * Math.cos(phase) * walking);
-  const paw = (hip, bend, side) => {
-    const foot = hip + side * stride;
-    const y = 22 - Math.max(0, side * liftPaw);
-    return 'M' + hip + ' 7L' + (hip + bend) + ' ' + (y - 7) + 'L' + foot + ' ' + y + 'h-3';
+  // Each diagonal pair stays planted while the other swings to its next foothold.
+  // Shorten the first and last steps so all four feet settle under the hips.
+  const backing = t >= 8 && t < 9;
+  const length = backing ? 9 : route;
+  const steps = Math.max(1, Math.ceil(length / 15));
+  const step = length / steps;
+  const distance = steps * (backing ? pause : returning ? drive : approach - drive);
+  const beat = Math.round(distance);
+  const start = Math.max(0, beat - .5);
+  const end = Math.min(steps, beat + .5);
+  const u = (distance - start) / (end - start);
+  const from = Math.max(0, beat - 1);
+  const to = Math.min(steps, beat + 1);
+  const traveled = backing || returning ? Math.round(dogX) - 69 : dock - Math.round(dogX);
+  const paw = (hip, pair) => {
+    const swing = beat % 2 === pair;
+    const anchor = swing ? from + (to - from) * u * u * (3 - 2 * u) : beat;
+    const dx = (backing ? -1 : 1) * (traveled - Math.round(step * anchor));
+    const dy = 15 - (swing ? Math.min(3, step * .4) * Math.sin(Math.PI * u) : 0);
+
+    // Intersect two equal-length links so the knee follows the foot without stretching.
+    const bend = Math.sqrt(9.5 ** 2 / (dx * dx + dy * dy) - .25);
+    const kneeX = hip + dx / 2 + dy * bend;
+    const kneeY = 7 + dy / 2 - dx * bend;
+    return 'M' + hip + ' 7L' + kneeX + ' ' + kneeY + 'L' + (hip + dx) + ' ' + (7 + dy) + 'h-2';
   };
-  farPaws.setAttribute('d', paw(19, 5, 1) + paw(32, 5, -1));
-  const front = paw(14, 5, -1) + paw(37, 5, 1);
-  nearPaws.setAttribute('d', front);
-  legMetal.setAttribute('d', front);
-  // Slow the scan to make the rotor visible at pixel-art scale.
-  lidarRotor.setAttribute('transform', 'rotate(' + (t * 540 % 360) + ' 5 6)');
+  farPaws.setAttribute('d', paw(19, 1) + paw(32, 0));
+  const near = paw(14, 0) + paw(37, 1);
+  nearPaws.setAttribute('d', near);
+  legMetal.setAttribute('d', near);
+  // Side view of a horizontal spin. The bright stripe disappears behind the drum.
+  const scan = t * 3 * Math.PI;
+  lidarRotor.setAttribute('transform', 'translate(' + (3 * Math.sin(scan)) + ' 0)');
+  lidarRotor.setAttribute('opacity', Math.min(1, Math.max(0, 4 * Math.cos(scan))));
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
 
@@ -393,7 +419,7 @@ function sweep(seconds) {
   leaf.style.opacity = ease(0, .5) - pocket;
 
   // Snow falls across the whole divider. Only the ground under the
-  // return route is cleared, so the drifts stay still as the AMR passes.
+  // return route is cleared, so the drifts stay still as the Go2 passes.
   const count = Math.ceil(width / 23);
   while (flakes.length < count) flakes.push(lane.appendChild(document.createElement('i')));
   while (flakes.length > count) flakes.pop().remove();
