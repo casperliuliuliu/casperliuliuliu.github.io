@@ -6,9 +6,9 @@
   <title>Casper Liu · Robot learning</title>
   <meta name="description" content="Shih-Wen (Casper) Liu, a master's student at NCKU studying continual robot learning and compositional generalization. Research, projects and personal essays.">
   <link rel="icon" href="casper.png">
-  <link rel="stylesheet" href="style.css?v=85a07fad16">
+  <link rel="stylesheet" href="style.css?v=279d73c2f6">
   <script defer src="twelve.js?v=aaaf462108"></script>
-  <script defer src="site.js?v=2c84aaf6bc"></script>
+  <script defer src="site.js?v=a00b01cf89"></script>
 </head>
 <body class="light">
   <header>
@@ -641,11 +641,41 @@
           </svg>
           <p>First sketch coming soon.</p>
         </div>
-        <dialog aria-label="Drawing viewer">
-          <form method="dialog"><button aria-label="Close drawing">Close ×</button></form>
-          <img alt="">
-          <p></p>
-          <small></small>
+        <dialog class="art-viewer" aria-label="Drawing viewer">
+          <div class="art-tools">
+            <span>
+              <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+                <path fill="#25385b" d="M1 15v-5h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h3v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1z"/>
+                <path fill="#ffba4a" d="M3 10h1V9h1V8h1V7h1V6h1V5h1v1h1v1h1v1h-1v1H9v1H8v1H7v1H6v1H5v-2H3z"/>
+                <path fill="#ff8276" d="M10 3h1V2h2v1h1v2h-1v1h-1V5h-1V4h-1z"/>
+                <path fill="#fff1cb" d="M2 11h2v1h1v2H3v-1H2zM9 4h1v1h1v1h1v1h-1V6h-1V5H9z"/>
+              </svg>
+              Sketchbook
+            </span>
+            <a target="_blank" rel="noopener" aria-label="Open full-size drawing in a new tab" title="Open full size">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15m0-10H4v15h15v-5"/></svg>
+            </a>
+            <button class="art-close" aria-label="Close drawing" autofocus>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+            </button>
+          </div>
+          <div class="art-stage"><img alt=""></div>
+          <div class="art-caption" aria-live="polite" aria-atomic="true">
+            <h3></h3>
+            <dl>
+              <div><dt>Theme</dt><dd></dd></div>
+              <div><dt>Art style</dt><dd></dd></div>
+            </dl>
+          </div>
+          <div class="art-controls">
+            <button class="art-prev" aria-label="Previous drawing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <span></span>
+            <button class="art-next" aria-label="Next drawing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
         </dialog>
       </section>
     </template>

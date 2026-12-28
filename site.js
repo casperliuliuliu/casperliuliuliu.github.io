@@ -75,18 +75,64 @@ function showSketchbook() {
   view.append(document.querySelector('#sketchbook').content.cloneNode(true));
   const gallery = view.querySelector('.gallery');
   const viewer = view.querySelector('dialog');
-  view.querySelector('.blank-page').hidden = !!gallery.childElementCount;
+  const links = [...gallery.querySelectorAll('a')];
+  view.querySelector('.blank-page').hidden = !!links.length;
+  if (!viewer.showModal || !links.length) return;
+
+  const stage = viewer.querySelector('.art-stage');
+  const image = stage.querySelector('img');
+  const details = viewer.querySelector('dl');
+  const [themeName, styleName] = details.querySelectorAll('dd');
+  let index = 0;
+
+  function displayDrawing(position) {
+    index = (position + links.length) % links.length;
+    const link = links[index];
+    const caption = link.closest('figure').querySelector('figcaption');
+    const [theme, style] = (caption.dataset.details || '').split(' · ');
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    viewer.querySelector('.art-tools a').href = link.href;
+    viewer.querySelector('h3').textContent = caption.textContent;
+    details.hidden = !theme;
+    themeName.textContent = theme;
+    styleName.textContent = style || '';
+    viewer.querySelector('.art-controls span').textContent =
+      String(index + 1).padStart(2, '0') + ' / ' + links.length;
+  }
+
   gallery.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link || !viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const image = viewer.querySelector('img');
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
-    const caption = link.closest('figure').querySelector('figcaption');
-    viewer.querySelector('p').textContent = caption?.textContent || '';
-    viewer.querySelector('small').textContent = caption?.dataset.details || '';
+    displayDrawing(links.indexOf(link));
     viewer.showModal();
+  });
+  viewer.querySelector('.art-close').onclick = () => viewer.close();
+  viewer.querySelector('.art-prev').onclick = () => displayDrawing(index - 1);
+  viewer.querySelector('.art-next').onclick = () => displayDrawing(index + 1);
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.metaKey || event.altKey || event.ctrlKey) return;
+    if (event.key === 'ArrowLeft') displayDrawing(index - 1);
+    if (event.key === 'ArrowRight') displayDrawing(index + 1);
+  });
+
+  let start;
+  stage.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      displayDrawing(index + (dx < 0 ? 1 : -1));
+    }
   });
 }
 

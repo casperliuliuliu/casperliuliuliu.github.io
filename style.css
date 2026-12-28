@@ -253,13 +253,63 @@ body:has(#twelve-weeks) .trail { display:none }
   content:attr(data-details); display:block; margin-top:2px;
   color:var(--muted); font-size:13px; line-height:1.4;
 }
-.sketchbook dialog { background:var(--bg); color:var(--text); border:0; padding:14px; max-width:94vw }
-.sketchbook dialog::backdrop { background:#0a1123d9 }
-.sketchbook dialog img { max-height:72vh; margin:auto; object-fit:contain }
-.sketchbook dialog form { text-align:right; margin-bottom:10px }
-.sketchbook dialog button { color:var(--accent); background:none; border:0 }
-.sketchbook dialog p { margin-top:8px }
-.sketchbook dialog small { color:var(--muted) }
+/* Drawing viewer */
+html:has(.art-viewer[open]) { overflow:hidden }
+.art-viewer {
+  --mat:#22252b; --dot:#383c44;
+  width:min(1120px,94vw); height:min(860px,90vh); height:min(860px,90dvh);
+  max-width:none; max-height:none; padding:0; border:0; border-radius:16px;
+  background:var(--bg); color:var(--text); box-shadow:0 22px 80px #0005;
+}
+.light .art-viewer { --mat:#eceae4; --dot:#d6d3c9 }
+.art-viewer::backdrop { background:#0a1022c9; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) }
+.art-viewer[open] {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(290px,29vw,350px);
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+.art-stage {
+  grid-area:1 / 1 / 4 / 2; display:grid; place-items:center; min-height:0;
+  grid-template:100% / 100%; padding:clamp(14px,2.5vw,36px); touch-action:pan-y pinch-zoom;
+  background:radial-gradient(var(--dot) 1px, transparent 1.2px) center / 15px 15px var(--mat);
+}
+.art-stage img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 5px 10px #0002) }
+.art-tools,.art-controls,.art-tools span { display:flex; align-items:center }
+.art-tools { padding:14px 14px 14px 26px }
+.art-tools span { gap:9px; margin-right:auto; font:12px ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase }
+.art-viewer button,.art-tools a {
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  background:none; color:inherit; border:0; border-radius:50%;
+}
+.art-viewer :is(button,a):hover { color:var(--accent); background:var(--mat) }
+.art-viewer :is(button,a) svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.art-caption { align-self:center; max-height:100%; overflow:auto; padding:0 26px }
+.art-caption h3 { font:normal clamp(28px,2.7vw,38px)/1.1 var(--serif); letter-spacing:-.035em; text-wrap:balance }
+.art-caption dl { margin:24px 0 0; border-top:1px solid var(--border) }
+.art-caption dt { margin-top:18px; color:var(--muted); font:11px ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase }
+.art-caption dd { margin:4px 0 0; font-size:15px }
+.art-controls { justify-content:space-between; margin:0 26px; padding:20px 0; border-top:1px solid var(--border); font:13px ui-monospace,monospace }
+.art-controls button { border:1px solid var(--border) }
+@media(max-width:720px) and (orientation:portrait) {
+  .art-viewer[open] { grid-template: auto minmax(0,1fr) auto auto / 100%; height:94vh; height:94dvh }
+  .art-stage { grid-area:auto; padding:12px }
+  .art-tools { padding:4px 6px 4px 18px }
+  .art-caption { padding:14px 18px; max-height:26vh }
+  .art-caption h3 { font-size:23px }
+  .art-caption dl { margin:6px 0 0; border:0 }
+  .art-caption dl div { display:flex; align-items:baseline; gap:10px }
+  .art-caption dt { margin:0; min-width:72px; font-size:10px }
+  .art-caption dd { margin:0; font-size:13px; line-height:1.45 }
+  .art-controls { margin:0 18px; padding:8px 0 }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .art-viewer[open] { grid-template-columns:1fr min(46vw,300px) }
+  .art-tools,.art-controls { padding:4px 8px; margin:0 }
+  .art-tools span { font-size:10px; gap:4px }
+  .art-caption { padding:0 14px }
+  .art-caption h3 { font-size:21px }
+  .art-caption dl,.art-caption dt { margin-top:6px }
+  .art-caption dd { margin:0; font-size:13px }
+}
 @media(min-width:821px) and (max-width:940px) {
   header { gap:14px }
   nav { gap:15px; font-size:13px }
