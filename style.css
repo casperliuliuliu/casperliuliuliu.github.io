@@ -243,8 +243,8 @@ body:has(#twelve-weeks) .trail { display:none }
   background:radial-gradient(var(--border) 1px, transparent 1px) center / 16px 16px;
 }
 .blank-page p { margin-top:12px; font:italic 21px var(--serif); color:var(--text) }
-.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:24px; align-items:start }
-.gallery figure { margin:0 }
+.gallery { columns:3 220px; column-gap:24px }
+.gallery figure { margin:0 0 24px; break-inside:avoid }
 .gallery a { display:block; padding:6px; background:white; border:1px solid var(--border) }
 .gallery a:hover { border-color:var(--accent); cursor:zoom-in }
 .gallery img { width:100% }
