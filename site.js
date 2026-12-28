@@ -144,17 +144,17 @@ function paintDelivery(seconds, parts) {
     const gust = ease(4.08, 4.92);
     const settle = ease(5.1, 6.47);
     x = 101 - 48 * float + 10 * gust - 31 * settle + 4 * Math.sin(4 * Math.PI * float);
-    y = 3 + 18 * float - 10 * gust + 14 * settle + 11 * arc(5.1, 6.75, 1) + 3 * Math.sin(3 * Math.PI * float);
+    y = 3 + 18 * float - 10 * gust + 12 * settle + 11 * arc(5.1, 6.75, 1) + 3 * Math.sin(3 * Math.PI * float);
     tilt = 45 * Math.sin(4 * Math.PI * float) + 180 * (gust + settle);
   } else if (t < 10.94) {
     // Match the rounded wrist coordinates so the leaf never slips in the grip.
     x = Math.round(wristX);
-    y = Math.round(padY) + 7;
+    y = Math.round(padY) + 5;
     tilt = 0;
   } else {
     const drift = ease(11.42, 14.1);
     x = 49 + 55 * drift + 5 * Math.sin(4 * Math.PI * drift);
-    y = 10 + 11 * ease(10.94, 11.55) + 18 * drift - arc(11.55, 14.1, 6);
+    y = 8 + 13 * ease(10.94, 11.55) + 18 * drift - arc(11.55, 14.1, 6);
     tilt = 360 * drift;
   }
   flutter(parts.mapleLeaf, x, y, tilt);
