@@ -125,13 +125,49 @@ function paintDelivery(seconds, parts) {
   parts.surprise.setAttribute('opacity', t > 8.88 && t < 9.5 ? 1 : 0);
   move(parts.pupil, t > 8.95 && t < 9.5 ? -2 : (wristX - ex) / 11, (padY - ey) / 14);
 
+  // The courier flicks a maple leaf to the truck, then the arm gets a hat.
+  const wave = Math.sin(t * Math.PI * 2 / 4.8);
+  parts.canopy.setAttribute('transform', 'translate(3 -4) rotate(' + (wave * 2) + ' 115 20)');
+  const flutter = (leaf, x, y, angle) => {
+    leaf.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ')');
+  };
+  const fall = ease(0, 2.35);
+  const toss = ease(3.4, 5.8);
+  const gust = ease(7.15, 8.9);
+  const drift = ease(10.35, 14.1);
+  let x, y, tilt;
+  if (t < 3.4) {
+    x = 101 - 6 * fall - 10 * Math.sin(fall * Math.PI);
+    y = 3 + 8 * fall;
+    tilt = 30 * Math.cos(fall * Math.PI * 3);
+  } else if (t < 7.15) {
+    x = 95 + (truck - 96) * toss;
+    y = 11 + 5 * toss - arc(3.4, 5.8, 17);
+    tilt = -30 - 330 * toss;
+  } else if (t < 10.35) {
+    x = 16 + (ex - 16) * gust - arc(7.15, 8.9, 16);
+    y = 16 + (ey - 26) * gust - arc(7.15, 8.9, 10);
+    tilt = 340 * gust;
+  } else {
+    x = ex + (108 - ex) * drift + 6 * Math.sin(drift * Math.PI * 4);
+    y = (ey - 10) * (1 - drift) + 39 * drift - arc(10.35, 14.1, 12);
+    tilt = -20 + 50 * Math.sin(drift * Math.PI * 5);
+  }
+  flutter(parts.mapleLeaf, x, y, tilt);
+  parts.mapleLeaf.setAttribute('opacity', 1 - ease(14.1, 14.4));
+  // A smaller leaf settles behind the courier on the return trip.
+  const gold = progress(5, 9);
+  flutter(parts.goldLeaf, 111 - 33 * gold + 7 * Math.sin(gold * Math.PI * 3),
+    4 + 37 * gold, gold * 390);
+  parts.goldLeaf.setAttribute('opacity', ease(5, 5.4) - ease(12, 13));
+
   if (t < 3.4) move(parts.cargo, truck + 18, 43 + fork);
   else if (t < 6.1) move(parts.cargo, courier - 16, feet + grip);
   else move(parts.cargo, 35, boxY);
 }
 
 const crew = document.querySelector('.crew');
-const parts = Object.fromEntries(['lift','fork','hopper','grip','cargo','armOutline','armMetal','armShine','magnet','elbow','lens','pupil','lamp','surprise'].map(id => [id, crew.querySelector('#' + id)]));
+const parts = Object.fromEntries(['canopy','mapleLeaf','goldLeaf','lift','fork','hopper','grip','cargo','armOutline','armMetal','armShine','magnet','elbow','lens','pupil','lamp','surprise'].map(id => [id, crew.querySelector('#' + id)]));
 const track = document.querySelector('.sweep');
 const vacuum = track.querySelector('svg');
 const crumbs = Array.from({length: 12}, () => {
