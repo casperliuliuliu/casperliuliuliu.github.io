@@ -232,6 +232,10 @@ const relay = document.querySelector('.relay');
 const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
 const dog = track.querySelector('.robot-dog');
+const go2Frame = dog.querySelector('.go2-frame');
+const wheelBase = dog.querySelector('.wheel-base');
+const frontWheel = dog.querySelector('.front-wheel');
+const rearWheel = dog.querySelector('.rear-wheel');
 const lidarRotor = dog.querySelector('.lidar-rotor');
 const farPaws = dog.querySelector('.far-paws');
 const nearPaws = dog.querySelector('.near-paws');
@@ -319,6 +323,17 @@ function sweep(seconds) {
   };
   dog.style.transform = 'translateX(' + Math.round(dogX) + 'px) scaleX(' + (returning ? -1 : 1) + ')';
 
+  // Fold after the handoff, then rise under the falling leaf before walking.
+  const squat = 1 - ease(.65, 2.35) + ease(11.25, 12.3);
+  const sink = 9 * squat;
+  const wheels = 1 - ease(.65, 1.4) + ease(11.82, 12.3);
+  go2Frame.setAttribute('transform', 'translate(0 ' + sink + ')');
+  wheelBase.setAttribute('transform', 'translate(0 14) scale(1 ' + wheels + ') translate(0 -14)');
+  wheelBase.setAttribute('opacity', wheels > 0 ? 1 : 0);
+  const roll = returning ? -route * drive / 4 * 180 / Math.PI : 0;
+  frontWheel.setAttribute('transform', 'rotate(' + roll + ' 11 20)');
+  rearWheel.setAttribute('transform', 'rotate(' + roll + ' 34 20)');
+
   // Each diagonal pair stays planted while the other swings to its next foothold.
   // Shorten the first and last steps so all four feet settle under the hips.
   const backing = t >= 8 && t < 9;
@@ -337,7 +352,7 @@ function sweep(seconds) {
     const swing = beat % 2 === pair;
     const anchor = swing ? from + (to - from) * u * u * (3 - 2 * u) : beat;
     const dx = (backing ? -1 : 1) * (traveled - Math.round(step * anchor));
-    const dy = 15 - (swing ? Math.min(3, step * .4) * Math.sin(Math.PI * u) : 0);
+    const dy = 15 - sink - (swing ? Math.min(3, step * .4) * Math.sin(Math.PI * u) : 0);
 
     // Intersect two equal-length links so the knee follows the foot without stretching.
     const bend = Math.sqrt(9.5 ** 2 / (dx * dx + dy * dy) - .25);
@@ -345,10 +360,13 @@ function sweep(seconds) {
     const kneeY = 7 + dy / 2 - dx * bend;
     return 'M' + hip + ' 7L' + kneeX + ' ' + kneeY + 'L' + (hip + dx) + ' ' + (7 + dy) + 'h-2';
   };
-  farPaws.setAttribute('d', paw(19, 1) + paw(32, 0));
-  const near = paw(14, 0) + paw(37, 1);
-  nearPaws.setAttribute('d', near);
-  legMetal.setAttribute('d', near);
+  for (const leg of [farPaws, nearPaws, legMetal]) leg.setAttribute('opacity', 1 - wheels);
+  if (wheels < 1) {
+    farPaws.setAttribute('d', paw(19, 1) + paw(32, 0));
+    const near = paw(14, 0) + paw(37, 1);
+    nearPaws.setAttribute('d', near);
+    legMetal.setAttribute('d', near);
+  }
   // Side view of a horizontal spin. The bright stripe disappears behind the drum.
   const scan = clock * 3 * Math.PI;
   lidarRotor.setAttribute('transform', 'translate(' + (3 * Math.sin(scan)) + ' 0)');

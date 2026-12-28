@@ -8,7 +8,7 @@
   <link rel="icon" href="casper.png">
   <link rel="stylesheet" href="style.css?v=e6bddad38e">
   <script defer src="twelve.js?v=e6950386c6"></script>
-  <script defer src="site.js?v=e3388ebd08"></script>
+  <script defer src="site.js?v=e3414b2180"></script>
 </head>
 <body class="light">
   <header>
@@ -218,48 +218,65 @@
           </g>
         </svg>
         <svg class="robot-dog" viewBox="0 0 44 24" shape-rendering="crispEdges">
-          <title>Unitree Go2 with a spinning front LiDAR</title>
-          <path class="far-paws" fill="none" stroke="#374255" stroke-width="3" stroke-linejoin="round"/>
-          <path fill="#182134" d="M7 1h32l4 3v5l-4 2H11L7 8z"/>
-          <path fill="#c7d0da" d="M10 2h28l3 3v3H11z"/>
-          <path fill="#f7fafc" d="M10 2h27l2 2H11z"/>
-          <path fill="#465267" d="M19 5h13v3H19z"/>
-          <path fill="#79f3c4" d="M21 6h5v1h-5z"/>
-          <g fill="none" stroke-linejoin="round">
-            <path class="near-paws" stroke="#151f30" stroke-width="4"/>
-            <path class="leg-metal" stroke="#d0d8e3" stroke-width="1.5"/>
-          </g>
-          <g fill="#cbd4de" stroke="#182134" stroke-width="2">
-            <circle cx="14" cy="7" r="4"/>
-            <circle cx="37" cy="7" r="4"/>
-          </g>
-          <path fill="#465267" d="M13 6h2v2h-2zm23 0h2v2h-2z"/>
-          <g class="dog-head">
-            <path fill="#182134" d="M-3 2h4v-4h2v-2h8l3 3v4h-4v5H1V5h-4z"/>
-            <path fill="#e2e9ef" d="M3-3h7l3 3H8v1H3z"/>
-            <path fill="#111725" d="M1-2h7v3H1z"/>
-            <path fill="#91caff" d="M2-1h2v1H2zm4 0h1v1H6z"/>
-            <path fill="#111b2c" d="M0 3h11v7H9v1H2v-1H0z"/>
-            <path fill="#8697a8" d="M1 3h9v1H1zm1 6h7v1H2z"/>
-            <path fill="#235569" d="M1 5h9v3H1z"/>
-            <g class="lidar-rotor">
-              <path fill="#4fe0f8" d="M4 5h3v3H4z"/>
-              <path fill="#e7ffff" d="M5 5h1v3H5z"/>
+          <title>Unitree Go2 that folds into a wheeled AMR for the return trip</title>
+          <g class="go2-frame">
+            <path class="far-paws" fill="none" stroke="#374255" stroke-width="3" stroke-linejoin="round"/>
+            <path fill="#182134" d="M7 1h32l4 3v5l-4 2H11L7 8z"/>
+            <path fill="#c7d0da" d="M10 2h28l3 3v3H11z"/>
+            <path fill="#f7fafc" d="M10 2h27l2 2H11z"/>
+            <path fill="#465267" d="M19 5h13v3H19z"/>
+            <path fill="#79f3c4" d="M21 6h5v1h-5z"/>
+            <g fill="none" stroke-linejoin="round">
+              <path class="near-paws" stroke="#151f30" stroke-width="4"/>
+              <path class="leg-metal" stroke="#d0d8e3" stroke-width="1.5"/>
             </g>
-            <path class="signal" fill="#ee8622" d="M-6-7h4v2h-4zm4-5h2v3h-2zm5-2h2v3H3z"/>
-          </g>
-          <g class="tabby" transform="translate(21 -16.5) scale(.75)">
-            <g stroke="#63382e" fill="#ec883a" stroke-width="1.5">
-              <path class="tail" d="M21 19h5v-7h-2V8h4v2h2v10h-2v2h-7z"/>
-              <path d="M9 22V12h10v2h4v9H7v-2z"/>
-              <g class="cat-face">
-                <path d="M3 4l5 3h5l5-3v10h-2v3H5v-2H3z"/>
-                <path fill="#ffdfac" stroke="none" d="M4 12h9v3H5v-1H4z"/>
-                <path fill="#63382e" stroke="none" d="M6 9h2v3H6zm7 0h2v3h-2zm-4 4h2v1H9zM9 7h2v2H9z"/>
+            <g fill="#cbd4de" stroke="#182134" stroke-width="2">
+              <circle cx="14" cy="7" r="4"/>
+              <circle cx="37" cy="7" r="4"/>
+            </g>
+            <path fill="#465267" d="M13 6h2v2h-2zm23 0h2v2h-2z"/>
+            <g class="dog-head">
+              <path fill="#182134" d="M-3 2h4v-4h2v-2h8l3 3v4h-4v5H1V5h-4z"/>
+              <path fill="#e2e9ef" d="M3-3h7l3 3H8v1H3z"/>
+              <path fill="#111725" d="M1-2h7v3H1z"/>
+              <path fill="#91caff" d="M2-1h2v1H2zm4 0h1v1H6z"/>
+              <path fill="#111b2c" d="M0 3h11v7H9v1H2v-1H0z"/>
+              <path fill="#8697a8" d="M1 3h9v1H1zm1 6h7v1H2z"/>
+              <path fill="#235569" d="M1 5h9v3H1z"/>
+              <g class="lidar-rotor">
+                <path fill="#4fe0f8" d="M4 5h3v3H4z"/>
+                <path fill="#e7ffff" d="M5 5h1v3H5z"/>
               </g>
+              <path class="signal" fill="#ee8622" d="M-6-7h4v2h-4zm4-5h2v3h-2zm5-2h2v3H3z"/>
             </g>
-            <path fill="#fff0d2" d="M8 21h4v2H8zm9 0h4v2h-4z"/>
-            <path fill="#9a492e" d="M16 18h2v2h-2zm3-3h2v3h-2z"/>
+            <g class="tabby" transform="translate(21 -16.5) scale(.75)">
+              <g stroke="#63382e" fill="#ec883a" stroke-width="1.5">
+                <path class="tail" d="M21 19h5v-7h-2V8h4v2h2v10h-2v2h-7z"/>
+                <path d="M9 22V12h10v2h4v9H7v-2z"/>
+                <g class="cat-face">
+                  <path d="M3 4l5 3h5l5-3v10h-2v3H5v-2H3z"/>
+                  <path fill="#ffdfac" stroke="none" d="M4 12h9v3H5v-1H4z"/>
+                  <path fill="#63382e" stroke="none" d="M6 9h2v3H6zm7 0h2v3h-2zm-4 4h2v1H9zM9 7h2v2H9z"/>
+                </g>
+              </g>
+              <path fill="#fff0d2" d="M8 21h4v2H8zm9 0h4v2h-4z"/>
+              <path fill="#9a492e" d="M16 18h2v2h-2zm3-3h2v3h-2z"/>
+            </g>
+          </g>
+          <g class="wheel-base" opacity="0">
+            <path fill="#162239" d="M2 12h40v7h-3v2H5v-2H2z"/>
+            <path fill="#ffad37" d="M3 13h38v5H3z"/>
+            <path fill="#ffdf87" d="M4 13h36v1H4z"/>
+            <path fill="#213047" d="M4 14h9v3H4zm15 0h6v2h-6zm9 0h9v2h-9z"/>
+            <path fill="#8ffaff" d="M5 15h2v1H5zm4 0h2v1H9z"/>
+            <g fill="#182134">
+              <circle cx="11" cy="20" r="4"/>
+              <circle cx="34" cy="20" r="4"/>
+            </g>
+            <g fill="#9baec6">
+              <path class="front-wheel" d="M9 19h4v2H9z"/>
+              <path class="rear-wheel" d="M32 19h4v2h-4z"/>
+            </g>
           </g>
         </svg>
         <img class="delivery-leaf" src="assets/pixels/maple-leaf.svg" width="15" height="15" alt="">
