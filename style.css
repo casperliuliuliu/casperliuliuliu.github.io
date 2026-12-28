@@ -249,7 +249,10 @@ body:has(#twelve-weeks) .trail { display:none }
 .gallery a:hover { border-color:var(--accent); cursor:zoom-in }
 .gallery img { width:100% }
 .gallery figcaption { margin-top:8px; font-size:15px }
-.gallery figcaption span { float:right; color:var(--muted) }
+.gallery figcaption[data-details]::after {
+  content:attr(data-details); display:block; margin-top:2px;
+  color:var(--muted); font-size:13px; line-height:1.4;
+}
 .sketchbook dialog { background:var(--bg); color:var(--text); border:0; padding:14px; max-width:94vw }
 .sketchbook dialog::backdrop { background:#0a1123d9 }
 .sketchbook dialog img { max-height:72vh; margin:auto; object-fit:contain }
