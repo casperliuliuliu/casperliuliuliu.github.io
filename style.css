@@ -50,9 +50,9 @@ h1 span,h2 span { color:var(--accent) }
   background:linear-gradient(to right,var(--accent) var(--elapsed),var(--border) 0);
 }
 .year-track > span {
-  /* Four short dividers split each 5% block into five 1% intervals. */
-  background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),var(--bg) 0 25%)
-    left bottom / calc(80% + .5px) 5px no-repeat;
+  /* Five full-height segments per block, with a 1px gap between them. */
+  background:repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),var(--bg) 0 20%)
+    left top / calc(100% + 1px) 100% no-repeat;
 }
 .year-track > span + span { border-left:clamp(2px,.3vw,3px) solid var(--bg) }
 .year-percent { color:var(--accent); font-weight:600 }
