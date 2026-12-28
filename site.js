@@ -99,9 +99,6 @@ function paintDelivery(seconds, parts) {
   move(parts.lift, truck, 59);
   move(parts.fork, 0, fork);
   move(parts.hopper, 98, feet);
-  // A tentative imitation, then a much bolder jump after the second landing.
-  const jump = arc(5.31, 5.86, 5) + arc(7.75, 8.64, 17);
-  move(parts.bunny, 114, 59 - jump);
   move(parts.grip, 0, -12);
   if (t >= 3.45 && t < 11) move(parts.cargo, 82, feet - 12);
   else move(parts.cargo, truck + 18, 59 + fork);
