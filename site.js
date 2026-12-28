@@ -41,7 +41,6 @@ async function render() {
   document.title = page === 'about' ? 'Casper Liu · Robot learning' : pages.get(page).textContent + ' · Casper Liu';
   home.hidden = page !== 'about';
   view.hidden = !home.hidden;
-  document.querySelector('.year-progress').hidden = home.hidden;
   view.replaceChildren();
   window.scrollTo(0, 0);
   if (!home.hidden) return;
