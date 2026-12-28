@@ -233,11 +233,8 @@ const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .
 const track = document.querySelector('.sweep');
 const amr = track.querySelector('.amr');
 const blade = amr.querySelector('.blade');
-const cat = track.querySelector('.tabby');
 const face = track.querySelector('.cat-face');
 const tail = track.querySelector('.tail');
-const bird = track.querySelector('.bluebird');
-const wing = track.querySelector('.wing');
 const torso = track.querySelector('.torso');
 const typingPose = torso.querySelector('.typing-pose');
 const standingPose = torso.querySelector('.standing-pose');
@@ -294,7 +291,6 @@ function sweep(seconds) {
   };
   const width = track.clientWidth;
   const dock = width - 84;
-  // Wait for the bird to take off before turning the scanner and cab.
   const returning = t >= 12.35 && t < 17.85;
   const drive = ease(12.65, 17.65);
   const trip = ease(2.6, 8.6) - drive;
@@ -312,38 +308,11 @@ function sweep(seconds) {
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
 
-  // Give the AMR a head start. The cat follows, stops to watch, then
-  // trots back with its passenger before the vehicle reaches the tree.
-  const follow = ease(3.6, 7.3) - ease(14.1, 16.95);
-  const catX = width - 34 - Math.min(260, width * .34, (width - 182) * .72) * follow;
-  const stride = Math.abs(Math.sin(follow * Math.PI * 9));
-  const homeward = t >= 14.15 && t < 17.25;
-  const look = ease(12.1, 13.2) - ease(13.6, 14);
-  const bob = 3 * stride;
-  cat.style.transform = 'translate(' + Math.round(catX) + 'px,' + -Math.round(bob) +
-    'px) scaleX(' + (homeward ? -1 : 1) + ')';
-  face.setAttribute('transform', 'rotate(' + (15 * look - 12 * (ease(1, 1.6) - ease(2, 2.6))) + ' 10 14)');
-  tail.setAttribute('transform', 'rotate(' + (9 * Math.sin(t * Math.PI) - 8 * look) + ' 25 20)');
-
-  // Hop off the cat onto the scanner, startle at the double beep,
-  // then fly ahead for a nose-to-beak greeting before perching again.
-  const board = ease(2.1, 3.02);
-  const greet = ease(12, 13.22);
-  const perch = ease(13.55, 14.04);
-  // Hop between ears as the cat turns, rather than sliding across its face.
-  const turn = ease(14, 14.3) - ease(17.1, 17.4);
-  const flap = Math.sin(Math.PI * board) + Math.sin(Math.PI * greet)
-    + Math.sin(Math.PI * perch) + .45 * Math.sin(Math.PI * turn);
-  const startled = Math.sin(Math.PI * ease(8.08, 8.85));
-  const catEar = catX + 10 + 12 * turn;
-  const birdX = (catEar * (1 - board) + (cart + 36) * board) * (1 - greet)
-    + (catX - 6 + (catEar - catX + 6) * perch) * greet;
-  const birdY = ((17 + bob) * (1 - board) + 22 * board) * (1 - greet)
-    + (6 + (11 + bob) * perch) * greet + 14 * flap + 9 * startled;
-  bird.style.transform = 'translate(' + Math.round(birdX - 9) + 'px,' + -Math.round(birdY) +
-    'px) scaleX(' + (t > 11.65 && t < 17.25 ? -1 : 1) + ')';
-  wing.setAttribute('d', flap + startled > .1 && Math.sin(38 * t) > 0
-    ? 'M9 10V5h2V1h4v6h-2v3z' : 'M9 8h5v4H9z');
+  // The tabby rides the scanner and watches the leaf land and tumble.
+  const watch = ease(.8, 2.35) - ease(3, 4) + ease(9.55, 10.2) - ease(10.2, 10.8);
+  const perk = Math.sin(Math.PI * ease(8.06, 8.76));
+  face.setAttribute('transform', 'rotate(' + (12 - 32 * watch + 10 * perk) + ' 10 14)');
+  tail.setAttribute('transform', 'rotate(' + (10 * Math.sin(t * Math.PI) - 18 * perk) + ' 25 20)');
 
   // Type facing left, pause at the beep, then rise and turn to the cart.
   const seated = 1 - ease(8.22, 8.95) + ease(17, 17.85);
@@ -394,8 +363,9 @@ function sweep(seconds) {
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
-  const loadX = cart + 15 + (1 - drop) * 27 - 6 * Math.sin(drop * 2 * Math.PI);
-  const loadY = 24 + (1 - drop) * 12;
+  // Float over the ears before settling on the front deck.
+  const loadX = cart + 15 + 27 * (1 - ease(.1, 1.25)) - 4 * Math.sin(drop * Math.PI);
+  const loadY = 24 + 22 * (1 - ease(1.05, 2.45));
   const airborne = Math.sin(toss * Math.PI);
   const pocket = ease(12.35, 13.15);
   const leafX = loadX * (1 - take) + (helperX + 25 + 11 * Math.cos(rad)) * take + 6 * airborne - 14 * pocket;
