@@ -21,7 +21,6 @@ function updateYearProgress(now = Date.now()) {
   bar.style.setProperty('--elapsed', percent + '%');
   bar.setAttribute('aria-valuenow', percent);
   document.querySelector('.year-percent').textContent = percent + '%';
-  document.querySelector('.year-progress').hidden = false;
 }
 updateYearProgress();
 setInterval(updateYearProgress, 60000);
@@ -42,6 +41,7 @@ async function render() {
   document.title = page === 'about' ? 'Casper Liu · Robot learning' : pages.get(page).textContent + ' · Casper Liu';
   home.hidden = page !== 'about';
   view.hidden = !home.hidden;
+  document.querySelector('.year-progress').hidden = home.hidden;
   view.replaceChildren();
   window.scrollTo(0, 0);
   if (!home.hidden) return;
