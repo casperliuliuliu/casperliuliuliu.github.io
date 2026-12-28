@@ -88,9 +88,9 @@ function showSketchbook() {
   });
 }
 
-// The writing desk and portrait share one pause control.
+// The Go2 and portrait share one pause control.
 function paintDelivery(seconds, parts) {
-  // The arm and writing desk share an 18-second loop.
+  // The portrait animation runs on an 18-second loop.
   const t = seconds / 1.25;
   const progress = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   const ease = (a, b) => {
@@ -102,19 +102,6 @@ function paintDelivery(seconds, parts) {
     return height * 4 * u * (1 - u);
   };
   const move = (part, x, y) => part.setAttribute('transform', 'translate(' + Math.round(x) + ' ' + Math.round(y) + ')');
-
-  // At the writing desk the forklift passes a parcel to the hopper.
-  // The hopper tries two jumps, then returns it on the way back.
-  const reach = ease(.5, 2.6) - ease(4, 5.8) + ease(8, 10) - ease(11.8, 13.9);
-  const truck = 17 + 47 * reach;
-  const fork = -3 - 9 * (ease(2.6, 3.2) - ease(3.7, 4.1) + ease(10, 10.6) - ease(11.3, 11.8));
-  const feet = 59 - arc(4.4, 5.2, 10) - arc(6.3, 7.6, 26);
-  move(parts.lift, truck, 59);
-  move(parts.fork, 0, fork);
-  move(parts.hopper, 98, feet);
-  move(parts.grip, 0, -12);
-  if (t >= 3.45 && t < 11) move(parts.cargo, 82, feet - 12);
-  else move(parts.cargo, truck + 18, 59 + fork);
 
   // Miss once, follow the leaf down, lift it for a look, then let it go.
   const reachOut = ease(2.7, 4.15);
@@ -241,8 +228,7 @@ function paintSnow(t, parts, ease, outward) {
 }
 
 const crew = document.querySelector('.crew');
-const relay = document.querySelector('.relay');
-const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
+const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
 const dog = track.querySelector('.robot-dog');
 const go2Frame = dog.querySelector('.go2-frame');
@@ -500,7 +486,6 @@ function syncCrew() {
   if (running) frame = requestAnimationFrame(tick);
 }
 crew.hidden = track.hidden = false;
-relay.removeAttribute("hidden");
 paintDelivery(0, parts);
 sweep(0);
 new ResizeObserver(() => { if (!home.hidden) sweep(elapsed); }).observe(track);
