@@ -202,7 +202,7 @@ nav [aria-current]::before {
 .trail {
   display:flex; align-items:flex-end; justify-content:center;
   margin:24px 0 0; height:76px; padding:0 0 12px;
-  background:url("assets/pixels/trail.svg?v=720650a17b") center bottom / auto 76px no-repeat;
+  background:url("assets/pixels/trail.svg?v=74b0285ee4") center bottom / auto 76px no-repeat;
 }
 .trail span {
   padding:6px 12px; background:#fff3cc; color:#533722;
@@ -260,10 +260,10 @@ body:has(#twelve-weeks) .trail { display:none }
 .crew:is(:hover,:focus-visible)::after,.crew.paused::after { opacity:1 }
 .crew.paused::after { content:"▶" }
 /* One continuous route between the two column headings. */
-.sweep { position:relative; height:48px; margin-top:-26px; pointer-events:none }
+.sweep { position:relative; overflow:hidden; height:54px; margin-top:-26px; pointer-events:none }
 .sweep > svg,.delivery-leaf,.snow-lane { position:absolute; bottom:0; left:0 }
 .sweep .grove { width:48px; left:auto; right:0 }
-.helper { width:40px }
+.helper { width:40px; overflow:visible }
 .amr { width:44px }
 .vacuum { width:32px }
 .snow-lane { left:auto; right:24px; width:min(22%,155px); height:40px }

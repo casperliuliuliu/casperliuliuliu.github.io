@@ -234,6 +234,9 @@ const track = document.querySelector('.sweep');
 const vacuum = track.querySelector('.vacuum');
 const amr = track.querySelector('.amr');
 const head = track.querySelector('.helper-head');
+const eyes = track.querySelector('.helper-eyes');
+const sweat = track.querySelector('.sweat');
+const signal = track.querySelector('.signal');
 const hand = track.querySelector('.helper-arm');
 const leaf = track.querySelector('.delivery-leaf');
 const lane = track.querySelector('.snow-lane');
@@ -276,30 +279,53 @@ function sweep(seconds) {
   const width = track.clientWidth;
   const dock = width - 99;
   const trip = ease(2.6, 8.6) - ease(11.5, 17.8);
-  const cart = dock + (43 - dock) * trip;
+  // The cautious AMR inches back, flashes twice, then tries again.
+  const pause = ease(8, 8.3) - ease(8.6, 9);
+  const cart = dock + (43 - dock) * trip + 9 * pause;
   const follow = ease(3.1, 9.1) - ease(11, 17.1);
-  const cleaner = width - 48 + (99 - (width - 48)) * follow;
+  const cleaner = Math.max(cart + 50, width - 48 + (99 - (width - 48)) * follow);
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
   translate(amr, cart);
-  vacuum.style.transform = 'translateX(' + Math.round(cleaner) + 'px) scaleX(' + (t < 10 ? -1 : 1) + ')';
+  const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
+  signal.setAttribute('opacity', beep ? 1 : 0);
+  const hop = Math.sin(Math.PI * ease(10.4, 10.95));
+  vacuum.style.transform = 'translate(' + Math.round(cleaner) + 'px,' + (-7 * hop) +
+    'px) scaleX(' + (t < 10.68 ? -1 : 1) + ')';
 
-  // A short roll from the flatbed into the hand, then a closer look.
+  // The helper dozes off, jolts awake at the second beep and fumbles
+  // the leaf. Its hand dips after the leaf and flips it up for a catch.
+  const nap = ease(2.5, 4.3) - ease(8.36, 8.55);
+  const startle = ease(8.36, 8.53) - ease(8.53, 8.93);
   const drop = ease(.1, 2.45);
-  const take = ease(8.65, 9.45);
-  const lift = ease(9.45, 10.4) - ease(12.25, 13.25);
+  const take = ease(9, 9.55);
+  const slip = ease(9.7, 10.2);
+  const recover = ease(10.2, 10.6);
+  const toss = ease(10.2, 11.25);
+  const lift = ease(11.3, 11.95) - ease(12.35, 13.25);
   const wave = Math.sin((t - 14) * 6) * (ease(14, 14.5) - ease(16, 16.5));
-  const angle = -58 * lift - 45 * (ease(13.6, 14.2) - ease(16.5, 17)) + 22 * wave;
+  const angle = 65 * nap - 35 * startle + 58 * (ease(9.88, 10.2) - recover)
+    - 46 * lift - 45 * (ease(13.6, 14.2) - ease(16.5, 17)) + 22 * wave;
   hand.setAttribute('transform', 'rotate(' + angle + ' 25 19)');
-  head.setAttribute('transform', 'rotate(' + (10 * lift) + ' 17 15)');
+  const tilt = nap * (18 + 6 * Math.sin(t * 3)) - 16 * startle + 22 * (slip - recover)
+    - 13 * Math.sin(toss * Math.PI) + 10 * lift;
+  head.setAttribute('transform', 'translate(0 ' + Math.round(2 * nap - 3 * startle) + ') rotate(' + tilt + ' 17 15)');
+  eyes.setAttribute('d', nap > .6 || (t > 11.24 && t < 11.4)
+    ? 'M15 10h4v1h-4zm7 0h4v1h-4z' : 'M16 7h2v4h-2zm7 0h2v4h-2z');
+  sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
+  sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
   const loadX = cart + 15 + (1 - drop) * 70 - 9 * Math.sin(drop * 2 * Math.PI);
   const loadY = 24 + (1 - drop) * 11;
-  const leafX = loadX * (1 - take) + (25 + 11 * Math.cos(rad)) * take;
-  const leafY = loadY * (1 - take) + (33 - 11 * Math.sin(rad)) * take;
-  leaf.style.transform = 'translate(' + (leafX - 7.5) + 'px,' + (7.5 - leafY) + 'px) rotate(' + (drop * 360 + angle / 2) + 'deg)';
-  leaf.style.opacity = ease(0, .5) - ease(12, 12.65);
+  const airborne = Math.sin(toss * Math.PI);
+  const pocket = ease(12.35, 13.15);
+  const leafX = loadX * (1 - take) + (25 + 11 * Math.cos(rad)) * take + 6 * airborne - 14 * pocket;
+  const leafY = loadY * (1 - take) + (33 - 11 * Math.sin(rad)) * take
+    - 4 * (slip - recover) + 13 * airborne - 10 * pocket;
+  leaf.style.transform = 'translate(' + (leafX - 7.5) + 'px,' + (7.5 - leafY) +
+    'px) rotate(' + (drop * 360 + angle / 2 + toss * 360) + 'deg) scale(' + (1 - pocket) + ')';
+  leaf.style.opacity = ease(0, .5) - pocket;
 
   const laneWidth = lane.clientWidth;
   const remaining = Math.min(1, Math.max(0, (width - 24 - cleaner - 32) / laneWidth));
