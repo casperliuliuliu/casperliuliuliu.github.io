@@ -232,6 +232,7 @@ const relay = document.querySelector('.relay');
 const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
 const amr = track.querySelector('.amr');
+const blade = amr.querySelector('.blade');
 const cat = track.querySelector('.tabby');
 const face = track.querySelector('.cat-face');
 const tail = track.querySelector('.tail');
@@ -281,14 +282,20 @@ function sweep(seconds) {
   };
   const width = track.clientWidth;
   const dock = width - 84;
-  const trip = ease(2.6, 8.6) - ease(11.5, 17.8);
+  // Wait for the bird to take off before turning the scanner and cab.
+  const returning = t >= 12.35 && t < 17.85;
+  const drive = ease(12.65, 17.65);
+  const trip = ease(2.6, 8.6) - drive;
+  const lower = ease(12.35, 12.65) - ease(17.48, 17.78);
   // The cautious AMR inches back, flashes twice, then tries again.
   const pause = ease(8, 8.3) - ease(8.6, 9);
   const cart = dock + (43 - dock) * trip + 9 * pause;
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
-  translate(amr, cart);
+  amr.style.transform = 'translateX(' + Math.round(cart) + 'px) scaleX(' + (returning ? -1 : 1) + ')';
+  blade.setAttribute('transform', 'translate(' + (6 * (1 - lower)) + ' 0)');
+  blade.setAttribute('opacity', lower);
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
 
@@ -364,7 +371,8 @@ function sweep(seconds) {
   while (flakes.length < count) flakes.push(lane.appendChild(document.createElement('i')));
   while (flakes.length > count) flakes.pop().remove();
   lane.style.setProperty('--depth', ease(.2, 7));
-  lane.style.setProperty('--cleared', (t < 11.5 ? 0 : cart + 44 - 43) + 'px');
+  const cleared = drive === 0 ? 0 : Math.min(width - 83, Math.round(cart) + 44 + 6 - 43);
+  lane.style.setProperty('--cleared', cleared + 'px');
   const snowfall = 1 - ease(8, 11.5) + ease(16.5, 18);
   flakes.forEach((flake, i) => {
     const phase = (t * (i % 2 ? 5 : 7) / 18 + i * .618) % 1;

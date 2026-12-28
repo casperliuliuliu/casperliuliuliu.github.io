@@ -264,7 +264,7 @@ body:has(#twelve-weeks) .trail { display:none }
 .sweep > svg,.delivery-leaf,.snow-lane { position:absolute; bottom:0; left:0 }
 .sweep .grove { width:48px; left:auto; right:0 }
 .helper { width:40px; overflow:visible }
-.amr { width:44px }
+.amr { width:44px; overflow:visible }
 .tabby,.bluebird { overflow:visible }
 .writing-title { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .writing-title a { flex:none }
