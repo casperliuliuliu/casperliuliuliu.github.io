@@ -266,7 +266,7 @@ const signal = track.querySelector('.signal');
 const hand = track.querySelector('.helper-arm');
 const leaf = track.querySelector('.delivery-leaf');
 const lane = track.querySelector('.snow-lane');
-const flakes = lane.querySelectorAll('i');
+const flakes = [];
 const crumbs = Array.from({length: 12}, () => {
   const crumb = document.createElement('i');
   crumb.hidden = true;
@@ -380,14 +380,19 @@ function sweep(seconds) {
     'px) rotate(' + (drop * 360 + angle / 2 + toss * 360) + 'deg) scale(' + (1 - pocket) + ')';
   leaf.style.opacity = ease(0, .5) - pocket;
 
-  const laneWidth = lane.clientWidth;
-  const remaining = Math.min(1, Math.max(0, (width - 40 - cart - 44) / laneWidth));
-  lane.style.setProperty('--bank', 100 * (t < 10 ? ease(.2, 6) : remaining) + '%');
-  lane.style.opacity = 1 - ease(17.3, 18);
+  // Snow falls across the whole divider. Only the ground under the
+  // return route is cleared, so the drifts stay still as the AMR passes.
+  const count = Math.ceil(width / 23);
+  while (flakes.length < count) flakes.push(lane.appendChild(document.createElement('i')));
+  while (flakes.length > count) flakes.pop().remove();
+  lane.style.setProperty('--depth', ease(.2, 7));
+  lane.style.setProperty('--cleared', (t < 11.5 ? 0 : cart + 44 - 43) + 'px');
+  const snowfall = 1 - ease(8, 11.5) + ease(16.5, 18);
   flakes.forEach((flake, i) => {
-    const phase = (t / 3 + i * .37) % 1;
-    translate(flake, laneWidth * ((i + .5) / 6) + 4 * Math.sin(phase * 6), 36 * phase);
-    flake.style.opacity = Math.sin(phase * Math.PI) * (1 - ease(10, 13));
+    const phase = (t * (i % 2 ? 5 : 7) / 18 + i * .618) % 1;
+    const sway = 6 * Math.sin(phase * 4 + i);
+    translate(flake, width * ((i + .5) / count) + sway, 49 * phase);
+    flake.style.opacity = Math.sin(phase * Math.PI) * snowfall;
   });
   const pass = Math.floor(seconds / 9);
   if (pass !== lastPass) {
