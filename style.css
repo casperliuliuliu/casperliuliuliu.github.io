@@ -99,6 +99,12 @@ article p { margin:1em 0 }
 .pub-item { display:grid; gap:26px; grid-template-columns:min(24%,180px) minmax(0,1fr); border-top:1px solid var(--border); padding:22px 0; align-items:center }
 .pub-details p { color:var(--text); font-size:18px; line-height:1.4 }
 .pub-details a { font-size:14px }
+.paper-summary {
+  padding:7px 11px; margin-bottom:10px; border-left:3px solid #52c7b3;
+  background:#173331; color:#c2eee6;
+}
+body.light .paper-summary { background:#e5f4ef; color:#154e48; border-color:#268779 }
+.paper-summary strong { color:inherit; margin-right:5px; font:700 13px ui-monospace,Menlo,monospace }
 #projects .pub-details h3 { color:var(--text); font-size:18px; line-height:1.35 }
 #projects .pub-details p { color:var(--ink); font-size:15px; line-height:1.55; margin:7px 0 }
 #projects .project-meta { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 16px; font-size:13px; color:var(--muted) }
