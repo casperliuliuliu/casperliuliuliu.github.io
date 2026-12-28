@@ -265,6 +265,7 @@ body:has(#twelve-weeks) .trail { display:none }
 .sweep .grove { width:48px; left:auto; right:0 }
 .helper { width:40px; overflow:visible }
 .amr { width:44px }
+.tabby,.bluebird { overflow:visible }
 .writing-title { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .writing-title a { flex:none }
 .relay { display:block; width:min(42%,116px); height:auto; min-width:0; margin:-18px 0 -6px }

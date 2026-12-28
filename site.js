@@ -99,6 +99,9 @@ function paintDelivery(seconds, parts) {
   move(parts.lift, truck, 59);
   move(parts.fork, 0, fork);
   move(parts.hopper, 98, feet);
+  // A tentative imitation, then a much bolder jump after the second landing.
+  const jump = arc(5.31, 5.86, 5) + arc(7.75, 8.64, 17);
+  move(parts.bunny, 114, 59 - jump);
   move(parts.grip, 0, -12);
   if (t >= 3.45 && t < 11) move(parts.cargo, 82, feet - 12);
   else move(parts.cargo, truck + 18, 59 + fork);
@@ -133,21 +136,27 @@ function paintDelivery(seconds, parts) {
     leaf.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ')');
   };
   const gust = ease(7.15, 8.9);
-  const drift = ease(10.35, 14.1);
+  // First a gust blows the leaf off the arm, then a sudden reversal
+  // makes the plow overshoot. The last puff drops it on the roof.
   let x, y, tilt;
   if (t < 7.15) {
     const fall = ease(0, 5.8);
     x = 101 - 85 * fall + 8 * Math.sin(fall * Math.PI * 4);
     y = 3 + 36 * fall + 4 * Math.sin(fall * Math.PI * 3);
     tilt = 50 * Math.sin(fall * Math.PI * 5);
-  } else if (t < 10.35) {
+  } else if (t < 9.55) {
     x = 16 + (ex - 16) * gust - arc(7.15, 8.9, 16);
     y = 39 + (ey - 49) * gust - arc(7.15, 8.9, 10);
     tilt = 340 * gust;
   } else {
-    x = ex + (108 - ex) * drift + 6 * Math.sin(drift * Math.PI * 4);
-    y = (ey - 10) * (1 - drift) + 39 * drift - arc(10.35, 14.1, 12);
-    tilt = -20 + 50 * Math.sin(drift * Math.PI * 5);
+    const float = ease(9.55, 11.85);
+    const reverse = ease(11.85, 12.38);
+    const home = ease(12.38, 13.48);
+    x = ex + (96 - ex) * float - 25 * reverse + 45 * home;
+    y = (ey - 10) * (1 - float) + 24 * float - 8 * reverse + 10 * home
+      - arc(12.38, 13.48, 7) + 13 * ease(13.93, 14.35);
+    x += 8 * ease(13.93, 14.35);
+    tilt = -20 + 40 * Math.sin(float * Math.PI * 4) + 360 * home;
   }
   flutter(parts.mapleLeaf, x, y, tilt);
   parts.mapleLeaf.setAttribute('opacity', 1 - ease(14.1, 14.4));
@@ -161,17 +170,22 @@ function paintDelivery(seconds, parts) {
   const gold = ease(1, 4.1);
   const bounce = arc(4.1, 4.7, 4);
   const outward = ease(4.8, 6.4);
-  const back = ease(6.65, 8.1);
-  const plowX = 116 - 60 * (outward - back);
-  const awake = t >= 4.1 && t < 9.3;
+  // Edge toward the grounded leaf, then flinch when it blows upward.
+  const investigate = -9 * ease(6.52, 7.17) + 13 * ease(7.25, 7.78) - 4 * ease(8.1, 8.65);
+  const plowX = 116 - 60 * outward + investigate + 30 * ease(10.98, 12.16)
+    - 10 * ease(12.2, 12.55) + 40 * ease(12.64, 13.48);
+  const awake = t >= 4.1 && t < 13.93;
   const nod = awake ? 0 : Math.round(1 + Math.sin(t * Math.PI * 2 / 2.4));
-  move(parts.plow, plowX, 43 - bounce);
-  move(parts.plowHead, 0, nod);
+  const facingRight = (t >= 10.91 && t < 12.2) || (t >= 12.64 && t < 13.6);
+  parts.plow.setAttribute('transform', 'translate(' + Math.round(plowX) + ' ' +
+    Math.round(43 - bounce) + ') scale(' + (facingRight ? -1 : 1) + ' 1)');
+  const glance = ease(7.3, 7.8) - ease(10.75, 11.25);
+  move(parts.plowHead, 0, nod - 2 * glance);
   parts.plowEyes.setAttribute('d', awake && !(t > 8.6 && t < 8.8)
     ? 'M-5-8h2v3h-2zm5 0h2v3H0z' : 'M-5-6h3v1h-3zm5 0h2v1H0z');
   move(parts.snooze, 9, -2 * Math.sin(t * Math.PI * 2 / 2.4));
-  parts.snooze.setAttribute('opacity', 1 - ease(1.6, 2.3) + ease(9.3, 9.9));
-  parts.wake.setAttribute('opacity', t >= 4.1 && t < 4.8 ? 1 : 0);
+  parts.snooze.setAttribute('opacity', 1 - ease(1.6, 2.3) + ease(13.93, 14.4));
+  parts.wake.setAttribute('opacity', (t >= 4.1 && t < 4.8) || (t >= 13.5 && t < 13.93) ? 1 : 0);
   flutter(parts.goldLeaf, 110 + 5 * gold + 7 * Math.sin(gold * Math.PI * 2) - 10 * ease(4.1, 4.9),
     5 + 24 * gold - 10 * arc(4.1, 4.9, 1) + 12 * ease(4.9, 5.7), gold * 360 + 240 * ease(4.1, 4.9));
   parts.goldLeaf.setAttribute('opacity', ease(1, 1.4) - ease(5.35, 5.7));
@@ -226,6 +240,11 @@ const relay = document.querySelector('.relay');
 const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
 const amr = track.querySelector('.amr');
+const cat = track.querySelector('.tabby');
+const face = track.querySelector('.cat-face');
+const tail = track.querySelector('.tail');
+const bird = track.querySelector('.bluebird');
+const wing = track.querySelector('.wing');
 const head = track.querySelector('.helper-head');
 const eyes = track.querySelector('.helper-eyes');
 const sweat = track.querySelector('.sweat');
@@ -281,6 +300,39 @@ function sweep(seconds) {
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
 
+  // Give the AMR a head start. The cat follows, stops to watch, then
+  // trots back with its passenger before the vehicle reaches the tree.
+  const follow = ease(3.6, 7.3) - ease(14.1, 16.95);
+  const catX = width - 34 - Math.min(260, width * .34, (width - 182) * .72) * follow;
+  const stride = Math.abs(Math.sin(follow * Math.PI * 9));
+  const homeward = t >= 14.15 && t < 17.25;
+  const look = ease(12.1, 13.2) - ease(13.6, 14);
+  const bob = 3 * stride;
+  cat.style.transform = 'translate(' + Math.round(catX) + 'px,' + -Math.round(bob) +
+    'px) scaleX(' + (homeward ? -1 : 1) + ')';
+  face.setAttribute('transform', 'rotate(' + (15 * look - 12 * (ease(1, 1.6) - ease(2, 2.6))) + ' 10 14)');
+  tail.setAttribute('transform', 'rotate(' + (9 * Math.sin(t * Math.PI) - 8 * look) + ' 25 20)');
+
+  // Hop off the cat onto the scanner, startle at the double beep,
+  // then fly ahead for a nose-to-beak greeting before perching again.
+  const board = ease(2.1, 3.02);
+  const greet = ease(12, 13.22);
+  const perch = ease(13.55, 14.04);
+  // Hop between ears as the cat turns, rather than sliding across its face.
+  const turn = ease(14, 14.3) - ease(17.1, 17.4);
+  const flap = Math.sin(Math.PI * board) + Math.sin(Math.PI * greet)
+    + Math.sin(Math.PI * perch) + .45 * Math.sin(Math.PI * turn);
+  const startled = Math.sin(Math.PI * ease(8.08, 8.85));
+  const catEar = catX + 10 + 12 * turn;
+  const birdX = (catEar * (1 - board) + (cart + 36) * board) * (1 - greet)
+    + (catX - 6 + (catEar - catX + 6) * perch) * greet;
+  const birdY = ((17 + bob) * (1 - board) + 22 * board) * (1 - greet)
+    + (6 + (11 + bob) * perch) * greet + 14 * flap + 9 * startled;
+  bird.style.transform = 'translate(' + Math.round(birdX - 9) + 'px,' + -Math.round(birdY) +
+    'px) scaleX(' + (t > 11.65 && t < 17.25 ? -1 : 1) + ')';
+  wing.setAttribute('d', flap + startled > .1 && Math.sin(38 * t) > 0
+    ? 'M9 10V5h2V1h4v6h-2v3z' : 'M9 8h5v4H9z');
+
   // The helper dozes off, jolts awake at the second beep and fumbles
   // the leaf. Its hand dips after the leaf and flips it up for a catch.
   const nap = ease(2.5, 4.3) - ease(8.36, 8.55);
@@ -303,8 +355,8 @@ function sweep(seconds) {
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
-  const loadX = cart + 15 + (1 - drop) * 55 - 9 * Math.sin(drop * 2 * Math.PI);
-  const loadY = 24 + (1 - drop) * 11;
+  const loadX = cart + 15 + (1 - drop) * 27 - 6 * Math.sin(drop * 2 * Math.PI);
+  const loadY = 24 + (1 - drop) * 12;
   const airborne = Math.sin(toss * Math.PI);
   const pocket = ease(12.35, 13.15);
   const leafX = loadX * (1 - take) + (25 + 11 * Math.cos(rad)) * take + 6 * airborne - 14 * pocket;
