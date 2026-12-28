@@ -304,11 +304,12 @@ let lastPass = -1;
 // The robot dog carries a maple leaf to the helper at the computer.
 function sweep(seconds) {
   // Extend each crossing without slowing the handoff or the LiDAR.
-  const extraWalk = 9;
-  const clock = seconds % (18 + 2 * extraWalk);
-  const walkDelay = (start, duration) =>
-    extraWalk * Math.max(0, Math.min(1, (clock - start) / (duration + extraWalk)));
-  const t = clock - walkDelay(2.6, 5.4) - walkDelay(12.65 + extraWalk, 5);
+  const extraWalk = 5;
+  const extraRoll = 9;
+  const clock = seconds % (18 + extraWalk + extraRoll);
+  const delay = (start, duration, extra) =>
+    extra * Math.max(0, Math.min(1, (clock - start) / (duration + extra)));
+  const t = clock - delay(2.6, 5.4, extraWalk) - delay(12.65 + extraWalk, 5, extraRoll);
   const ease = (a, b) => {
     const u = Math.max(0, Math.min(1, (t - a) / (b - a)));
     return u * u * (3 - 2 * u);
@@ -351,14 +352,14 @@ function sweep(seconds) {
   const length = backing ? 9 : route;
   const steps = Math.max(1, Math.ceil(length / 15));
   const step = length / steps;
-  const distance = steps * (backing ? pause : approach);
+  const distance = steps * (backing ? pause : returning ? 1 : approach - drive);
   const beat = Math.round(distance);
   const start = Math.max(0, beat - .5);
   const end = Math.min(steps, beat + .5);
   const u = (distance - start) / (end - start);
   const from = Math.max(0, beat - 1);
   const to = Math.min(steps, beat + 1);
-  const traveled = backing ? Math.round(dogX) - 69 : Math.round(route * approach);
+  const traveled = backing ? Math.round(dogX) - 69 : returning ? route : dock - Math.round(dogX);
   const paw = (hip, pair) => {
     const swing = beat % 2 === pair;
     const anchor = swing ? from + (to - from) * u * u * (3 - 2 * u) : beat;
