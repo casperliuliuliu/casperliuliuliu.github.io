@@ -77,7 +77,7 @@ function showSketchbook() {
 
 // The writing desk and portrait share one pause control.
 function paintDelivery(seconds, parts) {
-  // Keep both scenes on the same gentle 18-second loop.
+  // The arm and writing desk share an 18-second loop.
   const t = seconds / 1.25;
   const progress = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   const ease = (a, b) => {
@@ -287,7 +287,13 @@ columns.addEventListener('focusin', leaveCrumbs);
 let lastPass = -1;
 // The robot dog carries a maple leaf to the helper at the computer.
 function sweep(seconds) {
-  const t = seconds % 18;
+  // Stretch only the two walks by four seconds each, preserving the handoff timing.
+  const clock = seconds % 26;
+  const t = clock < 2.6 ? clock
+    : clock < 12 ? 2.6 + (clock - 2.6) * 5.4 / 9.4
+    : clock < 16.65 ? clock - 4
+    : clock < 25.65 ? 12.65 + (clock - 16.65) * 5 / 9
+    : clock - 8;
   const ease = (a, b) => {
     const u = Math.max(0, Math.min(1, (t - a) / (b - a)));
     return u * u * (3 - 2 * u);
@@ -345,7 +351,7 @@ function sweep(seconds) {
   nearPaws.setAttribute('d', near);
   legMetal.setAttribute('d', near);
   // Side view of a horizontal spin. The bright stripe disappears behind the drum.
-  const scan = t * 3 * Math.PI;
+  const scan = clock * 3 * Math.PI;
   lidarRotor.setAttribute('transform', 'translate(' + (3 * Math.sin(scan)) + ' 0)');
   lidarRotor.setAttribute('opacity', Math.min(1, Math.max(0, 4 * Math.cos(scan))));
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
@@ -355,12 +361,12 @@ function sweep(seconds) {
   const watch = ease(.8, 2.35) - ease(3, 4) + ease(9.55, 10.2) - ease(10.2, 10.8);
   const perk = Math.sin(Math.PI * ease(8.06, 8.76));
   face.setAttribute('transform', 'rotate(' + (12 - 32 * watch + 10 * perk) + ' 10 14)');
-  tail.setAttribute('transform', 'rotate(' + (10 * Math.sin(t * Math.PI) - 18 * perk) + ' 25 20)');
+  tail.setAttribute('transform', 'rotate(' + (10 * Math.sin(clock * Math.PI) - 18 * perk) + ' 25 20)');
 
   // Type facing left, pause at the beep, then rise and turn to the dog.
   const seated = 1 - ease(8.22, 8.95) + ease(17, 17.85);
   const typing = 1 - ease(7.95, 8.1) + ease(17.85, 18);
-  const tap = (.5 + .5 * Math.cos(t * Math.PI * 6)) * typing;
+  const tap = (.5 + .5 * Math.cos(clock * Math.PI * 6)) * typing;
   const glance = ease(8.06, 8.25) - ease(8.55, 8.95);
   const left = t < 8.6 || t >= 17.4;
   torso.setAttribute('transform', 'translate(' + (helperX + (left ? 34 : 0)) + ' ' +
@@ -381,7 +387,7 @@ function sweep(seconds) {
     leg.setAttribute('transform', 'translate(' + helperX + ' 0)');
     leg.setAttribute('d', joints);
   }
-  const chars = t < 8 ? 1 + Math.floor(t * 6) % 8 : 8;
+  const chars = t < 8 ? 1 + Math.floor(clock * 6) % 8 : 8;
   codeLine.setAttribute('d', 'M5 22h' + chars + 'v1H5z');
 
   // Reach only once upright. The dog holds the leaf until contact.
@@ -428,7 +434,7 @@ function sweep(seconds) {
   lane.style.setProperty('--cleared', cleared + 'px');
   const snowfall = 1 - ease(8, 11.5) + ease(16.5, 18);
   flakes.forEach((flake, i) => {
-    const phase = (t * (i % 2 ? 5 : 7) / 18 + i * .618) % 1;
+    const phase = (seconds * (i % 2 ? 5 : 7) / 18 + i * .618) % 1;
     const sway = 6 * Math.sin(phase * 4 + i);
     translate(flake, width * ((i + .5) / count) + sway, 49 * phase);
     flake.style.opacity = Math.sin(phase * Math.PI) * snowfall;
