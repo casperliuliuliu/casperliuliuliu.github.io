@@ -232,8 +232,7 @@ const relay = document.querySelector('.relay');
 const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
 const dog = track.querySelector('.robot-dog');
-const dogHead = dog.querySelector('.dog-head');
-const dogTail = dog.querySelector('.dog-tail');
+const lidarRotor = dog.querySelector('.lidar-rotor');
 const farPaws = dog.querySelector('.far-paws');
 const nearPaws = dog.querySelector('.near-paws');
 const legMetal = dog.querySelector('.leg-metal');
@@ -315,15 +314,14 @@ function sweep(seconds) {
   const paw = (hip, bend, side) => {
     const foot = hip + side * stride;
     const y = 22 - Math.max(0, side * liftPaw);
-    return 'M' + hip + ' 11L' + (hip + bend) + ' ' + (y - 5) + 'L' + foot + ' ' + y + 'h-3';
+    return 'M' + hip + ' 7L' + (hip + bend) + ' ' + (y - 7) + 'L' + foot + ' ' + y + 'h-3';
   };
-  farPaws.setAttribute('d', paw(21, 3, 1) + paw(31, 4, -1));
-  const front = paw(16, 3, -1) + paw(36, 4, 1);
+  farPaws.setAttribute('d', paw(19, 5, 1) + paw(32, 5, -1));
+  const front = paw(14, 5, -1) + paw(37, 5, 1);
   nearPaws.setAttribute('d', front);
   legMetal.setAttribute('d', front);
-  const happy = ease(9.4, 9.8) - ease(12, 12.4);
-  dogTail.setAttribute('transform', 'rotate(' + (13 + 16 * happy) * Math.sin(t * Math.PI * 4) + ' 39 7)');
-  dogHead.setAttribute('transform', 'rotate(' + (13 * happy * Math.sin(t * Math.PI * 2)) + ' 13 5)');
+  // Slow the scan to make the rotor visible at pixel-art scale.
+  lidarRotor.setAttribute('transform', 'rotate(' + (t * 540 % 360) + ' 5 6)');
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
 
@@ -382,7 +380,7 @@ function sweep(seconds) {
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
-  // The leaf sails over the riders and lands at the dog's muzzle.
+  // The leaf sails over the riders and lands on the front clip above the LiDAR.
   const loadX = Math.round(dogX) - 5 + 61 * (1 - ease(.1, 1.55));
   const loadY = 21 + 25 * (1 - ease(1.23, 2.45));
   const airborne = Math.sin(toss * Math.PI);
