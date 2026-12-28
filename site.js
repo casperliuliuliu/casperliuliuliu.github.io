@@ -59,7 +59,6 @@ async function render() {
       document.title = view.querySelector('h3').textContent + ' · Casper Liu';
     } else {
       view.innerHTML = html;
-      if (page === 'post') view.querySelectorAll('.visual-note').forEach(setupSlides);
       if (page === 'twelve') await initTwelveFromJson();
     }
   } catch (error) {
@@ -71,36 +70,6 @@ window.addEventListener('hashchange', () => {
   document.querySelector('main').focus({preventScroll:true});
 });
 render();
-
-function setupSlides(cover) {
-  const dialog = document.getElementById(cover.getAttribute('aria-controls'));
-  const strip = dialog.querySelector('.slide-strip');
-  const [prev, next] = dialog.querySelectorAll('button');
-  const counter = dialog.querySelector('output');
-  const count = strip.childElementCount;
-  function update() {
-    const index = Math.round(strip.scrollLeft / strip.getBoundingClientRect().width);
-    counter.value = (index + 1) + ' / ' + count;
-    prev.disabled = index <= 0;
-    next.disabled = index >= count - 1;
-  }
-  cover.onclick = () => {
-    dialog.showModal();
-    strip.scrollLeft = 0;
-    update();
-  };
-  strip.onscroll = update;
-  prev.onclick = () => strip.scrollBy(-strip.clientWidth, 0);
-  next.onclick = () => strip.scrollBy(strip.clientWidth, 0);
-  dialog.onkeydown = event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    (event.key === 'ArrowLeft' ? prev : next).click();
-  };
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close();
-  };
-}
 
 function showSketchbook() {
   view.append(document.querySelector('#sketchbook').content.cloneNode(true));
