@@ -239,6 +239,12 @@ const tail = track.querySelector('.tail');
 const bird = track.querySelector('.bluebird');
 const wing = track.querySelector('.wing');
 const torso = track.querySelector('.torso');
+const typingPose = torso.querySelector('.typing-pose');
+const standingPose = torso.querySelector('.standing-pose');
+const farArm = torso.querySelector('.far-arm');
+const nearArm = torso.querySelector('.near-arm');
+const profileHead = torso.querySelector('.profile-head');
+const profileEye = torso.querySelector('.profile-eye');
 const legs = track.querySelector('.legs');
 const shins = track.querySelector('.shins');
 const codeLine = track.querySelector('.code-line');
@@ -347,6 +353,15 @@ function sweep(seconds) {
   const left = t < 8.6 || t >= 17.4;
   torso.setAttribute('transform', 'translate(' + (helperX + (left ? 34 : 0)) + ' ' +
     (6 * seated) + ') scale(' + (left ? -1 : 1) + ' 1)');
+  typingPose.setAttribute('opacity', left ? 1 : 0);
+  standingPose.setAttribute('opacity', left ? 0 : 1);
+  if (left) {
+    // Stagger the wrists so each glove reaches the keys on its own beat.
+    farArm.setAttribute('transform', 'rotate(' + (9 * tap) + ' 21 18)');
+    nearArm.setAttribute('transform', 'rotate(' + (11 * (typing - tap) - 3) + ' 17 19)');
+    profileHead.setAttribute('transform', 'rotate(' + (8 + 3 * tap - 19 * glance) + ' 17 15)');
+    profileEye.setAttribute('opacity', t > 4.2 && t < 4.35 ? 0 : 1);
+  }
   const hip = 27 + 6 * seated;
   const joints = 'M14 ' + hip + 'L' + (13 - 7 * seated) + ' 33V41h-3' +
     'M22 ' + hip + 'L' + (22 - 10 * seated) + ' 33V41h' + (4 - 7 * seated);
@@ -368,13 +383,13 @@ function sweep(seconds) {
   const toss = ease(10.2, 11.25);
   const lift = ease(11.3, 11.95) - ease(12.35, 13.25);
   const wave = Math.sin((t - 14) * 6) * (ease(14, 14.5) - ease(16, 16.5));
-  const angle = seated * (left ? -9 + 13 * tap : 50) + 7 * reach + 58 * (ease(9.88, 10.2) - recover)
+  const angle = seated * 50 + 7 * reach + 58 * (ease(9.88, 10.2) - recover)
     - 46 * lift - 45 * (ease(13.6, 14.2) - ease(16.5, 17)) + 22 * wave;
   hand.setAttribute('transform', 'rotate(' + angle + ' 25 19)');
-  const tilt = seated * (9 + 3 * tap) - 19 * glance + 22 * (slip - recover)
+  const tilt = seated * 9 - 19 * glance + 22 * (slip - recover)
     - 13 * Math.sin(toss * Math.PI) + 10 * lift;
   head.setAttribute('transform', 'rotate(' + tilt + ' 17 15)');
-  eyes.setAttribute('d', (t > 4.2 && t < 4.35) || (t > 11.24 && t < 11.4)
+  eyes.setAttribute('d', t > 11.24 && t < 11.4
     ? 'M15 10h4v1h-4zm7 0h4v1h-4z' : 'M16 7h2v4h-2zm7 0h2v4h-2z');
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
