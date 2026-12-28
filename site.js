@@ -238,6 +238,12 @@ const face = track.querySelector('.cat-face');
 const tail = track.querySelector('.tail');
 const bird = track.querySelector('.bluebird');
 const wing = track.querySelector('.wing');
+const torso = track.querySelector('.torso');
+const legs = track.querySelector('.legs');
+const shins = track.querySelector('.shins');
+const codeLine = track.querySelector('.code-line');
+const extension = track.querySelector('.extension');
+const glove = track.querySelector('.glove');
 const head = track.querySelector('.helper-head');
 const eyes = track.querySelector('.helper-eyes');
 const sweat = track.querySelector('.sweat');
@@ -273,7 +279,7 @@ columns.addEventListener('pointerover', leaveCrumbs);
 columns.addEventListener('focusin', leaveCrumbs);
 
 let lastPass = -1;
-// The AMR carries a maple leaf to the sleepy helper.
+// The AMR carries a maple leaf to the helper at the computer.
 function sweep(seconds) {
   const t = seconds % 18;
   const ease = (a, b) => {
@@ -289,7 +295,8 @@ function sweep(seconds) {
   const lower = ease(12.35, 12.65) - ease(17.48, 17.78);
   // The cautious AMR inches back, flashes twice, then tries again.
   const pause = ease(8, 8.3) - ease(8.6, 9);
-  const cart = dock + (43 - dock) * trip + 9 * pause;
+  const helperX = 19;
+  const cart = dock + (49 - dock) * trip + 9 * pause;
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
@@ -332,24 +339,42 @@ function sweep(seconds) {
   wing.setAttribute('d', flap + startled > .1 && Math.sin(38 * t) > 0
     ? 'M9 10V5h2V1h4v6h-2v3z' : 'M9 8h5v4H9z');
 
-  // The helper dozes off, jolts awake at the second beep and fumbles
-  // the leaf. Its hand dips after the leaf and flips it up for a catch.
-  const nap = ease(2.5, 4.3) - ease(8.36, 8.55);
-  const startle = ease(8.36, 8.53) - ease(8.53, 8.93);
+  // Type facing left, pause at the beep, then rise and turn to the cart.
+  const seated = 1 - ease(8.22, 8.95) + ease(17, 17.85);
+  const typing = 1 - ease(7.95, 8.1) + ease(17.85, 18);
+  const tap = (.5 + .5 * Math.cos(t * Math.PI * 6)) * typing;
+  const glance = ease(8.06, 8.25) - ease(8.55, 8.95);
+  const left = t < 8.6 || t >= 17.4;
+  torso.setAttribute('transform', 'translate(' + (helperX + (left ? 34 : 0)) + ' ' +
+    (6 * seated) + ') scale(' + (left ? -1 : 1) + ' 1)');
+  const hip = 27 + 6 * seated;
+  const joints = 'M14 ' + hip + 'L' + (13 - 7 * seated) + ' 33V41h-3' +
+    'M22 ' + hip + 'L' + (22 - 10 * seated) + ' 33V41h' + (4 - 7 * seated);
+  for (const leg of [legs, shins]) {
+    leg.setAttribute('transform', 'translate(' + helperX + ' 0)');
+    leg.setAttribute('d', joints);
+  }
+  const chars = t < 8 ? 1 + Math.floor(t * 6) % 8 : 8;
+  codeLine.setAttribute('d', 'M5 22h' + chars + 'v1H5z');
+
+  // Reach only once upright. The leaf stays on the deck until contact.
   const drop = ease(.1, 2.45);
-  const take = ease(9, 9.55);
+  const take = ease(9.28, 9.69);
+  const reach = ease(8.96, 9.28) - take;
+  extension.setAttribute('d', 'M32 21h' + (2 + 7 * reach));
+  glove.setAttribute('transform', 'translate(' + 7 * reach + ' 0)');
   const slip = ease(9.7, 10.2);
   const recover = ease(10.2, 10.6);
   const toss = ease(10.2, 11.25);
   const lift = ease(11.3, 11.95) - ease(12.35, 13.25);
   const wave = Math.sin((t - 14) * 6) * (ease(14, 14.5) - ease(16, 16.5));
-  const angle = 65 * nap - 35 * startle + 58 * (ease(9.88, 10.2) - recover)
+  const angle = seated * (left ? -9 + 13 * tap : 50) + 7 * reach + 58 * (ease(9.88, 10.2) - recover)
     - 46 * lift - 45 * (ease(13.6, 14.2) - ease(16.5, 17)) + 22 * wave;
   hand.setAttribute('transform', 'rotate(' + angle + ' 25 19)');
-  const tilt = nap * (18 + 6 * Math.sin(t * 3)) - 16 * startle + 22 * (slip - recover)
+  const tilt = seated * (9 + 3 * tap) - 19 * glance + 22 * (slip - recover)
     - 13 * Math.sin(toss * Math.PI) + 10 * lift;
-  head.setAttribute('transform', 'translate(0 ' + Math.round(2 * nap - 3 * startle) + ') rotate(' + tilt + ' 17 15)');
-  eyes.setAttribute('d', nap > .6 || (t > 11.24 && t < 11.4)
+  head.setAttribute('transform', 'rotate(' + tilt + ' 17 15)');
+  eyes.setAttribute('d', (t > 4.2 && t < 4.35) || (t > 11.24 && t < 11.4)
     ? 'M15 10h4v1h-4zm7 0h4v1h-4z' : 'M16 7h2v4h-2zm7 0h2v4h-2z');
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
@@ -358,7 +383,7 @@ function sweep(seconds) {
   const loadY = 24 + (1 - drop) * 12;
   const airborne = Math.sin(toss * Math.PI);
   const pocket = ease(12.35, 13.15);
-  const leafX = loadX * (1 - take) + (25 + 11 * Math.cos(rad)) * take + 6 * airborne - 14 * pocket;
+  const leafX = loadX * (1 - take) + (helperX + 25 + 11 * Math.cos(rad)) * take + 6 * airborne - 14 * pocket;
   const leafY = loadY * (1 - take) + (33 - 11 * Math.sin(rad)) * take
     - 4 * (slip - recover) + 13 * airborne - 10 * pocket;
   leaf.style.transform = 'translate(' + (leafX - 7.5) + 'px,' + (7.5 - leafY) +
