@@ -287,13 +287,12 @@ columns.addEventListener('focusin', leaveCrumbs);
 let lastPass = -1;
 // The robot dog carries a maple leaf to the helper at the computer.
 function sweep(seconds) {
-  // Stretch only the two walks by four seconds each, preserving the handoff timing.
-  const clock = seconds % 26;
-  const t = clock < 2.6 ? clock
-    : clock < 12 ? 2.6 + (clock - 2.6) * 5.4 / 9.4
-    : clock < 16.65 ? clock - 4
-    : clock < 25.65 ? 12.65 + (clock - 16.65) * 5 / 9
-    : clock - 8;
+  // Extend each crossing without slowing the handoff or the LiDAR.
+  const extraWalk = 9;
+  const clock = seconds % (18 + 2 * extraWalk);
+  const walkDelay = (start, duration) =>
+    extraWalk * Math.max(0, Math.min(1, (clock - start) / (duration + extraWalk)));
+  const t = clock - walkDelay(2.6, 5.4) - walkDelay(12.65 + extraWalk, 5);
   const ease = (a, b) => {
     const u = Math.max(0, Math.min(1, (t - a) / (b - a)));
     return u * u * (3 - 2 * u);
