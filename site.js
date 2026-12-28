@@ -231,7 +231,13 @@ function paintSnow(t, parts, ease, outward) {
 const crew = document.querySelector('.crew');
 const parts = Object.fromEntries(Array.from(crew.querySelectorAll('[id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
-const vacuum = track.querySelector('svg');
+const vacuum = track.querySelector('.vacuum');
+const amr = track.querySelector('.amr');
+const head = track.querySelector('.helper-head');
+const hand = track.querySelector('.helper-arm');
+const leaf = track.querySelector('.delivery-leaf');
+const lane = track.querySelector('.snow-lane');
+const flakes = lane.querySelectorAll('i');
 const crumbs = Array.from({length: 12}, () => {
   const crumb = document.createElement('i');
   crumb.hidden = true;
@@ -242,7 +248,7 @@ let nextCrumb = 0;
 function sprinkle(position) {
   for (const offset of [-.019, 0, .012]) {
     const crumb = crumbs[nextCrumb++ % crumbs.length];
-    crumb.position = Math.min(.98, Math.max(.02, position + offset));
+    crumb.position = Math.min(.9, Math.max(.18, position + offset));
     crumb.style.left = (crumb.position * 100) + '%';
     crumb.hidden = false;
   }
@@ -259,24 +265,60 @@ columns.addEventListener('pointerover', leaveCrumbs);
 columns.addEventListener('focusin', leaveCrumbs);
 
 let lastPass = -1;
+// The AMR waits under the tree for its cargo. The cleaner follows at a
+// safe distance, turning back first to clear the drift near the tree.
 function sweep(seconds) {
-  const pass = Math.floor(seconds / 10);
-  const direction = pass % 2 ? -1 : 1;
-  const fraction = seconds / 10 - pass;
-  const position = direction > 0 ? fraction : 1 - fraction;
+  const t = seconds % 18;
+  const ease = (a, b) => {
+    const u = Math.max(0, Math.min(1, (t - a) / (b - a)));
+    return u * u * (3 - 2 * u);
+  };
+  const width = track.clientWidth;
+  const dock = width - 99;
+  const trip = ease(2.6, 8.6) - ease(11.5, 17.8);
+  const cart = dock + (43 - dock) * trip;
+  const follow = ease(3.1, 9.1) - ease(11, 17.1);
+  const cleaner = width - 48 + (99 - (width - 48)) * follow;
+  const translate = (el, x, y = 0) => {
+    el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  };
+  translate(amr, cart);
+  vacuum.style.transform = 'translateX(' + Math.round(cleaner) + 'px) scaleX(' + (t < 10 ? -1 : 1) + ')';
+
+  // A short roll from the flatbed into the hand, then a closer look.
+  const drop = ease(.1, 2.45);
+  const take = ease(8.65, 9.45);
+  const lift = ease(9.45, 10.4) - ease(12.25, 13.25);
+  const wave = Math.sin((t - 14) * 6) * (ease(14, 14.5) - ease(16, 16.5));
+  const angle = -58 * lift - 45 * (ease(13.6, 14.2) - ease(16.5, 17)) + 22 * wave;
+  hand.setAttribute('transform', 'rotate(' + angle + ' 25 19)');
+  head.setAttribute('transform', 'rotate(' + (10 * lift) + ' 17 15)');
+  const rad = angle * Math.PI / 180;
+  const loadX = cart + 15 + (1 - drop) * 70 - 9 * Math.sin(drop * 2 * Math.PI);
+  const loadY = 24 + (1 - drop) * 11;
+  const leafX = loadX * (1 - take) + (25 + 11 * Math.cos(rad)) * take;
+  const leafY = loadY * (1 - take) + (33 - 11 * Math.sin(rad)) * take;
+  leaf.style.transform = 'translate(' + (leafX - 7.5) + 'px,' + (7.5 - leafY) + 'px) rotate(' + (drop * 360 + angle / 2) + 'deg)';
+  leaf.style.opacity = ease(0, .5) - ease(12, 12.65);
+
+  const laneWidth = lane.clientWidth;
+  const remaining = Math.min(1, Math.max(0, (width - 24 - cleaner - 32) / laneWidth));
+  lane.style.setProperty('--bank', 100 * (t < 10 ? ease(.2, 6) : remaining) + '%');
+  lane.style.opacity = 1 - ease(17.3, 18);
+  flakes.forEach((flake, i) => {
+    const phase = (t / 3 + i * .37) % 1;
+    translate(flake, laneWidth * ((i + .5) / 6) + 4 * Math.sin(phase * 6), 36 * phase);
+    flake.style.opacity = Math.sin(phase * Math.PI) * (1 - ease(10, 13));
+  });
+  const pass = Math.floor(seconds / 9);
   if (pass !== lastPass) {
     lastPass = pass;
-    sprinkle(direction > 0 ? .31 : .69);
-    sprinkle(direction > 0 ? .81 : .19);
+    sprinkle(.31);
+    sprinkle(.72);
   }
-  vacuum.style.left = (position * 100) + '%';
-  vacuum.style.transform = 'translateX(-' + (position * 100) + '%) scaleX(' + direction + ')';
-  const width = track.clientWidth;
-  const botWidth = vacuum.clientWidth;
-  const left = position * (width - botWidth);
   for (const crumb of crumbs) {
     const x = crumb.position * width;
-    if (x >= left && x <= left + botWidth) crumb.hidden = true;
+    if ((x >= cleaner && x <= cleaner + 32) || (x >= cart && x <= cart + 44)) crumb.hidden = true;
   }
 }
 
@@ -305,6 +347,7 @@ function syncCrew() {
 crew.hidden = track.hidden = false;
 paintDelivery(0, parts);
 sweep(0);
+new ResizeObserver(() => { if (!home.hidden) sweep(elapsed); }).observe(track);
 crew.onclick = () => { paused = !paused; syncCrew(); };
 motionPreference.addEventListener('change', event => { paused = event.matches; syncCrew(); });
 document.addEventListener('visibilitychange', syncCrew);

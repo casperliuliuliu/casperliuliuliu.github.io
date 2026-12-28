@@ -202,7 +202,7 @@ nav [aria-current]::before {
 .trail {
   display:flex; align-items:flex-end; justify-content:center;
   margin:24px 0 0; height:76px; padding:0 0 12px;
-  background:url("assets/pixels/trail.svg") center bottom / auto 76px no-repeat;
+  background:url("assets/pixels/trail.svg?v=720650a17b") center bottom / auto 76px no-repeat;
 }
 .trail span {
   padding:6px 12px; background:#fff3cc; color:#533722;
@@ -259,13 +259,25 @@ body:has(#twelve-weeks) .trail { display:none }
 }
 .crew:is(:hover,:focus-visible)::after,.crew.paused::after { opacity:1 }
 .crew.paused::after { content:"▶" }
-.sweep { position:relative; height:0; pointer-events:none; color:var(--muted) }
-.sweep svg { position:absolute; bottom:0; width:32px; height:20px }
-.sweep i { position:absolute; bottom:1px; width:4px; height:3px; background:#e79c38 }
-.sweep i:nth-child(odd) { bottom:3px; background:#74ad94 }
+/* One continuous route between the two column headings. */
+.sweep { position:relative; height:48px; margin-top:-26px; pointer-events:none }
+.sweep > svg,.delivery-leaf,.snow-lane { position:absolute; bottom:0; left:0 }
+.sweep .grove { width:48px; left:auto; right:0 }
+.helper { width:40px }
+.amr { width:44px }
+.vacuum { width:32px }
+.snow-lane { left:auto; right:24px; width:min(22%,155px); height:40px }
+.snow-lane::after {
+  content:""; position:absolute; bottom:0; right:0; width:var(--bank,100%); height:6px;
+  background:#c6e8ff; border-bottom:1px solid #91bfe1;
+  clip-path:polygon(0 65%,15% 32%,32% 60%,49% 0,60% 45%,80% 16%,100% 40%,100% 100%,0 100%);
+}
+.snow-lane i { position:absolute; width:3px; height:3px; background:#95c8ed }
+.sweep > i { position:absolute; bottom:1px; width:4px; height:3px; background:#e79c38 }
+.sweep > i:nth-child(odd) { bottom:3px; background:#74ad94 }
 @media(max-width:820px) {
   .crew { min-height:44px; display:flex; align-items:flex-start }
-  .sweep svg { width:26px; height:16px }
+  .sweep { margin-top:-18px }
 }
 
 /* A keyboard-navigable trail, with one story open at a time. */
