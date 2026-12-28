@@ -99,6 +99,9 @@ article p { margin:1em 0 }
 .pub-item { display:grid; gap:26px; grid-template-columns:min(24%,180px) minmax(0,1fr); border-top:1px solid var(--border); padding:22px 0; align-items:center }
 .pub-details p { color:var(--text); font-size:18px; line-height:1.4 }
 .pub-details a { font-size:14px }
+#projects .pub-details h3 { color:var(--text); font-size:18px; line-height:1.35 }
+#projects .pub-details p { color:var(--ink); font-size:15px; line-height:1.55; margin:7px 0 }
+#projects .pub-details a { font-weight:600 }
 #section li ul { padding:0; list-style:none; margin-top:8px; font-size:15px }
 #section li li + li { margin-top:5px }
 #twelve-weeks .tw-grid-wrap { max-width:100%; overflow-x:auto }

@@ -1,32 +1,15 @@
 <section id="projects">
-  <h2>Research Projects &amp; Apps </h2>
-
+  <h2>Research Projects &amp; Apps</h2>
   <ul class="publications-list">
-
-    <!-- <li class="pub-item">
-      <div class="pub-image">
-        <img src="assets/projects/multitask_vision.png" alt="Multi-Task Vision Models">
-      </div>
-      <div class="pub-details">
-        <p>
-          <strong>Efficient Vision Models for Multi-Task Learning</strong> 
-        </p>
-      </div>
-    </li> -->
-    
     <li class="pub-item">
       <div class="pub-image">
         <img class="photo-diagram" src="assets/projects/suiii.png" alt="Player Tracking Framework">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>SUIII!</strong> A Ball Focus and Identity Memory for Robust Soccer Player Tracking
-          <a href="projects/SUIII/poster.pdf">[Project Link]</a>
-        </p>
-        <ul>
-          <li>Improving soccer player tracking under occlusion via group motion dynamics and long-term appearance memory.</li>
-          
-        </ul>
+        <h3>SUIII! A Ball Focus and Identity Memory for Robust Soccer Player Tracking</h3>
+        <p>When players bunch up around the ball, a tracker can lose someone behind a teammate and assign them a new ID when they reappear.</p>
+        <p>“Ball Focus” estimates where the players are converging from their speed and direction. “Soccer Card” saves each player’s clearest appearance so the tracker can recognize them again.</p>
+        <a href="projects/SUIII/poster.pdf" aria-label="Poster for SUIII! A Ball Focus and Identity Memory for Robust Soccer Player Tracking">Poster ↗</a>
       </div>
     </li>
     <li class="pub-item">
@@ -34,141 +17,98 @@
         <img class="photo-diagram" src="assets/projects/trump_vit.png" alt="Task-aware vision encoder">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>TRUMP</strong>: Task-Responsive Unified Multi-modal Perception
-          <a href="projects/TRUMP/TRUMP.pdf">[Project Link]</a>
-        </p>
-        <ul>
-          <li>Extracts task-aware features from task descriptions.</li>
-          <li>A hypernetwork generates extra task vectors for task adaptation.</li>
-        </ul>
+        <h3>TRUMP — Task-Responsive Unified Multi-modal Perception</h3>
+        <p>“What animal is in this picture?” and “Where is it?” ask for different details from the same image. Can the question guide what a vision model looks for?</p>
+        <p>A small network reads the task description and generates vectors that guide the vision transformer. On CIFAR-10, classification accuracy rose from 90.26% for the shared multi-task baseline to 93.22%.</p>
+        <a href="projects/TRUMP/TRUMP.pdf" aria-label="Slides for TRUMP — Task-Responsive Unified Multi-modal Perception">Slides ↗</a>
       </div>
     </li>
-    <!-- Efficient Convolution Layer Design -->
     <li class="pub-item">
       <div class="pub-image">
         <img class="diagram" src="assets/projects/split_conv.png" alt="Efficient Convolution Layer">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Split Conv</strong>: Efficient Convolution Layer Design
-          <a href="projects/split-conv/split_conv.pdf">[Project Link]</a>
-        </p>
-        <ul>
-          <li>Memory-efficient convolution &amp; pooling layers for large-resolution training.</li>
-          <li><strong> 50x memory reduction </strong> compared to standard convolution &amp pooling layer.</li>
-        </ul>
+        <h3>Split Conv — Memory-Efficient Convolution</h3>
+        <p>Whole-slide pathology images can fill GPU memory before a model finishes its first layer. Split Conv processes the image in pieces, pools each result, and discards intermediate values as it goes.</p>
+        <p>At 4,096 × 4,096 pixels, Split Conv used 64 MB of GPU memory versus 3.25 GB for the baseline, about 50× less. Accuracy varied by dataset, improving slightly on MNIST and dropping on CIFAR-10.</p>
+        <a href="projects/split-conv/split_conv.pdf" aria-label="Slides for Split Conv — Memory-Efficient Convolution">Slides ↗</a>
       </div>
     </li>
-
-    <!-- Jetson Nano AR Teaching -->
     <li class="pub-item">
       <div class="pub-image">
         <img src="assets/projects/jetson_ar.png" alt="Jetson Nano AR Teaching">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Jetson Nano Real-Time AR Teaching System</strong> <a href="https://youtu.be/nU0tPs8JyeI" target="_blank">[Demo Video]</a>
-        </p>
-        <ul>
-          <li>Interactive AR platform with live video overlay &amp; image processing on Jetson Nano.</li>
-        </ul>
+        <h3>Jetson Nano Real-Time AR Teaching System</h3>
+        <p>A teacher can draw directly over a live video feed. For example, they can trace the path an algorithm takes across a 3D plot while explaining why it moves in that direction.</p>
+        <p>The Jetson Nano processes the camera feed and combines it with the annotations in real time.</p>
+        <a href="https://youtu.be/nU0tPs8JyeI" target="_blank" rel="noopener" aria-label="Demo for Jetson Nano Real-Time AR Teaching System">Demo ↗</a>
       </div>
     </li>
-
-    <!-- Desiary App -->
     <li class="pub-item">
       <div class="pub-image">
         <img src="assets/projects/Desiary.png" alt="Desiary App">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Desiary - A Novel Diary-Dating App</strong> <a href="https://youtu.be/t9eveYLJWcg" target="_blank">[Demo Video]</a>
-        </p>
-        <ul>
-          <li>Diary-to-image app using Stable Diffusion &amp; LoRA</li>
-          <li>Built with Flask, React Native, MongoDB, Docker.</li>
-        </ul>
+        <h3>Desiary — A Diary-Based Dating App</h3>
+        <p>What if a conversation started with a moment from your day? Desiary turns a diary entry into an illustration you can share with someone else.</p>
+        <p>The app generates images with Stable Diffusion and LoRA. A React Native interface connects to a Flask backend with MongoDB, packaged with Docker.</p>
+        <a href="https://youtu.be/t9eveYLJWcg" target="_blank" rel="noopener" aria-label="Demo for Desiary — A Diary-Based Dating App">Demo ↗</a>
       </div>
     </li>
-
-    <!-- Newsbie App -->
     <li class="pub-item">
       <div class="pub-image">
         <img src="assets/projects/newsbie.png" alt="Newsbie">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Newsbie - Your Little News Reporter</strong> <a href="https://youtu.be/Knizll__Jsk" target="_blank">[Demo Video]</a>
-        </p>
-        <ul>
-          <li>Web-scraping news summarizer using LLMs</li>
-          <li>Built with Flask, React Native, MongoDB, Docker.</li>
-        </ul>
+        <h3>Newsbie — Your Little News Reporter</h3>
+        <p>Newsbie collects articles from news sites and uses a language model to summarize each story. Readers can skim the main points before deciding which articles deserve a closer look.</p>
+        <p>The mobile app uses React Native, with Flask and MongoDB handling the articles and summaries. The backend runs in Docker.</p>
+        <a href="https://youtu.be/Knizll__Jsk" target="_blank" rel="noopener" aria-label="Demo for Newsbie — Your Little News Reporter">Demo ↗</a>
       </div>
     </li>
-
-    <!-- PSO+GA+NN Mapping -->
     <li class="pub-item">
       <div class="pub-image">
         <img class="diagram" src="assets/projects/pso_ga_nn.png" alt="PSO + GA + NN Mapping">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Let the Particles Have Babies! - PSO + GA + NN Mapping</strong>
-          <a href="https://github.com/casperliuliuliu/SwarmIntelligence">[Project Link]</a>
-        </p>
-        <ul>
-          <li>Combined meta-heuristics with deep learning to solve high-dimensional optimization problems.</li>
-        </ul>
+        <h3>Let the Particles Have Babies!</h3>
+        <p>In particle swarm optimization, each particle represents a possible solution. It moves toward promising places it or its neighbors have found. What happens if two particles can also pass traits to a new one?</p>
+        <p>This project combines swarm search, genetic algorithms, and neural network mapping to explore optimization problems with many variables.</p>
+        <a href="https://github.com/casperliuliuliu/SwarmIntelligence" aria-label="Code for Let the Particles Have Babies!">Code ↗</a>
       </div>
     </li>
-
-    <!-- Real-Time Multi-Filter App -->
     <li class="pub-item">
       <div class="pub-image">
         <img src="assets/projects/multi_filter.jpg" alt="Multi-Filter NumPy App">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Real-Time Multi-Filter App</strong>
-          <a href="https://github.com/casperliuliuliu/DIP_homework/tree/main/DIP_final">[Project Link]</a>
-        </p>
-        <ul>
-          <li>Implemented 20+ interactive image effects (emboss, oil paint, sketch) using stackable NumPy filters.</li>
-        </ul>
+        <h3>Real-Time Multi-Filter App</h3>
+        <p>An interactive playground for combining more than 20 image filters. Try turning a photo into a sketch, then embossing the lines to make them look raised.</p>
+        <p>Each effect is a NumPy operation. The output of one filter becomes the input to the next, so you can see how changing the order changes the image.</p>
+        <a href="https://github.com/casperliuliuliu/DIP_homework/tree/main/DIP_final" aria-label="Code for Real-Time Multi-Filter App">Code ↗</a>
       </div>
     </li>
-
-    <!-- Glomerular Disease Detection -->
     <li class="pub-item">
       <div class="pub-image">
         <img src="assets/projects/glomerulus_ai.png" alt="Glomerular Disease Detection">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Glomerular Disease Detection &amp; Classification</strong> <a href="https://youtu.be/8mZi98sBVvk" target="_blank">[Report Video]</a>
-        </p>
-        <ul>
-          <li>12x speed-up via entropy-based filtering &amp; MedViT ensemble for high-accuracy pathology AI.</li>
-        </ul>
+        <h3>Glomerular Disease Detection &amp; Classification</h3>
+        <p>Glomeruli are tiny filtering structures in the kidney. Finding them on a large pathology slide takes time, especially when many image tiles contain little tissue.</p>
+        <p>The pipeline uses image entropy to skip low-detail tiles before classification with an ensemble of MedViT models. Filtering and downsampling cut estimated processing time from 364 days to 29, roughly a 12× speedup.</p>
+        <a href="https://youtu.be/8mZi98sBVvk" target="_blank" rel="noopener" aria-label="Report for Glomerular Disease Detection &amp; Classification">Report ↗</a>
       </div>
     </li>
-
-    <!-- Taiwanese Language Learning App -->
     <li class="pub-item">
       <div class="pub-image">
         <img src="assets/projects/bawan.png" alt="Taiwanese Language Learning App">
       </div>
       <div class="pub-details">
-        <p>
-          <strong>Taiwanese Language Learning App Based on LLMs</strong>
-          <a href="https://github.com/casperliuliuliu/TaiwaneseLM">[Project Link]</a>
-        </p>
-        <ul>
-          <li>Unity AR + LLM + speech recognition/synthesis; </li>
-           <li><strong>Selected by Taiwan's National Science Council.</strong></li>
-        </ul>
+        <h3>Taiwanese Language Learning App</h3>
+        <p>Practice Taiwanese Hokkien by speaking to a chatbot and listening to its replies. Speech recognition turns your words into text, a language model generates a response, and speech synthesis reads it aloud.</p>
+        <p>The Unity app also includes mini-games and augmented reality activities. Taiwan’s National Science Council selected the project.</p>
+        <a href="https://github.com/casperliuliuliu/TaiwaneseLM" aria-label="Code for Taiwanese Language Learning App">Code ↗</a>
       </div>
     </li>
   </ul>
