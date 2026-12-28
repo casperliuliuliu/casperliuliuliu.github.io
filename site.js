@@ -146,14 +146,17 @@ function paintDelivery(seconds, parts) {
     y = 39 + (ey - 49) * gust - arc(7.15, 8.9, 10);
     tilt = 340 * gust;
   } else {
-    const float = ease(9.55, 11.85);
-    const reverse = ease(11.85, 12.38);
-    const home = ease(12.38, 13.48);
-    x = ex + (96 - ex) * float - 25 * reverse + 45 * home;
-    y = (ey - 10) * (1 - float) + 24 * float - 8 * reverse + 10 * home
-      - arc(12.38, 13.48, 7) + 13 * ease(13.93, 14.35);
+    // The leaf hangs between the open fingers, then slips up and away.
+    const float = ease(9.55, 11.04);
+    const reverse = ease(11.22, 12.14);
+    const home = ease(12.36, 13.48);
+    const escape = ease(11.09, 11.32) - ease(11.55, 12.14)
+      + ease(12.22, 12.49) - ease(12.7, 13.48);
+    x = ex + (101 - ex) * float - 45 * reverse + 60 * home;
+    y = (ey - 10) * (1 - float) + 23 * float - 12 * escape + 3 * home
+      + 13 * ease(13.93, 14.35);
     x += 8 * ease(13.93, 14.35);
-    tilt = -20 + 40 * Math.sin(float * Math.PI * 4) + 360 * home;
+    tilt = -20 + 40 * Math.sin(float * Math.PI * 4) + 180 * reverse + 180 * home;
   }
   flutter(parts.mapleLeaf, x, y, tilt);
   parts.mapleLeaf.setAttribute('opacity', 1 - ease(14.1, 14.4));
@@ -169,13 +172,27 @@ function paintDelivery(seconds, parts) {
   const outward = ease(4.8, 6.4);
   // Edge toward the grounded leaf, then flinch when it blows upward.
   const investigate = -9 * ease(6.52, 7.17) + 13 * ease(7.25, 7.78) - 4 * ease(8.1, 8.65);
-  const plowX = 116 - 60 * outward + investigate + 30 * ease(10.98, 12.16)
-    - 10 * ease(12.2, 12.55) + 40 * ease(12.64, 13.48);
+  const plowX = 116 - 60 * outward + investigate + 29 * ease(10.38, 11.04)
+    - 13 * ease(11.65, 12.14) + 44 * ease(12.82, 13.48);
   const awake = t >= 4.1 && t < 13.93;
   const nod = awake ? 0 : Math.round(1 + Math.sin(t * Math.PI * 2 / 2.4));
-  const facingRight = (t >= 10.91 && t < 12.2) || (t >= 12.64 && t < 13.6);
+  const facingRight = (t >= 10.32 && t < 11.62) || (t >= 12.8 && t < 13.6);
   parts.plow.setAttribute('transform', 'translate(' + Math.round(plowX) + ' ' +
     Math.round(43 - bounce) + ') scale(' + (facingRight ? -1 : 1) + ' 1)');
+  // Stow the claw before turning so it never swings through the plow.
+  const extend = ease(10.54, 11.04) - ease(11.36, 11.61)
+    + ease(11.71, 12.14) - ease(12.51, 12.79);
+  const close = ease(11.18, 11.31) - ease(11.61, 11.71)
+    + ease(12.32, 12.47) - ease(12.79, 12.89);
+  const extension = Math.round(11 * extend);
+  const wrist = 'M-5 -5h-' + extension + 'v-' + Math.round(9 * extend);
+  const gap = Math.round(6 * extend * (1 - close));
+  const jaws = 'M0 0L-' + gap + ' -3v-5h2M0 0L' + gap + ' -3v-5h-2';
+  parts.picker.setAttribute('opacity', ease(10.54, 10.7) - ease(11.45, 11.61)
+    + ease(11.71, 11.87) - ease(12.63, 12.79));
+  move(parts.pincer, -5 - extension, -5 - 9 * extend);
+  for (const line of [parts.pickerRim, parts.pickerRod]) line.setAttribute('d', wrist);
+  for (const line of [parts.jawRim, parts.jawTips]) line.setAttribute('d', jaws);
   const glance = ease(7.3, 7.8) - ease(10.75, 11.25);
   move(parts.plowHead, 0, nod - 2 * glance);
   parts.plowEyes.setAttribute('d', awake && !(t > 8.6 && t < 8.8)
