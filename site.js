@@ -290,7 +290,7 @@ function sweep(seconds) {
     return u * u * (3 - 2 * u);
   };
   const width = track.clientWidth;
-  const dock = width - 84;
+  const dock = width - 98; // Leave room for the tail beside the maple.
   const returning = t >= 12.35 && t < 17.85;
   const drive = ease(12.65, 17.65);
   const trip = ease(2.6, 8.6) - drive;
@@ -298,7 +298,9 @@ function sweep(seconds) {
   // The cautious AMR inches back, flashes twice, then tries again.
   const pause = ease(8, 8.3) - ease(8.6, 9);
   const helperX = 19;
-  const cart = dock + (49 - dock) * trip + 9 * pause;
+  // Back away with the blade up so the cat clears the waving hand on the turn.
+  const clearance = 18 * (ease(11.25, 12.25) - drive);
+  const cart = dock + (49 - dock) * trip + 9 * pause + clearance;
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
@@ -364,7 +366,7 @@ function sweep(seconds) {
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
   // Float over the ears before settling on the front deck.
-  const loadX = cart + 15 + 27 * (1 - ease(.1, 1.25)) - 4 * Math.sin(drop * Math.PI);
+  const loadX = cart + 15 + 41 * (1 - ease(.1, 1.25)) - 4 * Math.sin(drop * Math.PI);
   const loadY = 24 + 22 * (1 - ease(1.05, 2.45));
   const airborne = Math.sin(toss * Math.PI);
   const pocket = ease(12.35, 13.15);
@@ -381,7 +383,7 @@ function sweep(seconds) {
   while (flakes.length < count) flakes.push(lane.appendChild(document.createElement('i')));
   while (flakes.length > count) flakes.pop().remove();
   lane.style.setProperty('--depth', ease(.2, 7));
-  const cleared = drive === 0 ? 0 : Math.min(width - 83, Math.round(cart) + 44 + 6 - 43);
+  const cleared = drive === 0 ? 0 : Math.round(cart) + 44 + 6 - 43;
   lane.style.setProperty('--cleared', cleared + 'px');
   const snowfall = 1 - ease(8, 11.5) + ease(16.5, 18);
   flakes.forEach((flake, i) => {
