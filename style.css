@@ -265,8 +265,10 @@ body:has(#twelve-weeks) .trail { display:none }
 .sweep .grove { width:48px; left:auto; right:0 }
 .helper { width:40px; overflow:visible }
 .amr { width:44px }
-.vacuum { width:32px }
-.snow-lane { left:auto; right:24px; width:min(22%,155px); height:40px }
+.writing-title { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.writing-title a { flex:none }
+.relay { display:block; width:min(42%,116px); height:auto; min-width:0; margin:-18px 0 -6px }
+.snow-lane { left:auto; right:40px; width:min(22%,155px); height:40px }
 .snow-lane::after {
   content:""; position:absolute; bottom:0; right:0; width:var(--bank,100%); height:6px;
   background:#c6e8ff; border-bottom:1px solid #91bfe1;

@@ -75,9 +75,9 @@ function showSketchbook() {
   });
 }
 
-// One clock keeps both grippers on the same parcel through the handoff.
+// The writing desk and portrait share one pause control.
 function paintDelivery(seconds, parts) {
-  // Slow the relay, then give the arm time to inspect the delivery.
+  // Keep both scenes on the same gentle 18-second loop.
   const t = seconds / 1.25;
   const progress = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   const ease = (a, b) => {
@@ -90,24 +90,26 @@ function paintDelivery(seconds, parts) {
   };
   const move = (part, x, y) => part.setAttribute('transform', 'translate(' + Math.round(x) + ' ' + Math.round(y) + ')');
 
-  // The ground is at y=43 and the bottom of the photograph is y=0.
-  const truck = 17 + 47 * (ease(.5, 2.6) - ease(3.7, 5.8));
-  const fork = -3 - 9 * (ease(2.6, 3.2) - ease(3.55, 4.1));
-  const courier = 98 - 21 * progress(3.84, 4.55) - 26 * progress(4.85, 5.5) + 47 * progress(7.2, 8.25);
-  const feet = 43 * (1 - progress(3.7, 4.55) + progress(7.2, 8.25))
-    - arc(3.7, 4.55, 23) - arc(4.85, 5.5, 10) - arc(7.2, 8.25, 23);
-  const grip = -12 + 12 * (ease(5.6, 6.05) - ease(6.3, 6.8));
-  move(parts.lift, truck, 43);
+  // At the writing desk the forklift passes a parcel to the hopper.
+  // The hopper tries two jumps, then returns it on the way back.
+  const reach = ease(.5, 2.6) - ease(4, 5.8) + ease(8, 10) - ease(11.8, 13.9);
+  const truck = 17 + 47 * reach;
+  const fork = -3 - 9 * (ease(2.6, 3.2) - ease(3.7, 4.1) + ease(10, 10.6) - ease(11.3, 11.8));
+  const feet = 59 - arc(4.4, 5.2, 10) - arc(6.3, 7.6, 26);
+  move(parts.lift, truck, 59);
   move(parts.fork, 0, fork);
-  move(parts.hopper, courier, feet);
-  move(parts.grip, 0, grip);
-  // Approach, make a tentative tug, then lift and carefully lower the box.
+  move(parts.hopper, 98, feet);
+  move(parts.grip, 0, -12);
+  if (t >= 3.45 && t < 11) move(parts.cargo, 82, feet - 12);
+  else move(parts.cargo, truck + 18, 59 + fork);
+
+  // The arm inspects the ledge and reaches down toward the melting snow.
   const approach = ease(7.1, 8.25);
   const retreat = ease(12.45, 13.8);
   const wristX = 24 + 11 * (approach - retreat);
-  const boxY = -3 * arc(8.45, 8.95, 1) - 7 * ease(9.5, 10.15) + 47 * ease(10.35, 12.2);
+  const motionY = -3 * arc(8.45, 8.95, 1) - 7 * ease(9.5, 10.15) + 47 * ease(10.35, 12.2);
   const padY = -10 - 2 * approach - arc(7.1, 8.25, 8)
-    + boxY - 38 * retreat;
+    + motionY - 38 * retreat;
   move(parts.magnet, wristX, padY);
   parts.lamp.setAttribute('fill', t >= 8.25 && t < 12.4 ? '#67f4b5' : '#ffad46');
 
@@ -124,28 +126,23 @@ function paintDelivery(seconds, parts) {
   parts.lens.setAttribute('transform', blink ? 'scale(1 .16)' : 'scale(1)');
   parts.surprise.setAttribute('opacity', t > 8.88 && t < 9.5 ? 1 : 0);
 
-  // The courier flicks a maple leaf to the truck, then the arm gets a hat.
+  // The wind catches a leaf in the snow and blows it onto the arm.
   const wave = Math.sin(t * Math.PI * 2 / 4.8);
   parts.canopy.setAttribute('transform', 'translate(3 -4) rotate(' + (wave * 2) + ' 115 20)');
   const flutter = (leaf, x, y, angle) => {
     leaf.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ')');
   };
-  const fall = ease(0, 2.35);
-  const toss = ease(3.4, 5.8);
   const gust = ease(7.15, 8.9);
   const drift = ease(10.35, 14.1);
   let x, y, tilt;
-  if (t < 3.4) {
-    x = 101 - 6 * fall - 10 * Math.sin(fall * Math.PI);
-    y = 3 + 8 * fall;
-    tilt = 30 * Math.cos(fall * Math.PI * 3);
-  } else if (t < 7.15) {
-    x = 95 + (truck - 96) * toss;
-    y = 11 + 5 * toss - arc(3.4, 5.8, 17);
-    tilt = -30 - 330 * toss;
+  if (t < 7.15) {
+    const fall = ease(0, 5.8);
+    x = 101 - 85 * fall + 8 * Math.sin(fall * Math.PI * 4);
+    y = 3 + 36 * fall + 4 * Math.sin(fall * Math.PI * 3);
+    tilt = 50 * Math.sin(fall * Math.PI * 5);
   } else if (t < 10.35) {
     x = 16 + (ex - 16) * gust - arc(7.15, 8.9, 16);
-    y = 16 + (ey - 26) * gust - arc(7.15, 8.9, 10);
+    y = 39 + (ey - 49) * gust - arc(7.15, 8.9, 10);
     tilt = 340 * gust;
   } else {
     x = ex + (108 - ex) * drift + 6 * Math.sin(drift * Math.PI * 4);
@@ -160,8 +157,7 @@ function paintDelivery(seconds, parts) {
   else move(parts.pupil, (wristX - ex) / 11, (padY - ey) / 14);
   parts.curious.setAttribute('opacity', ease(2, 2.3) - ease(3.4, 3.7));
 
-  // A gold leaf tickles the sleeper awake. It clears the lane while the
-  // courier is on the photo and reverses home before the courier lands.
+  // A gold leaf tickles the sleeper awake.
   const gold = ease(1, 4.1);
   const bounce = arc(4.1, 4.7, 4);
   const outward = ease(4.8, 6.4);
@@ -181,9 +177,6 @@ function paintDelivery(seconds, parts) {
   parts.goldLeaf.setAttribute('opacity', ease(1, 1.4) - ease(5.35, 5.7));
   paintSnow(t, parts, ease, outward);
 
-  if (t < 3.4) move(parts.cargo, truck + 18, 43 + fork);
-  else if (t < 6.1) move(parts.cargo, courier - 16, feet + grip);
-  else move(parts.cargo, 35, boxY);
 }
 
 // Two staggered layers of pixel flakes. Build one path per depth, with no
@@ -229,9 +222,9 @@ function paintSnow(t, parts, ease, outward) {
 }
 
 const crew = document.querySelector('.crew');
-const parts = Object.fromEntries(Array.from(crew.querySelectorAll('[id]'), part => [part.id, part]));
+const relay = document.querySelector('.relay');
+const parts = Object.fromEntries(Array.from(home.querySelectorAll('.crew [id], .relay [id]'), part => [part.id, part]));
 const track = document.querySelector('.sweep');
-const vacuum = track.querySelector('.vacuum');
 const amr = track.querySelector('.amr');
 const head = track.querySelector('.helper-head');
 const eyes = track.querySelector('.helper-eyes');
@@ -268,8 +261,7 @@ columns.addEventListener('pointerover', leaveCrumbs);
 columns.addEventListener('focusin', leaveCrumbs);
 
 let lastPass = -1;
-// The AMR waits under the tree for its cargo. The cleaner follows at a
-// safe distance, turning back first to clear the drift near the tree.
+// The AMR carries a maple leaf to the sleepy helper.
 function sweep(seconds) {
   const t = seconds % 18;
   const ease = (a, b) => {
@@ -277,22 +269,17 @@ function sweep(seconds) {
     return u * u * (3 - 2 * u);
   };
   const width = track.clientWidth;
-  const dock = width - 99;
+  const dock = width - 84;
   const trip = ease(2.6, 8.6) - ease(11.5, 17.8);
   // The cautious AMR inches back, flashes twice, then tries again.
   const pause = ease(8, 8.3) - ease(8.6, 9);
   const cart = dock + (43 - dock) * trip + 9 * pause;
-  const follow = ease(3.1, 9.1) - ease(11, 17.1);
-  const cleaner = Math.max(cart + 50, width - 48 + (99 - (width - 48)) * follow);
   const translate = (el, x, y = 0) => {
     el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
   };
   translate(amr, cart);
   const beep = (t > 8.06 && t < 8.22) || (t > 8.36 && t < 8.54);
   signal.setAttribute('opacity', beep ? 1 : 0);
-  const hop = Math.sin(Math.PI * ease(10.4, 10.95));
-  vacuum.style.transform = 'translate(' + Math.round(cleaner) + 'px,' + (-7 * hop) +
-    'px) scaleX(' + (t < 10.68 ? -1 : 1) + ')';
 
   // The helper dozes off, jolts awake at the second beep and fumbles
   // the leaf. Its hand dips after the leaf and flips it up for a catch.
@@ -316,7 +303,7 @@ function sweep(seconds) {
   sweat.setAttribute('opacity', ease(9.85, 10.05) - ease(11.5, 11.85));
   sweat.setAttribute('transform', 'translate(0 ' + Math.round(6 * ease(10, 11.6)) + ')');
   const rad = angle * Math.PI / 180;
-  const loadX = cart + 15 + (1 - drop) * 70 - 9 * Math.sin(drop * 2 * Math.PI);
+  const loadX = cart + 15 + (1 - drop) * 55 - 9 * Math.sin(drop * 2 * Math.PI);
   const loadY = 24 + (1 - drop) * 11;
   const airborne = Math.sin(toss * Math.PI);
   const pocket = ease(12.35, 13.15);
@@ -328,7 +315,7 @@ function sweep(seconds) {
   leaf.style.opacity = ease(0, .5) - pocket;
 
   const laneWidth = lane.clientWidth;
-  const remaining = Math.min(1, Math.max(0, (width - 24 - cleaner - 32) / laneWidth));
+  const remaining = Math.min(1, Math.max(0, (width - 40 - cart - 44) / laneWidth));
   lane.style.setProperty('--bank', 100 * (t < 10 ? ease(.2, 6) : remaining) + '%');
   lane.style.opacity = 1 - ease(17.3, 18);
   flakes.forEach((flake, i) => {
@@ -344,7 +331,7 @@ function sweep(seconds) {
   }
   for (const crumb of crumbs) {
     const x = crumb.position * width;
-    if ((x >= cleaner && x <= cleaner + 32) || (x >= cart && x <= cart + 44)) crumb.hidden = true;
+    if (x >= cart && x <= cart + 44) crumb.hidden = true;
   }
 }
 
@@ -371,6 +358,7 @@ function syncCrew() {
   if (running) frame = requestAnimationFrame(tick);
 }
 crew.hidden = track.hidden = false;
+relay.removeAttribute("hidden");
 paintDelivery(0, parts);
 sweep(0);
 new ResizeObserver(() => { if (!home.hidden) sweep(elapsed); }).observe(track);
