@@ -38,7 +38,7 @@ async function render() {
     if (key === page) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  document.title = page === 'about' ? 'Casper Liu · Robot learning' : pages.get(page).textContent + ' · Casper Liu';
+  document.title = page === 'about' ? 'Friendly Casper' : pages.get(page).textContent + ' · Friendly Casper';
   home.hidden = page !== 'about';
   view.hidden = !home.hidden;
   view.replaceChildren();
@@ -56,7 +56,7 @@ async function render() {
     if (signal.aborted) return;
     if (article) {
       view.innerHTML = '<article><a href="#post">← All writing</a>' + html + '</article>';
-      document.title = view.querySelector('h3').textContent + ' · Casper Liu';
+      document.title = view.querySelector('h3').textContent + ' · Friendly Casper';
     } else {
       view.innerHTML = html;
       if (page === 'twelve') await initTwelveFromJson();
