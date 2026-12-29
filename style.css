@@ -109,7 +109,7 @@ body.light .paper-summary { background:#e5f4ef; color:#154e48; border-color:#268
 #projects .pub-details a { font-weight:600; white-space:nowrap }
 #section li ul { padding:0; list-style:none; margin-top:8px; font-size:15px }
 #section li li + li { margin-top:5px }
-#twelve-weeks .tw-grid-wrap { max-width:100%; overflow-x:auto }
+
 
 @media(max-width:820px) {
   header { flex-wrap:wrap; gap:13px; padding:14px 0 }
@@ -145,12 +145,6 @@ body.light .paper-summary { background:#e5f4ef; color:#154e48; border-color:#268
   nav { display:grid; grid-template-columns:repeat(3,1fr); row-gap:14px }
   .links { gap:12px }
 }
-#twelve-weeks .tw-left,#twelve-weeks .tw-right { min-width:0 }
-#twelve-weeks .tw-grid .tw-cell { padding:0 }
-@media(max-width:440px) {
-  #twelve-weeks { --cell:clamp(13px,4vw,16px); --gap:3px; padding-right:0 }
-}
-
 /* Pixel accents */
 .pixel {
   width:.76em; height:.76em; margin-right:.32em; vertical-align:baseline;
@@ -412,4 +406,69 @@ body:not(.light) .milestone-icon img { filter:drop-shadow(0 0 1px #fff9) }
     border-left:2px dashed #939caa; z-index:-1;
   }
   .route p { margin:3px 0 10px 57px; text-align:left; font-size:14px }
+}
+
+/* Twelve weeks of field notes */
+#twelve-weeks { --paper:#20242b; --wash:#293449; --rule:#393e47 }
+.light #twelve-weeks { --paper:#fffefa; --wash:#e7eefc; --rule:#e7e3da }
+body:has(#twelve-weeks) .year-progress { display:none }
+.journal-cover { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px }
+.journal-cover small { color:var(--accent); font-size:12px }
+.journal-cover h2 { font:normal clamp(34px,4.6vw,48px)/1.12 var(--serif); letter-spacing:-.045em; margin:6px 0 12px }
+.journal-cover p { font:16px/1.8 "Songti TC","Noto Serif TC",serif; text-wrap:balance }
+.journal-cover p span { display:inline-block }
+.journal-cover img { width:36%; height:auto; align-self:end }
+#twelve-weeks button,#twelve-weeks select { color:inherit; background:none; border:0; padding:0; cursor:pointer; font:inherit }
+#twelve-weeks button:disabled { opacity:.3; cursor:default }
+#twelve-weeks button:enabled:hover,#twelve-weeks select:hover { color:var(--accent) }
+.journal-bar,.journal-tabs,.journal-week { display:flex; align-items:center }
+.journal-bar { justify-content:space-between; border-bottom:1px solid var(--border); font-size:14px }
+.journal-tabs { gap:24px; color:var(--muted) }
+#twelve-weeks .journal-tabs button { padding:10px 0; font-weight:600; border-bottom:2px solid transparent; margin-bottom:-1px }
+#twelve-weeks .journal-tabs [aria-pressed=true] { color:var(--accent); border-color:currentColor }
+#twelve-weeks :is(#journal-today,#journal-export) { color:var(--accent); padding:8px 0; font-size:13px }
+.journal-week { justify-content:center; gap:10px; margin:12px 0 4px; font-size:14px; font-weight:550 }
+#twelve-weeks .journal-week button { font-size:20px; width:40px; height:40px }
+#journal-dates { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:20px }
+#journal-dates button { display:grid; justify-items:center; padding:7px 0 6px; border-radius:9px }
+#journal-dates span { font:12px/1.6 ui-monospace,monospace; color:var(--muted) }
+#journal-dates b { font:normal 22px/1.25 var(--serif) }
+#journal-dates button::after { content:""; width:5px; height:5px; border-radius:50%; margin-top:3px }
+#journal-dates .has-note::after { background:currentColor }
+#journal-dates button:is(:hover,[aria-pressed=true]) { background:var(--wash); color:var(--accent) }
+#journal-dates [aria-pressed=true] span { color:inherit }
+#journal-dates [aria-current=date] b { font-weight:bold; color:var(--accent) }
+#journal-page { background:var(--paper); border:1px solid var(--border); border-radius:12px; padding:20px 26px 15px; box-shadow:0 3px 0 var(--rule) }
+#journal-page h3,#twelve-weeks #journal-entries button { font:normal 24px/1.25 var(--serif); letter-spacing:-.03em; color:var(--text); text-align:left }
+#journal-page h3 { margin-bottom:12px }
+#journal-prompts label { display:grid; grid-template-columns:30px 98px 1fr; align-items:start; gap:12px; border-top:1px solid var(--rule); padding:13px 0 }
+#journal-prompts img { width:29px; height:29px; margin-top:3px; object-fit:contain }
+#journal-prompts span { font-weight:600; font-size:15px; line-height:35px; color:var(--text) }
+#journal-prompts textarea { display:block; width:100%; resize:none; padding:5px 8px; background:transparent; border:0; border-radius:5px; color:var(--text); font-family:inherit; font-size:16px; line-height:1.6 }
+#journal-prompts textarea::placeholder { color:var(--muted); opacity:1 }
+#journal-prompts textarea:focus { background:var(--wash); outline:1px solid var(--accent) }
+.journal-storage { color:var(--muted); font-size:12px; border-top:1px solid var(--rule); padding-top:12px }
+#journal-review { margin:22px 0; min-height:250px }
+#journal-review label { font-size:14px; color:var(--muted) }
+#journal-review select { color:var(--accent); margin-left:6px }
+#journal-entries > * { margin-top:22px }
+#journal-entries > div { border-top:1px solid var(--border); padding-top:18px }
+#journal-entries p,.journal-published { white-space:pre-wrap; margin:12px 0 }
+#journal-entries strong { display:inline-block; flex-shrink:0; width:90px; font-size:14px }
+#journal-entries p:has(strong) { display:flex }
+@media(max-width:720px) {
+  .journal-cover { position:relative; display:block; margin-bottom:14px }
+  .journal-cover img { position:absolute; top:8px; right:0; width:28%; max-height:68px; object-fit:contain }
+  .journal-cover h2 { font-size:clamp(25px,7.3vw,37px); margin-bottom:18px }
+  .journal-cover p { font-size:15px }
+  .journal-tabs { gap:14px }
+  #journal-dates { gap:2px; margin-bottom:14px }
+  #journal-page { padding:16px }
+  #journal-page h3 { font-size:21px }
+  #journal-prompts label { grid-template-columns:24px 1fr; gap:2px 10px; padding:9px 0 }
+  #journal-prompts img { width:24px; height:24px; margin:0 }
+  #journal-prompts span { line-height:24px }
+  #journal-prompts textarea { grid-column:1/-1; padding:4px 0 }
+  #journal-entries p:has(strong) { display:block }
+  #journal-entries strong { display:block }
 }

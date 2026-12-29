@@ -1,284 +1,215 @@
-let TWELVE = {
-  initialized: false,
-  data: null,
-  state: null,
-  days: [],
-  selectedDate: null,
-  startISO: null,
-  weeks: 12,
-};
-
 async function initTwelveFromJson() {
-  // Only run when twelve section exists on page
-  const grid = document.getElementById('tw-grid');
-  if (!grid) return;
-
-  // Load JSON
+  const root = document.querySelector('#twelve-weeks');
+  const find = selector => root.querySelector(selector);
+  const status = find('#journal-status');
   let data;
   try {
-    const r = await fetch('twelve.json', { cache: 'no-store' });
-    if (!r.ok) throw new Error(`HTTP ${r.status} loading twelve.json`);
-    data = await r.json();
-  } catch (err) {
-    console.error(err);
-    grid.innerHTML = `<p style="opacity:.8;">Failed to load twelve.json: ${err.message}</p>`;
+    const response = await fetch('twelve.json', {cache:'no-store'});
+    if (!response.ok) throw Error('Journal unavailable');
+    data = await response.json();
+    if (!root.isConnected) return;
+    if (!Number.isFinite(Date.parse(data.start))) throw Error('Invalid start date');
+  } catch {
+    status.textContent = 'Couldn’t open the journal. Please reload to try again.';
     return;
   }
 
-  // Store and render
-  TWELVE.data = data;
-  TWELVE.startISO = data.start || TWELVE.startISO || twDefaultStartMondayISO();
-  TWELVE.weeks = Number.isFinite(data.weeks) ? data.weeks : 12;
-
-  // Build state from JSON logs
-  TWELVE.state = twBuildStateFromJson(data);
-
-  // Restore UI selections (optional)
-  TWELVE.selectedDate = TWELVE.state.selectedDate || null;
-
-  // Build date grid
-  TWELVE.days = twBuildDays(TWELVE.startISO, TWELVE.weeks);
-
-  // Render everything
-  twRenderAll();
-}
-
-function twBuildStateFromJson(data) {
-  const st = { activitiesByDate: {} };
-
-  const logs = Array.isArray(data.logs) ? data.logs : [];
-  for (const day of logs) {
-    const iso = (day.date || '').trim();
-    if (!iso) continue;
-
-    const items = Array.isArray(day.items) ? day.items : [];
-    st.activitiesByDate[iso] = items.map((it) => ({
-      name: (it.thing ?? it.name ?? 'Untitled').toString(),
-      // Older logs used three weighted fields. New entries only need points.
-      points: clamp(0, 100, Number(it.points ?? (
-        .6 * (Number(it.g1) || 0) + .2 * (Number(it.g2) || 0) + .2 * (Number(it.g3) || 0)
-      )) || 0),
-    }));
-  }
-  return st;
-}
-
-/* ---------- Build day list for 12 weeks ---------- */
-// We use GitHub-like layout: columns=weeks, rows=7 days starting Monday.
-function twBuildDays(startISO, weeks) {
-  const start = parseISODate(startISO);
-  const out = [];
-  for (let w = 0; w < weeks; w++) {
-    for (let r = 0; r < 7; r++) {
-      const d = new Date(start);
-      d.setDate(start.getDate() + w * 7 + r);
-      out.push({ iso: toISO(d), week: w, row: r });
-    }
-  }
-  return out;
-}
-
-function twComputeDay(st, iso) {
-  const acts = st.activitiesByDate?.[iso] || [];
-
-  const points = acts.reduce((sum, a) => sum + a.points, 0);
-  return { total: clamp01(points / 100), acts, points };
-}
-
-function twWeekProgress(week) {
-  const days = TWELVE.days.slice(week * 7, week * 7 + 7);
-  const points = days.reduce((sum, day) => sum + twComputeDay(TWELVE.state, day.iso).points, 0);
-  return clamp01(points / 100);
-}
-
-function twIntensity(v01) {
-  if (v01 <= 0) return 0;
-  if (v01 < 0.06) return 1;
-  if (v01 < 0.11) return 2;
-  if (v01 < 0.16) return 3;
-  return 4;
-}
-
-/* ---------- Render all ---------- */
-function twRenderAll() {
-  twRenderWeekLabels();
-  twRenderGrid();
-  twRenderWeeklyBars();
-  twRenderAllPastAvgDonut(); // last 4 weeks
-  twRenderSelectedDay();
-}
-
-/* ---------- Render week labels (optional) ---------- */
-function twRenderWeekLabels() {
-  const el = document.getElementById('tw-week-labels');
-  if (!el) return;
-
-  el.innerHTML = '';
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    const span = document.createElement('span');
-    // label every 2 weeks to reduce clutter
-    span.textContent = `W${w + 1}`;
-    el.appendChild(span);
-  }
-}
-
-/* ---------- Render grid ---------- */
-function twRenderGrid() {
-  const grid = document.getElementById('tw-grid');
-  if (!grid) return;
-
-  grid.innerHTML = '';
-
-  // Expect your CSS to set #tw-grid as:
-  // display:grid; grid-auto-flow:column; grid-template-rows: repeat(7, ...);
-  // If not, it will still render but may look odd.
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    for (let r = 0; r < 7; r++) {
-      const iso = TWELVE.days[w * 7 + r].iso;
-      const d = twComputeDay(TWELVE.state, iso);
-
-      const lv = twIntensity(d.total);
-      const cell = document.createElement('button');
-      cell.className = `tw-cell lv${lv}`;
-      cell.dataset.iso = iso;
-
-      // selection outline
-      if (TWELVE.selectedDate === iso) cell.classList.add('selected');
-
-      cell.title = iso + ' · ' + pct(d.total);
-      cell.setAttribute('aria-label', cell.title);
-      cell.onclick = () => {
-        TWELVE.selectedDate = iso;
-        twRenderAll();
-        grid.querySelector(`[data-iso="${iso}"]`)?.focus();
-      };
-
-      grid.appendChild(cell);
-    }
-  }
-}
-
-function twRenderWeeklyBars() {
-  const wrap = document.getElementById('tw-weekly-bars');
-  if (!wrap) return;
-
-  wrap.innerHTML = '';
-
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    const pctInt = Math.round(twWeekProgress(w) * 100);
-    const row = document.createElement('div');
-    row.className = 'tw-weekbar';
-    row.innerHTML = `
-      <div class="tw-weekbar-top">
-        <span>Week ${w + 1}</span>
-        <span>${pctInt}%</span>
-      </div>
-      <div class="tw-weekbar-track">
-        <div class="tw-weekbar-fill" style="width:${pctInt}%"></div>
-      </div>
-    `;
-    wrap.appendChild(row);
-  }
-}
-
-function twRenderAllPastAvgDonut() {
-  const donut = document.getElementById('tw-avg-donut');
-  const text = document.getElementById('tw-avg-text');
-  if (!donut || !text) return;
-
-  let sum = 0;
-  let cnt = 0;
-
-  for (let w = 0; w < TWELVE.weeks; w++) {
-    const v = twWeekProgress(w);
-    if (!v) continue;
-    sum += v;
-    cnt += 1;
-  }
-
-  const avg = cnt ? sum / cnt : 0;
-  const pctInt = Math.round(avg * 100);
-
-  const rest = document.body.classList.contains('light')
-    ? 'rgba(0,0,0,0.10)'
-    : 'rgba(255,255,255,0.10)';
-
-  donut.style.background = `conic-gradient(var(--accent) ${pctInt * 3.6}deg, ${rest} 0deg)`;
-  text.textContent = `${pctInt}%`;
-  document.querySelectorAll('#sprout [data-at]').forEach(part => {
-    part.classList.toggle('grown', pctInt >= Number(part.dataset.at));
-  });
-}
-
-function twRenderSelectedDay() {
-  const infoEl = document.getElementById('tw-day-info');
-  const listEl = document.getElementById('tw-act-list');
-  if (!infoEl || !listEl) return;
-
-  const iso = TWELVE.selectedDate;
-  if (!iso) {
-    infoEl.textContent = 'Click a cell';
-    listEl.innerHTML = '';
-    return;
-  }
-
-  const d = twComputeDay(TWELVE.state, iso);
-
-  infoEl.textContent = iso + ' · ' + pct(d.total);
-
-  // List items
-  const acts = d.acts || [];
-  if (!acts.length) {
-    listEl.innerHTML = `<div style="opacity:.75;">No items logged.</div>`;
-    return;
-  }
-
-  listEl.innerHTML = '';
-  for (const a of acts) {
-    const sum = Math.round(a.points);
-    const div = document.createElement('div');
-    div.className = 'tw-act-item';
-    div.innerHTML = `
-      <div class="tw-act-top">
-        <div class="tw-act-name">${escapeHtml(a.name || 'Untitled')}</div>
-        <div class="tw-act-meta">+${sum}%</div>
-      </div>
-    `;
-    listEl.appendChild(div);
-  }
-}
-
-/* ---------- Utilities ---------- */
-function pct(v01) { return `${Math.round(v01 * 100)}%`; }
-function clamp(min, max, x) { return Math.max(min, Math.min(max, x)); }
-function clamp01(x) { return clamp(0, 1, x); }
-
-function parseISODate(iso) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d);
-}
-function toISO(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-// Default plan start: this week's Monday
-function twDefaultStartMondayISO() {
+  const prompts = [
+    ['gain', 'Gain', 'What did I learn, try, or discover?', 'bulb'],
+    ['letGo', 'Let go', 'What would I like to do less of?', 'maple-leaf'],
+    ['improve', 'Improve', 'What could I try differently next time?', 'blocks'],
+    ['enjoy', 'Enjoy', 'What made me feel alive?', 'wildflower']
+  ];
+  const make = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  };
+  // Calendar arithmetic uses UTC dates so daylight saving never skips a page.
   const now = new Date();
-  const day = now.getDay(); // 0 Sun .. 6 Sat
-  const delta = (day === 0) ? -6 : (1 - day); // shift to Monday
-  const mon = new Date(now);
-  mon.setDate(now.getDate() + delta);
-  return toISO(mon);
-}
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = Date.parse(data.start);
+  const dates = Array.from({length:84}, (_, i) => new Date(start + i * 86400000));
+  const iso = i => dates[i].toISOString().slice(0, 10);
+  const format = (i, options) => dates[i].toLocaleDateString('en-US', {timeZone:'UTC', ...options});
+  const short = i => format(i, {month:'short', day:'numeric'});
+  const full = i => format(i, {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  const current = dates.findIndex(date => date.getTime() === today);
+  let selected = current >= 0 ? current : today < start ? 0 : dates.length - 1;
 
-function escapeHtml(s) {
-  return String(s)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
+  const storageKey = 'friendly-casper:journal:' + data.start;
+  const storage = find('.journal-storage');
+  const hint = 'Saved in this browser only. Clearing site data removes your notes.';
+  let notes = {};
+  let readable = true;
+  try {
+    notes = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (!notes || typeof notes !== 'object' || Array.isArray(notes)) throw Error();
+    storage.textContent = hint;
+  } catch {
+    notes = {};
+    readable = false;
+    storage.textContent = 'Storage unavailable. Export your notes before leaving this page.';
+  }
+  // Existing published logs remain read-only. Ignore legacy scores.
+  const published = new Map((data.logs || []).map(day => [
+    day.date, (day.items || []).map(item => item.thing || item.name).filter(Boolean)
+  ]));
+  const hasEntry = i => published.get(iso(i))?.length ||
+    prompts.some(([key]) => notes[iso(i)]?.[key]?.trim());
+
+  const week = find('.journal-week select');
+  const [prev, next] = root.querySelectorAll('.journal-week button');
+  const jump = find('#journal-today');
+  const daily = find('#journal-day');
+  const all = find('#journal-all');
+  const filter = find('#journal-review select');
+  const download = find('#journal-export');
+  const entries = find('#journal-entries');
+  const fields = new Map();
+  const savedLog = make('p', '');
+  savedLog.className = 'journal-published';
+  find('#journal-prompts').before(savedLog);
+
+  find('#journal-range').textContent = short(0) + ', ' + dates[0].getUTCFullYear() +
+    ' — ' + short(83) + ', ' + dates[83].getUTCFullYear();
+  for (let i = 0; i < dates.length; i += 7) {
+    week.add(new Option('Week ' + (i / 7 + 1) + '   ·   ' + short(i) + ' – ' + short(i + 6), i));
+  }
+  const buttons = dates.slice(0, 7).map((_, offset) => {
+    const button = make('button', '');
+    button.append(make('span', ''), make('b', ''));
+    button.onclick = () => openDay(Number(week.value) + offset);
+    find('#journal-dates').append(button);
+    return button;
+  });
+
+  function markDay(button, day) {
+    const marked = Boolean(hasEntry(day));
+    button.classList.toggle('has-note', marked);
+    button.setAttribute('aria-label', full(day) + (marked ? ', has notes' : ''));
+  }
+
+  function save() {
+    const entry = {};
+    for (const [key, field] of fields) {
+      if (field.value.trim()) entry[key] = field.value;
+    }
+    if (Object.keys(entry).length) notes[iso(selected)] = entry;
+    else delete notes[iso(selected)];
+    markDay(buttons[selected % 7], selected);
+    try {
+      if (!readable) throw Error();
+      localStorage.setItem(storageKey, JSON.stringify(notes));
+      storage.textContent = hint;
+    } catch {
+      storage.textContent = 'Unable to save. Use Looking back → Export notes before leaving.';
+    }
+  }
+
+  function resize(field) {
+    field.style.height = 'auto';
+    field.style.height = field.scrollHeight + 'px';
+  }
+  for (const [key, name, question, icon] of prompts) {
+    filter.add(new Option(name, key));
+    const label = make('label', '');
+    const img = document.createElement('img');
+    img.src = 'assets/pixels/' + icon + '.svg';
+    img.alt = '';
+    const field = document.createElement('textarea');
+    field.rows = 1;
+    field.placeholder = question;
+    field.setAttribute('aria-label', name + ' — ' + question);
+    field.oninput = () => { resize(field); save(); };
+    fields.set(key, field);
+    label.append(img, make('span', name), field);
+    find('#journal-prompts').append(label);
+  }
+
+  function switchView(review) {
+    daily.setAttribute('aria-pressed', String(!review));
+    all.setAttribute('aria-pressed', String(review));
+    find('#journal-calendar').hidden = find('#journal-page').hidden = review;
+    find('#journal-review').hidden = !review;
+    jump.hidden = review || current < 0;
+    download.hidden = !review || !dates.some((_, i) => hasEntry(i));
+  }
+
+  function openDay(i) {
+    selected = i;
+    switchView(false);
+    const first = i - i % 7;
+    week.value = first;
+    prev.disabled = first === 0;
+    next.disabled = first + 7 === dates.length;
+    buttons.forEach((button, offset) => {
+      const day = first + offset;
+      markDay(button, day);
+      button.firstChild.textContent = format(day, {weekday:'short'});
+      button.lastChild.textContent = dates[day].getUTCDate();
+      button.setAttribute('aria-pressed', String(day === i));
+      button.setAttribute('aria-current', day === current ? 'date' : 'false');
+    });
+    find('#journal-page h3').textContent = full(i);
+    savedLog.textContent = (published.get(iso(i)) || []).join('\n');
+    savedLog.hidden = !savedLog.textContent;
+    for (const [key, field] of fields) {
+      field.value = notes[iso(i)]?.[key] || '';
+      resize(field);
+    }
+  }
+
+  function review() {
+    switchView(true);
+    entries.replaceChildren();
+    for (let i = dates.length - 1; i >= 0; i--) {
+      if (!hasEntry(i)) continue;
+      const group = make('div', '');
+      const date = make('button', full(i));
+      date.onclick = () => { openDay(i); buttons[i % 7].focus(); };
+      group.append(date);
+      if (!filter.value && published.get(iso(i))?.length) {
+        group.append(make('p', published.get(iso(i)).join('\n')));
+      }
+      for (const [key, name] of prompts) {
+        const text = notes[iso(i)]?.[key];
+        if (!text || (filter.value && filter.value !== key)) continue;
+        const line = make('p', '');
+        line.append(make('strong', name), make('span', text));
+        group.append(line);
+      }
+      if (group.childElementCount > 1) entries.append(group);
+    }
+    if (!entries.childElementCount) {
+      entries.append(make('p', filter.value ? 'No notes in this category yet.' :
+        'Your reflections will appear here as you write. A single sentence is enough.'));
+    }
+  }
+
+  download.onclick = () => {
+    const lines = ['# 12-week quest log'];
+    dates.forEach((_, i) => {
+      if (!hasEntry(i)) return;
+      lines.push('## ' + full(i), ...(published.get(iso(i)) || []));
+      for (const [key, name] of prompts) {
+        const text = notes[iso(i)]?.[key];
+        if (text) lines.push('### ' + name, text);
+      }
+    });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([lines.join('\n\n')], {type:'text/markdown'}));
+    link.download = 'quest-log-' + data.start + '.md';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  daily.onclick = () => openDay(selected);
+  all.onclick = filter.onchange = review;
+  jump.onclick = () => openDay(current);
+  prev.onclick = () => openDay(selected - 7);
+  next.onclick = () => openDay(selected + 7);
+  week.onchange = () => openDay(Number(week.value) + selected % 7);
+  status.hidden = true;
+  find('#journal-book').hidden = false;
+  openDay(selected);
 }
