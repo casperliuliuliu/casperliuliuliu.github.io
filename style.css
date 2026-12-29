@@ -489,35 +489,54 @@ body:has(#twelve-weeks) .year-progress { display:none }
 #journal-pack { display:flex; align-items:center; gap:6px }
 #week-trail {
   position:relative; display:grid; grid-template-columns:repeat(12,1fr);
-  margin:8px 0 -6px; padding-top:26px; isolation:isolate;
+  margin:22px 0 -6px; padding-top:26px; isolation:isolate;
 }
 #week-trail::before {
   content:""; z-index:-1; position:absolute; inset:44px 4.16% auto;
   border-top:2px dashed #a19273;
 }
 #week-trail .scout {
-  position:absolute; pointer-events:none; z-index:2; width:24px;
-  left:calc((var(--week) + .5) * 100% / 12); transform:translateX(-50%); top:2px;
+  position:absolute; z-index:2; width:32px; height:36px; top:-7px;
+  left:calc((var(--week) + .5) * 100% / 12); transform:translateX(-50%);
 }
-#twelve-weeks #week-trail button {
+.scout span { display:block; width:24px; margin:auto }
+.scout img { transform:scaleX(var(--facing,1)) }
+.scout::after {
+  content:""; position:absolute; bottom:0; left:8px; width:16px; height:2px;
+  background:var(--muted); opacity:.35;
+}
+.scout i {
+  position:absolute; top:2px; left:25px; width:17px; height:17px;
+  background:center / contain no-repeat; opacity:0; pointer-events:none;
+}
+.scout[data-edge] i { left:-10px }
+.scout:is(:hover,:focus-visible) img { filter:brightness(1.12) }
+@keyframes scout-bob {
+  0%,100% { transform:translateY(2px) scaleX(var(--facing,1)) }
+  50% { transform:translateY(-3px) scaleX(var(--facing,1)) }
+}
+@keyframes scout-shadow {
+  50% { transform:scaleX(.55); opacity:.15 }
+}
+#twelve-weeks #week-trail .week-stop {
   position:relative; min-width:0; height:40px; color:var(--muted);
   font:600 12px ui-monospace,monospace;
 }
-#week-trail button::before {
+#week-trail .week-stop::before {
   content:""; position:absolute; z-index:-1; left:50%; top:50%; transform:translate(-50%,-50%);
   width:23px; height:22px; background:var(--paper); border:1px solid var(--border);
   border-radius:5px; box-shadow:0 2px var(--border);
 }
-#week-trail button.has-note::after {
+#week-trail .week-stop.has-note::after {
   content:""; position:absolute; top:-14px; left:calc(50% - 10px);
   width:20px; height:22px; background:url(assets/pixels/wildflower.svg) center / contain no-repeat;
 }
 #week-trail [aria-pressed=true].has-note::after { display:none }
-#twelve-weeks #week-trail button[aria-pressed=true] { color:#50362a }
-#week-trail button:is([aria-pressed=true],:hover)::before {
+#twelve-weeks #week-trail .week-stop[aria-pressed=true] { color:#50362a }
+#week-trail .week-stop:is([aria-pressed=true],:hover)::before {
   background:#ffe29b; border-color:#76502e; box-shadow:0 2px #76502e;
 }
-#week-trail button:hover { color:#50362a !important }
+#week-trail .week-stop:hover { color:#50362a !important }
 .journal-week { margin-top:6px }
 #journal-keepsakes { margin-top:24px }
 #journal-keepsakes h3,.pack-story h4 { font:normal 28px/1.2 var(--serif); letter-spacing:-.03em; color:var(--text); margin:6px 0 14px }
@@ -536,7 +555,10 @@ body:has(#twelve-weeks) .year-progress { display:none }
 
 .pack-story img { image-rendering:pixelated; flex-shrink:0 }
 @media(prefers-reduced-motion:no-preference) {
-  #week-trail .scout { transition:left .38s ease }
+  #week-trail .scout { transition:left .52s ease-in-out }
+  .scout img { animation:scout-bob 1.8s ease-in-out infinite }
+  .scout::after { animation:scout-shadow 1.8s ease-in-out infinite }
+  .scout:is(:hover,:focus-visible) img { animation-play-state:paused }
   #pack-items button:is(:hover,:focus-visible) img { transform:translateY(-3px) }
 }
 @media(max-width:720px) {
@@ -545,8 +567,8 @@ body:has(#twelve-weeks) .year-progress { display:none }
   .pack-story { padding:15px; gap:12px; align-items:start; font-size:15px }
   .pack-story img { width:38px; margin-top:4px }
   .pack-story h4 { font-size:23px }
-  #week-trail button::before { width:20px; height:20px }
-  #twelve-weeks #week-trail button { font-size:11px }
+  #week-trail .week-stop::before { width:20px; height:20px }
+  #twelve-weeks #week-trail .week-stop { font-size:11px }
   .journal-bar { flex-wrap:wrap; gap:4px; font-size:13px }
   #journal-pack { gap:3px }
   .journal-tabs { gap:10px }

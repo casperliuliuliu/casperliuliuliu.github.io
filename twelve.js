@@ -65,8 +65,34 @@ async function initTwelveFromJson(section) {
     week.add(new Option('Week ' + (i / 7 + 1) + '   ·   ' + short(i) + ' – ' + short(i + 6), i));
   }
   const trail = find('#week-trail');
+  const scout = find('.scout');
+  const sprite = scout.querySelector('span');
+  const gift = scout.querySelector('i');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let greeting = 0;
+  let hideGift;
+  function hop(turn = 0) {
+    if (reduceMotion.matches) return;
+    sprite.getAnimations().forEach(animation => animation.cancel());
+    sprite.animate([
+      {transform:'none'},
+      {transform:'translateY(3px) scale(1.1,.8)', offset:.12},
+      {transform:'translateY(-13px) rotate(' + turn + 'deg)', offset:.48},
+      {transform:'translateY(2px) scale(1.08,.9)', offset:.85},
+      {transform:'none'}
+    ], {duration:520, easing:'ease-in-out'});
+  }
+  scout.onclick = () => {
+    const surprises = ['wildflower', 'maple-leaf', 'bulb', 'sketchbook'];
+    gift.style.backgroundImage = 'url(assets/pixels/' + surprises[greeting % surprises.length] + '.svg)';
+    gift.style.opacity = '1';
+    clearTimeout(hideGift);
+    hideGift = setTimeout(() => { gift.style.opacity = '0'; }, 1200);
+    hop(++greeting % 2 ? -16 : 16);
+  };
   const stops = Array.from(week.options, (option, i) => {
     const stop = make('button', String(i + 1));
+    stop.className = 'week-stop';
     stop.title = option.text;
     stop.setAttribute('aria-label', option.text);
     stop.onclick = () => openDay(i * 7 + selected % 7);
@@ -129,6 +155,13 @@ async function initTwelveFromJson(section) {
   }
 
   function openDay(i) {
+    const direction = Math.sign(Math.floor(i / 7) - Math.floor(selected / 7));
+    if (direction) {
+      scout.style.setProperty('--facing', direction);
+      gift.style.opacity = '0';
+      hop(direction * 12);
+    }
+    scout.toggleAttribute('data-edge', i >= 77);
     selected = i;
     switchView(daily);
     const first = i - i % 7;
