@@ -272,7 +272,7 @@ html:has(.art-viewer[open]) { overflow:hidden }
   grid-template:100% / 100%; padding:clamp(14px,2.5vw,36px); touch-action:pan-y pinch-zoom;
   background:radial-gradient(var(--dot) 1px, transparent 1.2px) center / 15px 15px var(--mat);
 }
-.art-stage img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 5px 10px #0002) }
+.art-stage img { width:100%; height:100%; object-fit:scale-down; filter:drop-shadow(0 5px 10px #0002) }
 .art-tools,.art-controls,.art-tools span { display:flex; align-items:center }
 .art-tools { padding:14px 14px 14px 26px }
 .art-tools span { gap:9px; margin-right:auto; font:12px ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase }

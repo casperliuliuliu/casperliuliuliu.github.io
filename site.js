@@ -76,6 +76,11 @@ function showSketchbook() {
   const gallery = view.querySelector('.gallery');
   const viewer = view.querySelector('dialog');
   const links = [...gallery.querySelectorAll('a')];
+  // Use half the original pixel width for thumbnails, including optimized previews.
+  for (const link of links) {
+    const width = Number(link.querySelector('img').getAttribute('width'));
+    if (width) link.style.maxWidth = (width / 2 + 14) + 'px'; // Include the frame.
+  }
   view.querySelector('.blank-page').hidden = !!links.length;
   if (!viewer.showModal || !links.length) return;
 
