@@ -82,6 +82,11 @@ async function initTwelveFromJson(section) {
       {transform:'none'}
     ], {duration:520, easing:'ease-in-out'});
   }
+  // Hold the idle bounce still while sliding between weeks.
+  scout.addEventListener('transitionstart', () => scout.classList.add('sliding'));
+  for (const event of ['transitionend', 'transitioncancel']) {
+    scout.addEventListener(event, () => scout.classList.remove('sliding'));
+  }
   scout.onclick = () => {
     const surprises = ['wildflower', 'maple-leaf', 'bulb', 'sketchbook'];
     gift.style.backgroundImage = 'url(assets/pixels/' + surprises[greeting % surprises.length] + '.svg)';
@@ -159,7 +164,7 @@ async function initTwelveFromJson(section) {
     if (direction) {
       scout.style.setProperty('--facing', direction);
       gift.style.opacity = '0';
-      hop(direction * 12);
+      sprite.getAnimations().forEach(animation => animation.cancel());
     }
     scout.toggleAttribute('data-edge', i >= 77);
     selected = i;

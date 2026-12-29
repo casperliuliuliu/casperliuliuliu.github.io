@@ -558,7 +558,7 @@ body:has(#twelve-weeks) .year-progress { display:none }
   #week-trail .scout { transition:left .52s ease-in-out }
   .scout img { animation:scout-bob 1.8s ease-in-out infinite }
   .scout::after { animation:scout-shadow 1.8s ease-in-out infinite }
-  .scout:is(:hover,:focus-visible) img { animation-play-state:paused }
+  .scout:is(:hover,:focus-visible,.sliding) img,.scout.sliding::after { animation-play-state:paused }
   #pack-items button:is(:hover,:focus-visible) img { transform:translateY(-3px) }
 }
 @media(max-width:720px) {
