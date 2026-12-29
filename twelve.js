@@ -4,9 +4,33 @@ const cycleData = fetch('twelve.json', {cache:'no-store'}).then(response => {
   return response.json();
 });
 
-async function initTwelveFromJson(section) {
+function setupCampsite(camp, signal) {
+  const scenes = ['morning', 'noon', 'sunset', 'night'];
+  let timer;
+  function show(scene) {
+    camp.dataset.sky = scene;
+    const next = scenes[(scenes.indexOf(scene) + 1) % scenes.length];
+    camp.title = 'Two robots at camp · ' + scene + '. Tap to preview ' + next + '.';
+    camp.setAttribute('aria-label', camp.title);
+  }
+  function sync() {
+    const hour = new Date().getHours();
+    show(hour < 5 || hour >= 20 ? 'night' : hour < 11 ? 'morning' : hour < 17 ? 'noon' : 'sunset');
+    timer = setTimeout(sync, 60000);
+  }
+  camp.onclick = () => {
+    clearTimeout(timer);
+    show(scenes[(scenes.indexOf(camp.dataset.sky) + 1) % scenes.length]);
+    timer = setTimeout(sync, 12000);
+  };
+  signal.addEventListener('abort', () => clearTimeout(timer), {once:true});
+  sync();
+}
+
+async function initTwelveFromJson(section, signal) {
   const root = document.querySelector('#twelve-weeks');
   const find = selector => root.querySelector(selector);
+  setupCampsite(find('.campsite'), signal);
   const status = find('#journal-status');
   let data;
   try {

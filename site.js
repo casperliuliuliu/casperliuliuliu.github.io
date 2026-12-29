@@ -68,7 +68,7 @@ async function render() {
       document.title = view.querySelector('h3').textContent + ' · Friendly Casper';
     } else {
       view.innerHTML = html;
-      if (page === 'twelve') await initTwelveFromJson(file);
+      if (page === 'twelve') await initTwelveFromJson(file, signal);
       if (page === 'experience' && /^stop-\d+$/.test(file)) {
         const stop = view.querySelector('#' + file);
         if (stop) stop.checked = true;
