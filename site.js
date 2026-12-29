@@ -59,7 +59,11 @@ async function render() {
       document.title = view.querySelector('h3').textContent + ' · Friendly Casper';
     } else {
       view.innerHTML = html;
-      if (page === 'twelve') await initTwelveFromJson();
+      if (page === 'twelve') await initTwelveFromJson(file);
+      if (page === 'experience' && /^stop-\d+$/.test(file)) {
+        const stop = view.querySelector('#' + file);
+        if (stop) stop.checked = true;
+      }
     }
   } catch (error) {
     if (!signal.aborted) view.innerHTML = '<p>This page could not be loaded. <a href="#about">Back home</a></p>';
