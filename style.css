@@ -42,12 +42,27 @@ h1 span,h2 span { color:var(--accent) }
 .byline,small,time,.exp-date { font:13px/1.5 'SFMono-Regular',Consolas,monospace; color:var(--muted) }
 .byline { margin-top:8px; letter-spacing:.04em }
 .year-progress {
-  display:flex; align-items:center; gap:9px; width:100%; margin:18px 0 0;
+  display:flex; align-items:center; gap:12px; width:100%; margin:34px 0 0;
   color:var(--muted); font:12px/1.4 ui-monospace,Menlo,monospace;
 }
 .year-track {
-  flex:1; height:12px;
-  background:linear-gradient(to right,var(--accent) var(--elapsed),var(--border) 0);
+  --edge:#828da2; --empty:#353d4c;
+  position:relative; flex:1; height:12px;
+  background:linear-gradient(to right,#52bfab var(--elapsed),var(--empty) 0);
+  box-shadow:0 -2px var(--edge),0 2px var(--edge),-2px 0 var(--edge),2px 0 var(--edge),
+    inset 0 3px #ffffff40,inset 0 -3px #17244030;
+}
+.light .year-track { --edge:#354663; --empty:#e0e6ed }
+/* Twelve equal tiles, with a continuous fill underneath. */
+.year-track::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to right,transparent calc(100% - 2px),var(--edge) 0) 0 0 / calc(100% / 12) 100%;
+  clip-path:inset(0 2px 0 0);
+}
+.year-track::after {
+  content:""; position:absolute; bottom:calc(100% + 2px);
+  left:clamp(10px,var(--elapsed),100% - 10px); transform:translateX(-50%);
+  width:20px; height:21px; background:url(assets/pixels/scout.svg) center / contain no-repeat;
 }
 .year-percent { color:var(--accent); font-weight:600 }
 .intro { display:grid; grid-template-columns:1fr 26%; column-gap:7%; padding:36px 0 }
