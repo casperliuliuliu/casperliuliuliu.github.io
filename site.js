@@ -12,9 +12,7 @@ theme.onclick = () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
 };
 
-function updateQuarterProgress(now = Date.now()) {
-  const start = new Date(2026, 9, 1).getTime();
-  const end = new Date(2027, 0, 1).getTime();
+function updateCycleProgress(start, end, now = Date.now()) {
   const fraction = Math.max(0, Math.min(1, (now - start) / (end - start)));
   const percent = (Math.floor(fraction * 1000) / 10).toFixed(1);
   const bar = document.querySelector('.year-track');
@@ -22,8 +20,19 @@ function updateQuarterProgress(now = Date.now()) {
   bar.setAttribute('aria-valuenow', percent);
   document.querySelector('.year-percent').textContent = percent + '%';
 }
-updateQuarterProgress();
-setInterval(updateQuarterProgress, 60000);
+cycleData.then(data => {
+  // Both boundaries are local midnight, including across daylight saving changes.
+  const start = new Date(data.start + 'T00:00:00');
+  if (!Number.isFinite(start.getTime())) return;
+  const end = new Date(start);
+  end.setDate(end.getDate() + cycleDays);
+  const refresh = () => updateCycleProgress(start, end);
+  refresh();
+  document.querySelector('.year-progress').hidden = false;
+  setInterval(refresh, 60000);
+}).catch(() => {
+  // Leave the bar hidden if the cycle dates are unavailable.
+});
 
 const pages = new Map([...document.querySelectorAll('nav a')].map(a => [a.hash.slice(1), a]));
 let request;

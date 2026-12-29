@@ -1,12 +1,16 @@
+const cycleDays = 12 * 7;
+const cycleData = fetch('twelve.json', {cache:'no-store'}).then(response => {
+  if (!response.ok) throw Error('Journal unavailable');
+  return response.json();
+});
+
 async function initTwelveFromJson(section) {
   const root = document.querySelector('#twelve-weeks');
   const find = selector => root.querySelector(selector);
   const status = find('#journal-status');
   let data;
   try {
-    const response = await fetch('twelve.json', {cache:'no-store'});
-    if (!response.ok) throw Error('Journal unavailable');
-    data = await response.json();
+    data = await cycleData;
     if (!root.isConnected) return;
     if (!Number.isFinite(Date.parse(data.start))) throw Error('Invalid start date');
   } catch {
@@ -30,7 +34,7 @@ async function initTwelveFromJson(section) {
   const now = new Date();
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const start = Date.parse(data.start);
-  const dates = Array.from({length:84}, (_, i) => new Date(start + i * 86400000));
+  const dates = Array.from({length:cycleDays}, (_, i) => new Date(start + i * 86400000));
   const iso = i => dates[i].toISOString().slice(0, 10);
   const format = (i, options) => dates[i].toLocaleDateString('en-US', {timeZone:'UTC', ...options});
   const short = i => format(i, {month:'short', day:'numeric'});
@@ -56,7 +60,7 @@ async function initTwelveFromJson(section) {
   categories.forEach(name => filter.add(new Option(name, name)));
 
   find('#journal-range').textContent = short(0) + ', ' + dates[0].getUTCFullYear() +
-    ' — ' + short(83) + ', ' + dates[83].getUTCFullYear();
+    ' — ' + short(cycleDays - 1) + ', ' + dates[cycleDays - 1].getUTCFullYear();
   for (let i = 0; i < dates.length; i += 7) {
     week.add(new Option('Week ' + (i / 7 + 1) + '   ·   ' + short(i) + ' – ' + short(i + 6), i));
   }
