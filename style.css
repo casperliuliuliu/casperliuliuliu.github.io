@@ -444,21 +444,19 @@ body:has(#twelve-weeks) .year-progress { display:none }
 #journal-page { background:var(--paper); border:1px solid var(--border); border-radius:12px; padding:20px 26px 15px; box-shadow:0 3px 0 var(--rule) }
 #journal-page h3,#twelve-weeks #journal-entries button { font:normal 24px/1.25 var(--serif); letter-spacing:-.03em; color:var(--text); text-align:left }
 #journal-page h3 { margin-bottom:12px }
-#journal-prompts label { display:grid; grid-template-columns:30px 98px 1fr; align-items:start; gap:12px; border-top:1px solid var(--rule); padding:13px 0 }
-#journal-prompts img { width:29px; height:29px; margin-top:3px; object-fit:contain }
-#journal-prompts span { font-weight:600; font-size:15px; line-height:35px; color:var(--text) }
-#journal-prompts textarea { display:block; width:100%; resize:none; padding:5px 8px; background:transparent; border:0; border-radius:5px; color:var(--text); font-family:inherit; font-size:16px; line-height:1.6 }
-#journal-prompts textarea::placeholder { color:var(--muted); opacity:1 }
-#journal-prompts textarea:focus { background:var(--wash); outline:1px solid var(--accent) }
-.journal-storage { color:var(--muted); font-size:12px; border-top:1px solid var(--rule); padding-top:12px }
+.journal-row { display:grid; grid-template-columns:30px 100px 1fr; align-items:start; gap:12px; border-top:1px solid var(--rule); padding:12px 0 }
+.journal-row img { width:26px; height:26px; object-fit:contain }
+.journal-row strong { font-size:15px; line-height:26px; color:var(--text) }
+.journal-row p,#pack-notes p { white-space:pre-wrap }
+#journal-notes > p { color:var(--muted) }
+#journal-entries button { margin-bottom:12px }
+#twelve-weeks #pack-notes button { color:var(--accent); font:13px/1.6 ui-monospace,monospace; text-align:left }
+#pack-notes p + button { margin-top:14px }
 #journal-review { margin:22px 0; min-height:250px }
 #journal-review label { font-size:14px; color:var(--muted) }
 #journal-review select { color:var(--accent); margin-left:6px }
 #journal-entries > * { margin-top:22px }
 #journal-entries > div { border-top:1px solid var(--border); padding-top:18px }
-#journal-entries p,.journal-published { white-space:pre-wrap; margin:12px 0 }
-#journal-entries strong { display:inline-block; flex-shrink:0; width:90px; font-size:14px }
-#journal-entries p:has(strong) { display:flex }
 @media(max-width:720px) {
   .journal-cover { position:relative; display:block; margin-bottom:14px }
   .journal-cover img { position:absolute; top:8px; right:0; width:28%; max-height:68px; object-fit:contain }
@@ -468,12 +466,8 @@ body:has(#twelve-weeks) .year-progress { display:none }
   #journal-dates { gap:2px; margin-bottom:14px }
   #journal-page { padding:16px }
   #journal-page h3 { font-size:21px }
-  #journal-prompts label { grid-template-columns:24px 1fr; gap:2px 10px; padding:9px 0 }
-  #journal-prompts img { width:24px; height:24px; margin:0 }
-  #journal-prompts span { line-height:24px }
-  #journal-prompts textarea { grid-column:1/-1; padding:4px 0 }
-  #journal-entries p:has(strong) { display:block }
-  #journal-entries strong { display:block }
+  .journal-row { grid-template-columns:24px 1fr; gap:3px 10px }
+  .journal-row p { grid-column:1/-1 }
 }
 
 /* The campsite trail and the backpack share the journal's date and view. */
@@ -512,7 +506,7 @@ body:has(#twelve-weeks) .year-progress { display:none }
 .journal-week { margin-top:6px }
 #journal-keepsakes { margin-top:24px }
 #journal-keepsakes h3,.pack-story h4 { font:normal 28px/1.2 var(--serif); letter-spacing:-.03em; color:var(--text); margin:6px 0 14px }
-#pack-items { display:grid; grid-template-columns:repeat(8,1fr); gap:10px }
+#pack-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:10px }
 #twelve-weeks #pack-items button {
   display:grid; justify-items:center; gap:6px; padding:12px 0 9px; font:12px ui-monospace,monospace;
   border:1px solid var(--border); border-radius:6px; box-shadow:0 3px var(--rule); background:var(--paper);
@@ -524,14 +518,14 @@ body:has(#twelve-weeks) .year-progress { display:none }
   background:var(--paper); border:1px solid var(--border); border-radius:10px; box-shadow:0 3px var(--rule);
 }
 .pack-story h4 { margin:4px 0 8px }
-.pack-story a { display:inline-block; font-size:14px; margin-top:12px }
+
 .pack-story img { image-rendering:pixelated; flex-shrink:0 }
 @media(prefers-reduced-motion:no-preference) {
   #week-trail .scout { transition:left .38s ease }
   #pack-items button:is(:hover,:focus-visible) img { transform:translateY(-3px) }
 }
 @media(max-width:720px) {
-  #pack-items { grid-template-columns:repeat(4,1fr); gap:10px 6px }
+  #pack-items { grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:10px 6px }
   #twelve-weeks #pack-items button { font-size:11px }
   .pack-story { padding:15px; gap:12px; align-items:start; font-size:15px }
   .pack-story img { width:38px; margin-top:4px }

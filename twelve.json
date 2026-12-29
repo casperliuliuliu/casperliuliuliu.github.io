@@ -1,4 +1,20 @@
 {
   "start": "2026-12-28",
-  "logs": []
+  "logs": [
+    {
+      "date": "2026-12-28",
+      "items": [
+        { "category": "Website", "text": "Updated my website." },
+        { "category": "Art", "text": "Gave my drawings titles." },
+        { "category": "Movement", "text": "Did a chest workout." },
+        { "category": "Movement", "text": "Went jogging." },
+        { "category": "Movement", "text": "Walked 2.3 km." },
+        { "category": "Learning", "text": "Listened to a podcast on attention economics." },
+        { "category": "Exchange", "text": "Finished my exchange report." },
+        { "category": "Routine", "text": "Followed my morning routine." },
+        { "category": "Routine", "text": "Went to bed early." },
+        { "category": "Leisure", "text": "Watched Kung Fu Panda 4." }
+      ]
+    }
+  ]
 }
