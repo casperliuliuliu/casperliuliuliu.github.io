@@ -457,19 +457,21 @@ body:has(#twelve-weeks) .year-progress { display:none }
 #journal-dates [aria-pressed=true] span { color:inherit }
 #journal-dates [aria-current=date] b { font-weight:bold; color:var(--accent) }
 #journal-page { background:var(--paper); border:1px solid var(--border); border-radius:12px; padding:20px 26px 15px; box-shadow:0 3px 0 var(--rule) }
-#journal-page h3 { font:normal 24px/1.25 var(--serif); letter-spacing:-.03em; color:var(--text); text-align:left }
+#journal-page h3,#twelve-weeks #journal-entries button { font:normal 24px/1.25 var(--serif); letter-spacing:-.03em; color:var(--text); text-align:left }
 #journal-page h3 { margin-bottom:12px }
 .journal-row { display:grid; grid-template-columns:30px 100px 1fr; align-items:start; gap:12px; border-top:1px solid var(--rule); padding:12px 0 }
 .journal-row img { width:26px; height:26px; object-fit:contain }
 .journal-row strong { font-size:15px; line-height:26px; color:var(--text) }
 .journal-row p,#pack-notes p { white-space:pre-wrap }
 #journal-notes > p { color:var(--muted) }
+#journal-entries button { margin-bottom:12px }
 #twelve-weeks #pack-notes button { color:var(--accent); font:13px/1.6 ui-monospace,monospace; text-align:left }
-#pack-notes details + details { border-top:1px solid var(--rule); margin-top:10px }
-#pack-notes summary { cursor:pointer; padding:10px 0; font-weight:600; color:var(--text) }
-#pack-notes summary:hover { color:var(--accent) }
-#pack-notes details > button { padding:8px 0 }
-.pack-story > div { flex:1; min-width:0 }
+#pack-notes p + button { margin-top:14px }
+#journal-review { margin:22px 0; min-height:250px }
+#journal-review label { font-size:14px; color:var(--muted) }
+#journal-review select { color:var(--accent); margin-left:6px }
+#journal-entries > * { margin-top:22px }
+#journal-entries > div { border-top:1px solid var(--border); padding-top:18px }
 @media(max-width:720px) {
   .journal-cover { position:relative; display:block; margin-bottom:14px }
   .journal-cover .campsite { position:absolute; top:8px; right:0; width:28%; max-height:68px; object-fit:contain }
@@ -536,8 +538,8 @@ body:has(#twelve-weeks) .year-progress { display:none }
 }
 #week-trail .week-stop:hover { color:#50362a !important }
 .journal-week { margin-top:6px }
-#journal-backpack { margin-top:24px }
-#journal-backpack h3,.pack-story h4 { font:normal 28px/1.2 var(--serif); letter-spacing:-.03em; color:var(--text); margin:6px 0 14px }
+#journal-keepsakes { margin-top:24px }
+#journal-keepsakes h3,.pack-story h4 { font:normal 28px/1.2 var(--serif); letter-spacing:-.03em; color:var(--text); margin:6px 0 14px }
 #pack-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:10px }
 #twelve-weeks #pack-items button {
   display:grid; justify-items:center; gap:6px; padding:12px 0 9px; font:12px ui-monospace,monospace;
@@ -546,12 +548,12 @@ body:has(#twelve-weeks) .year-progress { display:none }
 #pack-items img { width:38px; height:38px; object-fit:contain }
 #twelve-weeks #pack-items [aria-pressed=true] { color:var(--accent); background:var(--wash); border-color:currentColor; box-shadow:0 3px currentColor }
 .pack-story {
-  display:flex; align-items:flex-start; gap:28px; padding:24px; margin-top:22px;
+  display:flex; align-items:center; gap:28px; padding:24px; margin-top:22px;
   background:var(--paper); border:1px solid var(--border); border-radius:10px; box-shadow:0 3px var(--rule);
 }
 .pack-story h4 { margin:4px 0 8px }
 
-.pack-story > img { image-rendering:pixelated; flex-shrink:0 }
+.pack-story img { image-rendering:pixelated; flex-shrink:0 }
 @media(prefers-reduced-motion:no-preference) {
   #week-trail .scout { transition:left .52s ease-in-out }
   .scout img { animation:scout-bob 1.8s ease-in-out infinite }
@@ -563,7 +565,7 @@ body:has(#twelve-weeks) .year-progress { display:none }
   #pack-items { grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:10px 6px }
   #twelve-weeks #pack-items button { font-size:11px }
   .pack-story { padding:15px; gap:12px; align-items:start; font-size:15px }
-  .pack-story > img { display:none }
+  .pack-story img { width:38px; margin-top:4px }
   .pack-story h4 { font-size:23px }
   #week-trail .week-stop::before { width:20px; height:20px }
   #twelve-weeks #week-trail .week-stop { font-size:11px }
