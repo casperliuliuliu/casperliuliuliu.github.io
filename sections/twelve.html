@@ -90,16 +90,15 @@
   <div id="journal-book" hidden>
     <div class="journal-bar">
       <div class="journal-tabs" role="group" aria-label="Journal view">
-        <button aria-pressed="true" id="journal-day">Daily notes</button>
-        <button aria-pressed="false" id="journal-all">Looking back</button>
-        <button aria-pressed="false" id="journal-pack"><img src="assets/pixels/pack.svg" width="20" height="20" alt="">Keepsakes</button>
+        <button aria-pressed="true" id="journal-day">Quest Log</button>
+        <button aria-pressed="false" id="journal-pack"><img src="assets/pixels/pack.svg" width="20" height="20" alt="">Backpack</button>
       </div>
       <button id="journal-export" hidden>Export notes ↓</button>
       <button id="journal-today">Today</button>
     </div>
-    <div id="journal-keepsakes" hidden>
-      <h3>Keepsakes from these 12 weeks</h3>
-      <div id="pack-items" role="group" aria-label="Choose a keepsake"></div>
+    <div id="journal-backpack" hidden>
+      <h3>Collected this cycle</h3>
+      <div id="pack-items" role="group" aria-label="Browse activities by category"></div>
       <div class="pack-story" aria-live="polite">
         <img width="76" height="76" alt="">
         <div><h4></h4><div id="pack-notes"></div></div>
@@ -118,10 +117,6 @@
         <button aria-label="Next week">→</button>
       </div>
       <div id="journal-dates" role="group" aria-label="Select a date"></div>
-    </div>
-    <div id="journal-review" hidden>
-      <label>Show <select aria-label="Filter activities"><option value="">All activities</option></select></label>
-      <div id="journal-entries"></div>
     </div>
     <div id="journal-page">
       <h3></h3>
