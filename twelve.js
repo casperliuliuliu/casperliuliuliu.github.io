@@ -46,6 +46,7 @@ async function initTwelveFromJson(section, signal) {
     ['Website', 'blocks'], ['Art', 'sketchbook'], ['Movement', 'fire'],
     ['Learning', 'bulb'], ['Exchange', 'plane'], ['Routine', 'clock'],
     ['Leisure', 'island'], ['Research', 'microscope'], ['Interview', 'case'],
+    ['PhD', 'graduation'], ['Exploration', 'maple-leaf'],
     ['Let go', 'maple-leaf'], ['Improve', 'blocks'], ['Enjoy', 'wildflower']
   ]);
   const icon = category => 'assets/pixels/' + (icons.get(category) || 'wildflower') + '.svg';

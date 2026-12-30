@@ -15,6 +15,24 @@
         { "category": "Routine", "text": "Went to bed early." },
         { "category": "Leisure", "text": "Watched Kung Fu Panda 4." }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        { "category": "Routine", "text": "Completed my morning routine." },
+        { "category": "Website", "text": "Redesigned the 12-week system." },
+        { "category": "Website", "text": "Updated the 12-week quest page." },
+        { "category": "Learning", "text": "Looked into why the TTC’s Line 1 forms a U." },
+        { "category": "Learning", "text": "Listened to a podcast on attention economics." },
+        { "category": "Research", "text": "Organized my research bar." },
+        { "category": "PhD", "text": "Organized information about potential advisors on a webpage." },
+        { "category": "Research", "text": "Brainstormed ideas." },
+        { "category": "PhD", "text": "Emailed one potential advisor." },
+        { "category": "Exploration", "text": "Explored a new place." },
+        { "category": "Routine", "text": "Did the laundry." },
+        { "category": "Research", "text": "Worked on a paper draft." },
+        { "category": "Research", "text": "Designed experiments." }
+      ]
     }
   ]
 }
