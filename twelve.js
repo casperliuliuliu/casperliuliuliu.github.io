@@ -65,7 +65,7 @@ async function initTwelveFromJson(section, signal) {
   const short = i => format(i, {month:'short', day:'numeric'});
   const full = i => format(i, {weekday:'long', month:'long', day:'numeric', year:'numeric'});
   const current = dates.findIndex(date => date.getTime() === today);
-  // The calendar, archive and backpack all use the same 84 days.
+  // The calendar and keepsakes use the same 84 days.
   const logs = new Map(data.logs.map(day => [day.date, day.items]));
   const days = dates.map((_, i) => logs.get(iso(i)) || []);
   const hasEntry = i => days[i].length > 0;
@@ -77,12 +77,8 @@ async function initTwelveFromJson(section, signal) {
   const [prev, next] = root.querySelectorAll('.journal-week button');
   const jump = find('#journal-today');
   const daily = find('#journal-day');
-  const all = find('#journal-all');
   const pack = find('#journal-pack');
-  const filter = find('#journal-review select');
   const download = find('#journal-export');
-  const entries = find('#journal-entries');
-  categories.forEach(name => filter.add(new Option(name, name)));
 
   find('#journal-range').textContent = short(0) + ', ' + dates[0].getUTCFullYear() +
     ' — ' + short(cycleDays - 1) + ', ' + dates[cycleDays - 1].getUTCFullYear();
@@ -173,15 +169,12 @@ async function initTwelveFromJson(section, signal) {
   }
 
   function switchView(tab) {
-    const review = tab === all;
     pack.setAttribute('aria-pressed', String(tab === pack));
     find('#journal-keepsakes').hidden = tab !== pack;
     daily.setAttribute('aria-pressed', String(tab === daily));
-    all.setAttribute('aria-pressed', String(review));
     find('#journal-calendar').hidden = find('#journal-page').hidden = tab !== daily;
-    find('#journal-review').hidden = !review;
     jump.hidden = tab !== daily || current < 0;
-    download.hidden = !review || !recorded.length;
+    download.hidden = tab !== pack || !recorded.length;
   }
 
   function openDay(i) {
@@ -212,19 +205,6 @@ async function initTwelveFromJson(section, signal) {
     const notes = find('#journal-notes');
     notes.replaceChildren(activityRows(days[i]));
     if (!hasEntry(i)) notes.append(make('p', 'No notes for this day.'));
-  }
-
-  function review() {
-    switchView(all);
-    entries.replaceChildren();
-    for (const i of recorded) {
-      const items = days[i].filter(item => !filter.value || item.category === filter.value);
-      if (!items.length) continue;
-      const group = make('div', '');
-      group.append(dateButton(i), activityRows(items));
-      entries.append(group);
-    }
-    if (!entries.childElementCount) entries.append(make('p', 'No notes yet.'));
   }
 
   download.onclick = () => {
@@ -269,7 +249,6 @@ async function initTwelveFromJson(section, signal) {
   else inventory.after(make('p', 'Keepsakes will appear here with the first entry.'));
   pack.onclick = () => switchView(pack);
   daily.onclick = () => openDay(selected);
-  all.onclick = filter.onchange = review;
   jump.onclick = () => openDay(current);
   prev.onclick = () => openDay(selected - 7);
   next.onclick = () => openDay(selected + 7);
