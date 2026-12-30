@@ -33,6 +33,19 @@
         { "category": "Research", "text": "Worked on a paper draft." },
         { "category": "Research", "text": "Designed experiments." }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        { "category": "Routine", "text": "Completed my morning routine." },
+        { "category": "Research", "text": "Worked on a continual learning experiment." },
+        { "category": "Routine", "text": "Dealt with insurance." },
+        { "category": "Website", "text": "Updated my 12-week tracker." },
+        { "category": "Art", "text": "Finished three drawings: Impressions of Vector, Me x Silicon, and Collision of Thoughts During Shower Time." },
+        { "category": "Learning", "text": "Read part of a book." },
+        { "category": "Art", "text": "Colored the drawings and updated my gallery." },
+        { "category": "Routine", "text": "Skipped meetings." }
+      ]
     }
   ]
 }
