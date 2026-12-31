@@ -48,7 +48,8 @@
         { "category": "Movement", "text": "Did a chest and shoulder workout." },
         { "category": "Reflection", "text": "Reconsidered how much importance I place on efficiency." },
         { "category": "Leisure", "text": "Watched YouTube." },
-        { "category": "PhD", "text": "Asked for PhD advice." }
+        { "category": "PhD", "text": "Asked for PhD advice." },
+        { "category": "Routine", "text": "Did the laundry again." }
       ]
     }
   ]
