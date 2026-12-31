@@ -44,7 +44,10 @@
         { "category": "Art", "text": "Finished three drawings: Impressions of Vector, Me x Silicon, and Collision of Thoughts During Shower Time." },
         { "category": "Learning", "text": "Read part of a book." },
         { "category": "Art", "text": "Colored the drawings and updated my gallery." },
-        { "category": "Routine", "text": "Skipped meetings." }
+        { "category": "Routine", "text": "Skipped meetings." },
+        { "category": "Movement", "text": "Did a chest and shoulder workout." },
+        { "category": "Reflection", "text": "Reconsidered how much importance I place on efficiency." },
+        { "category": "Leisure", "text": "Watched YouTube." }
       ]
     }
   ]
