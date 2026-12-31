@@ -589,8 +589,6 @@ body:has(#twelve-weeks) .year-progress { display:none }
   .camp-flame { transform-origin:84px 57px; animation:camp-fire .78s steps(1) infinite }
   .camp-glow { animation:camp-pulse 1.4s ease-in-out infinite }
   .camp-spark { animation:camp-rise 1.8s steps(14) infinite }
-  .camp-flock { animation:camp-fly 15s linear -4s infinite }
-  .camp-bird { transform-origin:40px 12px; animation:camp-flap .64s steps(2) infinite }
   .camp-cloud { animation:camp-breeze 18s ease-in-out infinite alternate }
   .camp-twinkle { animation:camp-pulse 3s steps(3) infinite }
   .campsite .companion { animation-delay:-.97s }
@@ -608,12 +606,4 @@ body:has(#twelve-weeks) .year-progress { display:none }
   65% { opacity:.9; transform:translate(1px,-12px) }
   100% { opacity:0; transform:translate(-4px,-20px) }
 }
-@keyframes camp-fly {
-  0% { transform:translate(-54px,9px) }
-  32% { transform:translate(-2px,0) }
-  55% { transform:translate(35px,6px) }
-  78% { transform:translate(72px,-1px) }
-  100% { transform:translate(112px,9px) }
-}
-@keyframes camp-flap { 50% { transform:scaleY(-1) } }
 @keyframes camp-breeze { from { transform:translateX(-16px) } to { transform:translateX(19px) } }
