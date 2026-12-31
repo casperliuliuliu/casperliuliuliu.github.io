@@ -47,7 +47,8 @@
         { "category": "Routine", "text": "Skipped meetings." },
         { "category": "Movement", "text": "Did a chest and shoulder workout." },
         { "category": "Reflection", "text": "Reconsidered how much importance I place on efficiency." },
-        { "category": "Leisure", "text": "Watched YouTube." }
+        { "category": "Leisure", "text": "Watched YouTube." },
+        { "category": "PhD", "text": "Asked for PhD advice." }
       ]
     }
   ]
