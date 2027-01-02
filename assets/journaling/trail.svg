@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 250" fill="#29252a" stroke="#29252a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media(prefers-reduced-motion:no-preference) {
+      .line {stroke-dasharray:130;animation:draw 6s ease-in-out infinite}
+      .tip {animation:tip 6s infinite}
+    }
+    @keyframes draw {0%,10% {opacity:1;stroke-dashoffset:130} 46%,87% {opacity:1;stroke-dashoffset:0} 98%,100% {opacity:0}}
+    @keyframes tip {0%,39%,98%,100% {opacity:0} 48%,87% {opacity:1}}
+  </style>
+  <defs>
+    <g id="paw" stroke="none" fill="#85523e">
+      <ellipse rx="4" ry="3"/><circle cx="4" cy="-3" r="1.6"/><circle cy="-5" r="1.6"/><circle cx="-4" cy="-3" r="1.6"/>
+    </g>
+    <g id="hill">
+      <path fill="#fff3da" stroke="none" d="M8 10L295 6L291 242L11 239Z"/>
+      <circle cx="70" cy="71" r="29" fill="#efb24e" stroke="none"/>
+      <path fill="#c2cec0" stroke="none" d="M12 137L42 100L55 111L88 74L142 128L178 85L260 108L292 74V192H12Z"/>
+      <path fill="#79988a" d="M12 174Q71 145 108 140L169 129L231 44L292 119V203L13 206Z"/>
+      <path fill="#fff3da" d="M205 80L231 44L258 77L239 69L233 82L222 72Z"/>
+      <path fill="#efcf94" d="M26 205Q70 173 128 160Q181 147 141 136Q123 130 182 113Q210 103 221 88Q219 105 186 119Q163 127 170 132Q214 158 142 178Q101 190 85 205"/>
+      <path stroke="#375b51" fill="none" d="M33 179l-4-7m5 7l5-10m168-16l-3-9m5 8l5-6m49-29l5-8m-6 8l-2-7m-68 76l5-9m-6 9l-3-5"/>
+      <use href="#paw" transform="translate(50 198) rotate(60)"/><use href="#paw" transform="translate(72 193) rotate(60)"/>
+      <use href="#paw" transform="translate(84 180) rotate(60)"/><use href="#paw" transform="translate(107 177) rotate(70)"/>
+      <use href="#paw" transform="translate(121 167) rotate(70)"/><use href="#paw" transform="translate(145 163) rotate(60)"/>
+      <use href="#paw" transform="translate(162 150) rotate(20)"/>
+    </g>
+    <g id="cat">
+      <path fill="none" stroke-width="7" d="M-6 1Q-32 4-27-13Q-24-19-21-13"/>
+      <path d="M-14 1Q-16-13-4-24L6-21L9 0Z"/>
+      <path stroke="#e55536" stroke-width="4" d="M-7-21L7-19"/>
+      <path d="M-10-28L-10-43L-2-36L8-37L15-43L16-30Q14-19 3-21Q-7-21-10-28Z"/>
+      <path stroke="#fff3da" stroke-width="3" d="M4-32v2m8-2v2"/>
+      <path stroke-width="1.4" d="M14-28l10-2m-9 4l8 1"/>
+    </g>
+  </defs>
+  <use href="#hill"/>
+  <use href="#hill" x="306"/>
+  <use href="#cat" transform="translate(149 135) rotate(-9)"/>
+  <use href="#cat" transform="translate(458 135) scale(-1 1) rotate(7)"/>
+  <g stroke="#cc452b" stroke-width="4" fill="none">
+    <path class="line" d="M170 85Q176 42 217 40"/>
+    <path class="tip" d="M204 32L218 40L206 49"/>
+    <path class="line" d="M427 124Q384 117 376 176"/>
+    <path class="tip" d="M368 164L376 176L388 166"/>
+  </g>
+  <g stroke="none" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="23" text-anchor="middle">
+    <text x="150" y="231">The Gap</text><text x="456" y="231">The Gain</text>
+  </g>
+</svg>
