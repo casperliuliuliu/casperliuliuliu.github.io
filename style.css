@@ -607,3 +607,49 @@ body:has(#twelve-weeks) .year-progress { display:none }
   100% { opacity:0; transform:translate(-4px,-20px) }
 }
 @keyframes camp-breeze { from { transform:translateX(-16px) } to { transform:translateX(19px) } }
+
+/* Getting Kidnapped by Journaling */
+.journal-scene { display:block; width:min(100%,288px); height:auto; margin:1.6em auto; shape-rendering:crispEdges }
+.journal-peaks { margin:1.6em auto; width:min(100%,448px) }
+.journal-peaks svg { width:100%; margin:0 }
+.journal-peaks figcaption { display:grid; grid-template-columns:1fr 1fr; text-align:center; color:var(--muted); font:italic 16px var(--serif) }
+.nap-head { transform-origin:62px 36px }
+.nap-watch { transform-origin:70px 39px }
+.trail-up,.trail-down { transform-origin:10px 14px }
+.trail-up { transform:rotate(-17deg) }
+.trail-down { transform:rotate(16deg) }
+body:not(.light) .journal-scene { filter:drop-shadow(0 0 1px #aacdd888) }
+.book-pencil { transform-origin:73px 30px; transform:rotate(19deg) }
+.chase-look { transform:translateX(20px) scaleX(-1) }
+@media (prefers-reduced-motion:no-preference) {
+  .nap-head { animation:journal-nod 5.6s steps(5) infinite }
+  .nap-watch { animation:journal-check 5.6s steps(6) infinite }
+  .nap-eyes,.nap-alarm { animation:journal-wake 5.6s step-end infinite }
+  .trail-up { animation:journal-gaze 5s steps(4) infinite }
+  .trail-down { animation:journal-gaze 5s steps(4) infinite; --angle:16deg }
+  .trail-glint { animation:journal-shine 5s steps(3) infinite }
+  .journal-pursuit { animation:journal-dash 6s steps(17) infinite }
+  .book-hop { animation:journal-hop .72s steps(4) infinite }
+  .book-pencil { animation:journal-wave .72s steps(5) infinite }
+  .chase-run { animation:journal-hop .36s steps(2) infinite; --lift:-2px }
+  .chase-legs { animation:journal-stride .36s step-end infinite }
+  .chase-look { animation:journal-panic 3s step-end infinite }
+  .chase-dust { animation:journal-dust .72s steps(5) infinite }
+}
+@keyframes journal-nod {
+  0%,40%,85%,100% { transform:translate(1px,-3px) rotate(-31deg) }
+  48%,72% { transform:rotate(0) }
+}
+@keyframes journal-check {
+  0%,40%,85%,100% { transform:rotate(59deg) }
+  48%,72% { transform:rotate(0) }
+}
+@keyframes journal-wake { 0%,75% { opacity:0 } 44% { opacity:1 } }
+@keyframes journal-gaze { 0%,100% { transform:rotate(0) } 25%,68% { transform:rotate(var(--angle,-17deg)) } }
+@keyframes journal-shine { 0%,22%,70%,100% { opacity:0 } 37%,55% { opacity:1 } }
+@keyframes journal-dash { 0%,100% { transform:translateX(-3px) } 48% { transform:translateX(14px) } }
+@keyframes journal-hop { 50% { transform:translateY(var(--lift,-5px)) } }
+@keyframes journal-wave { 50% { transform:rotate(-4deg) } }
+@keyframes journal-stride { 50% { transform:translate(6px,1px) scaleX(.4) } }
+@keyframes journal-panic { 0%,88% { transform:none } 58% { transform:translateX(20px) scaleX(-1) } }
+@keyframes journal-dust { to { transform:translateX(-6px); opacity:0 } }
