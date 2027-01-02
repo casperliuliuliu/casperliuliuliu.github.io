@@ -612,23 +612,10 @@ body:has(#twelve-weeks) .year-progress { display:none }
 .ink-diary { --pencil:#b6422b }
 body:not(.light) .ink-diary { --pencil:#ff9976 }
 .ink-diary .post-entry-title { font-style:italic; font-size:clamp(32px,5vw,46px); text-wrap:balance }
-.ink-diary .post-published {
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
-  color:var(--pencil); font:italic 16px var(--serif)
-}
+.ink-diary .post-published { color:var(--pencil); font:italic 16px var(--serif) }
 .ink-diary .diary-illustration { display:block; max-width:100%; height:auto; margin:1.65em auto }
 .ink-diary hr { border:0; margin:2.4em auto; width:72px; height:6px; border-top:3px solid var(--pencil); border-radius:50%; transform:rotate(-3deg) }
-.diary-language {
-  display:grid; grid-template-columns:1fr 1fr; padding:3px; border:1px solid var(--border);
-  border-radius:12px; font:500 13px/1.2 system-ui,sans-serif; background:var(--bg)
-}
-.diary-language a {
-  display:grid; place-items:center; min-width:72px; min-height:34px; border-radius:8px;
-  color:var(--ink); text-decoration:none
-}
-.diary-language a[aria-current] { background:var(--pencil); color:var(--bg); font-weight:650 }
-.diary-language a:not([aria-current]):hover { color:var(--pencil); background:color-mix(in srgb,var(--pencil) 9%,transparent) }
-.diary-language a:focus-visible { outline:2px solid var(--pencil); outline-offset:2px }
-@media (pointer:coarse) { .diary-language a { min-height:44px } }
+.ink-diary .post-published { display:flex; align-items:center; gap:8px 20px; flex-wrap:wrap }
+.ink-diary .post-published a { font:15px/2 system-ui,sans-serif; text-decoration:underline; text-underline-offset:4px }
 .ink-diary[lang="zh-Hant"] { font-family:"Songti TC","Noto Serif TC",serif; line-height:1.9 }
 .ink-diary[lang="zh-Hant"] :is(.post-entry-title,.post-published) { font-family:inherit; font-style:normal; letter-spacing:normal }
