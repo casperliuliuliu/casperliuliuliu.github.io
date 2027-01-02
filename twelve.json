@@ -51,6 +51,28 @@
         { "category": "PhD", "text": "Asked for PhD advice." },
         { "category": "Routine", "text": "Did the laundry again." }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        { "category": "Routine", "text": "Completed my morning routine." },
+        { "category": "Research", "text": "Outlined the E-series experiments for continual learning." },
+        { "category": "Movement", "text": "Went to the gym." },
+        { "category": "Exploration", "text": "Spent New Year’s Eve trying a new ramen restaurant." },
+        { "category": "Routine", "text": "Organized my clothes after doing laundry." },
+        { "category": "Routine", "text": "Replied to the TOEFL email." }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        { "category": "Routine", "text": "Completed my morning routine." },
+        { "category": "Research", "text": "Worked on continual learning." },
+        { "category": "Interview", "text": "Reviewed my slides and statement of purpose for PhD interviews. Practiced explaining my research in English." },
+        { "category": "Interview", "text": "My mock interview with ChatGPT felt better than I expected." },
+        { "category": "Routine", "text": "Had dinner and did the laundry." },
+        { "category": "Reflection", "text": "My wish for 2027 is a fun, vibrant, diverse year." }
+      ]
     }
   ]
 }
