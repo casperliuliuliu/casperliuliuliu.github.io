@@ -72,6 +72,7 @@
         { "category": "Interview", "text": "My mock interview with ChatGPT felt better than I expected." },
         { "category": "Routine", "text": "Had dinner and did the laundry." },
         { "category": "Exchange", "text": "Uploaded my exchange report." },
+        { "category": "Reflection", "text": "Wrote in my journal." },
         { "category": "Reflection", "text": "My wish for 2027 is a fun, vibrant, diverse year." }
       ]
     }
