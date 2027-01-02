@@ -74,12 +74,6 @@
         { "category": "Exchange", "text": "Uploaded my exchange report." },
         { "category": "Reflection", "text": "My wish for 2027 is a fun, vibrant, diverse year." }
       ]
-    },
-    {
-      "date": "2027-01-02",
-      "items": [
-        { "category": "Enjoy", "text": "I enjoy reading classic papers and books, listening to podcasts, and researching whatever I’m curious about. I love building keyboards, drawing, writing, and journaling. I also enjoy working out, playing board games, live-action role-playing (LARP), listening to music, and watching movies." }
-      ]
     }
   ]
 }
